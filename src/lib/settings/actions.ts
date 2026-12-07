@@ -2,12 +2,14 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { desc, eq, ilike, or, sql } from "drizzle-orm";
-import { generateText } from "ai";
+import { generateText, isStepCount } from "ai";
 import { z } from "zod";
 import { db, schema } from "@/lib/db/client";
 import { getSettings } from "@/lib/settings";
 import { getModelForRole } from "@/lib/ai/registry";
 import { buildInstructions } from "@/lib/ai/prompt";
+import { buildTools } from "@/lib/ai/tools";
+import { REMINDER_TOOL_NAMES, TOOL_NAMES } from "@/lib/ai/contracts";
 import { createSession, destroySession, hashPassword, verifyPassword } from "@/lib/security/session";
 import { guard, trError, type R } from "./guard";
 
@@ -63,6 +65,15 @@ export async function getDefaultSoul(): Promise<R<{ content: string }>> {
   } catch (e) { return fail(e); }
 }
 
+/** SOUL denemesi için yalnız okuma yapan araçlar (kayıt/hatırlatıcı oluşturan araçlar hariç). */
+function readOnlyTools(settings: Awaited<ReturnType<typeof getSettings>>) {
+  const all = buildTools({ conversationId: "soul-deneme", settings });
+  const blocked = new Set<string>([TOOL_NAMES.saveIncident, ...Object.values(REMINDER_TOOL_NAMES)]);
+  blocked.delete(REMINDER_TOOL_NAMES.listReminders);
+  blocked.delete(REMINDER_TOOL_NAMES.listRoutineTasks);
+  return Object.fromEntries(Object.entries(all).filter(([k]) => !blocked.has(k))) as Partial<typeof all>;
+}
+
 export async function trySoul(content: string, question: string): Promise<R<{ text: string; ms: number }>> {
   try {
     await guard();
@@ -75,7 +86,9 @@ export async function trySoul(content: string, question: string): Promise<R<{ te
       model: m.model,
       instructions: buildInstructions({ settings, soul: content.replaceAll("{{asistan_adi}}", shown) }),
       prompt: question.slice(0, 500) || "Kendini kısaca tanıt",
-      maxOutputTokens: 500,
+      tools: readOnlyTools(settings),
+      stopWhen: isStepCount(5),
+      maxOutputTokens: 1200,
       abortSignal: AbortSignal.timeout(60_000),
     });
     return { ok: true, text: text.trim() || "(boş yanıt)", ms: Date.now() - t0 };

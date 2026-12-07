@@ -1,6 +1,6 @@
 "use server";
 import { asc, eq, ne, and } from "drizzle-orm";
-import { generateText } from "ai";
+import { generateText, tool } from "ai";
 import { z } from "zod";
 import { db, schema } from "@/lib/db/client";
 import { buildLanguageModel } from "@/lib/ai/registry";
@@ -116,13 +116,31 @@ export async function testModel(id: number): Promise<R<{ text: string; ms: numbe
     const t0 = Date.now();
     let res: R<{ text: string; ms: number }>;
     try {
+      const model = buildLanguageModel(r.p, r.m.modelName);
       const { text } = await generateText({
-        model: buildLanguageModel(r.p, r.m.modelName),
+        model,
         prompt: "Merhaba, tek cümleyle Türkçe kendini tanıt",
         maxOutputTokens: 60,
         abortSignal: AbortSignal.timeout(30_000),
       });
-      res = { ok: true, text: text.trim() || "(boş yanıt)", ms: Date.now() - t0 };
+      const ms = Date.now() - t0;
+      // Araç çağırma desteği (ana sohbet için gerekli)
+      let tools = "";
+      if (r.m.capabilities.tools !== false) {
+        try {
+          const t = await generateText({
+            model,
+            prompt: "Şu an saat kaç? Yanıtlamak için mutlaka saat_kac aracını çağır.",
+            tools: { saat_kac: tool({ description: "Şu anki saati döndürür", inputSchema: z.object({}), execute: async () => "14:00" }) },
+            maxOutputTokens: 200,
+            abortSignal: AbortSignal.timeout(30_000),
+          });
+          tools = t.toolCalls.length ? " · Araç çağırma: destekleniyor" : " · Araç çağırma: model aracı çağırmadı (ana sohbet için uygun olmayabilir)";
+        } catch (e) {
+          tools = ` · Araç çağırma desteklenmiyor: ${trError(e).slice(0, 120)}`;
+        }
+      }
+      res = { ok: true, text: (text.trim() || "(boş yanıt)") + tools, ms };
     } catch (e) { res = fail(e); }
     await db.update(schema.llmModels).set({
       lastTestAt: new Date(), lastTestOk: res.ok,

@@ -1,7 +1,8 @@
 import "server-only";
 import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
 import { createAnthropic } from "@ai-sdk/anthropic";
-import type { LanguageModel } from "ai";
+import { wrapLanguageModel, type LanguageModel } from "ai";
+import { textToolCallMiddleware } from "./text-tool-calls";
 import { eq } from "drizzle-orm";
 import { db, schema } from "@/lib/db/client";
 import { decrypt } from "@/lib/security/crypto";
@@ -14,8 +15,11 @@ export type ModelRow = typeof schema.llmModels.$inferSelect;
 export function buildLanguageModel(p: Pick<ProviderRow, "kind" | "baseUrl" | "apiKeyEnc" | "name">, modelName: string, plainKey?: string): LanguageModel {
   const apiKey = plainKey ?? decrypt(p.apiKeyEnc);
   const baseURL = p.baseUrl.replace(/\/+$/, "");
-  if (p.kind === "anthropic") return createAnthropic({ baseURL, apiKey })(modelName);
-  return createOpenAICompatible({ name: p.name || "provider", baseURL, apiKey, includeUsage: true }).chatModel(modelName);
+  const model = p.kind === "anthropic"
+    ? createAnthropic({ baseURL, apiKey })(modelName)
+    : createOpenAICompatible({ name: p.name || "provider", baseURL, apiKey, includeUsage: true }).chatModel(modelName);
+  // Metin olarak yazılmış araç çağrılarını gerçek çağrıya çevir (yerel araç desteği zayıf modeller için)
+  return wrapLanguageModel({ model, middleware: textToolCallMiddleware });
 }
 
 export type ResolvedModel = { model: LanguageModel; row: ModelRow; provider: ProviderRow };
