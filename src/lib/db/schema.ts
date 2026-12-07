@@ -281,7 +281,7 @@ export const embeddingJobs = pgTable("embedding_jobs", {
   attempts: integer("attempts").notNull().default(0),
   lastError: text("last_error"),
   createdAt: ts("created_at"),
-}, (t) => [uniqueIndex("ejob_src").on(t.sourceType, t.sourceId, t.modelId).nullsNotDistinct()]);
+}, (t) => [uniqueIndex("ejob_src").on(t.sourceType, t.sourceId, t.modelId)]);
 
 export const loginAttempts = pgTable("login_attempts", {
   ip: text("ip").primaryKey(),
