@@ -43,7 +43,7 @@ export function RoutinesTab() {
               <div className={cn("min-w-0 flex-1", !t.active && "opacity-60")}>
                 <p className="truncate text-[14px] font-medium text-fg">{t.title}</p>
                 {t.description && <p className="mt-0.5 line-clamp-2 text-[13px] text-muted">{t.description}</p>}
-                <p className="mt-1 text-[12px] text-subtle">{t.scheduleText}{t.time ? ` · ${t.time}` : ""}{t.remind ? " · hatırlatmalı" : ""}</p>
+                <p className="mt-1 text-[12px] text-subtle">{t.scheduleText}{t.remind && t.time ? " · hatırlatmalı" : ""}</p>
               </div>
               <button type="button" role="switch" aria-checked={t.active} aria-label="Aktif" onClick={() => toggle(t, !t.active)}
                 className={cn("relative h-6 w-10 shrink-0 rounded-full transition-colors", t.active ? "bg-accent" : "bg-border-strong")}>
