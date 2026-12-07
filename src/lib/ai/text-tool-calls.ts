@@ -2,6 +2,8 @@
 //   <tool_call name="memory_recall">{"query":"…"}</tool_call>
 //   <tool_call>{"name":"memory_recall","arguments":{…}}</tool_call>   (Qwen/Hermes)
 //   <function=memory_recall>{…}</function>                            (Llama)
+//   <｜tool▁calls▁begin｜><｜tool▁call▁begin｜>[function<｜tool▁sep｜>]ad…<｜tool▁call▁end｜><｜tool▁calls▁end｜>  (DeepSeek V3/V3.1)
+//   <｜DSML｜ calls><｜DSML｜ invoke name="…"><｜DSML｜ parameter name="q" string="true">…</｜DSML｜ parameter>…  (DeepSeek V4/V4.1)
 // Bu ara katman o metni yakalayıp gerçek araç çağrısına çevirir; böylece araç yine çalışır ve metin ekrana düşmez.
 import type { LanguageModelMiddleware } from "ai";
 import type { LanguageModelV4Content, LanguageModelV4StreamPart } from "@ai-sdk/provider";
@@ -9,7 +11,23 @@ import type { LanguageModelV4Content, LanguageModelV4StreamPart } from "@ai-sdk/
 export type ParsedCall = { toolName: string; input: string };
 
 const BLOCK_RE = /<tool_call(?:\s+name\s*=\s*["']([\w.-]+)["'])?\s*>([\s\S]*?)<\/tool_call>|<function\s*=\s*([\w.-]+)\s*>([\s\S]*?)<\/function>/g;
-const MARKERS = ["<tool_call", "<function="];
+// DeepSeek özel belirteçleri: ｜ (U+FF5C) ve ▁ (U+2581); bazı sunucular düz ASCII | ve _ ile yazar
+const B = "[｜|]";
+const S = "[▁_ ]";
+const DS_CALL_RE = new RegExp(`<${B}tool${S}call${S}begin${B}>\\s*(?:function\\s*<${B}tool${S}sep${B}>\\s*([\\w.:-]+)|([\\w.:-]+)\\s*<${B}tool${S}sep${B}>)([\\s\\S]*?)<${B}tool${S}call${S}end${B}>`, "g");
+const DS_WRAP_RE = new RegExp(`<${B}tool${S}calls${S}(?:begin|end)${B}>`, "g");
+const DSML_INVOKE_RE = new RegExp(`<${B}DSML${B}\\s*invoke\\s+name="([^"]+)"\\s*>([\\s\\S]*?)<\\/${B}DSML${B}\\s*invoke\\s*>`, "g");
+const DSML_PARAM_RE = new RegExp(`<${B}DSML${B}\\s*parameter\\s+name="([^"]+)"(?:\\s+string="(true|false)")?\\s*>([\\s\\S]*?)<\\/${B}DSML${B}\\s*parameter\\s*>`, "g");
+const DSML_WRAP_RE = new RegExp(`<\\/?${B}DSML${B}\\s*(?:function_)?calls\\s*>`, "g");
+
+const MARKERS = ["<tool_call", "<function=", "<｜tool▁calls", "<｜tool▁call", "<｜DSML｜", "<|tool_call", "<|DSML|"];
+
+/** "namespace::ad" ya da "functions.ad" gibi nitelikli adları bilinen araç adına indirger. */
+function resolveName(raw: string, toolNames: Set<string>): string | null {
+  if (toolNames.has(raw)) return raw;
+  const short = raw.split(/::|\./).pop() ?? raw;
+  return toolNames.has(short) ? short : null;
+}
 
 function toInput(raw: string): string | null {
   const t = raw.trim().replace(/^```(?:json)?\s*|\s*```$/g, "");
@@ -38,11 +56,35 @@ export function extractTextToolCalls(text: string, toolNames: Set<string>): { ca
         input = toInput(args);
       } catch { /* geçersiz */ }
     }
-    if (!name || !toolNames.has(name) || input === null) return all;
-    calls.push({ toolName: name, input });
+    const resolved = name ? resolveName(name, toolNames) : null;
+    if (!resolved || input === null) return all;
+    calls.push({ toolName: resolved, input });
     return "";
-  });
-  return { calls, rest: calls.length ? rest.replace(/\n{3,}/g, "\n\n").trim() : text };
+  })
+    // DeepSeek V3/V3.1
+    .replace(DS_CALL_RE, (all, n1?: string, n2?: string, body?: string) => {
+      const name = resolveName((n1 ?? n2 ?? "").trim(), toolNames);
+      const input = toInput(body ?? "");
+      if (!name || input === null) return all;
+      calls.push({ toolName: name, input });
+      return "";
+    })
+    // DeepSeek V4/V4.1 (DSML)
+    .replace(DSML_INVOKE_RE, (all, rawName: string, body: string) => {
+      const name = resolveName(rawName.trim(), toolNames);
+      if (!name) return all;
+      const args: Record<string, unknown> = {};
+      for (const m of body.matchAll(DSML_PARAM_RE)) {
+        const [, key, isString, value] = m;
+        if (isString === "false") { try { args[key] = JSON.parse(value.trim()); continue; } catch { /* metin olarak al */ } }
+        args[key] = value;
+      }
+      calls.push({ toolName: name, input: JSON.stringify(args) });
+      return "";
+    });
+  if (!calls.length) return { calls, rest: text };
+  const cleaned = rest.replace(DS_WRAP_RE, "").replace(DSML_WRAP_RE, "");
+  return { calls, rest: cleaned.replace(/\n{3,}/g, "\n\n").trim() };
 }
 
 /** Metnin sonu bir işaretleyicinin başlangıcı olabilir mi? (akışta bekletilecek kısım) */

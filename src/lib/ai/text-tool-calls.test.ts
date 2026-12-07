@@ -20,6 +20,23 @@ describe("extractTextToolCalls", () => {
   it("Llama function biçimi", () => {
     expect(extractTextToolCalls('<function=kb_search>{"query":"x"}</function>', names).calls[0].toolName).toBe("kb_search");
   });
+  it("DeepSeek V3.1 özel belirteçleri", () => {
+    const t = 'Bakalım <｜tool▁calls▁begin｜><｜tool▁call▁begin｜>memory_recall<｜tool▁sep｜>{"query": "Erkan Erdem"}<｜tool▁call▁end｜><｜tool▁calls▁end｜>';
+    expect(extractTextToolCalls(t, names)).toEqual({ calls: [{ toolName: "memory_recall", input: '{"query":"Erkan Erdem"}' }], rest: "Bakalım" });
+  });
+  it("DeepSeek V3 function + json çiti", () => {
+    const t = '<｜tool▁calls▁begin｜><｜tool▁call▁begin｜>function<｜tool▁sep｜>kb_search\n```json\n{"query":"eczane"}\n```<｜tool▁call▁end｜><｜tool▁calls▁end｜>';
+    expect(extractTextToolCalls(t, names).calls).toEqual([{ toolName: "kb_search", input: '{"query":"eczane"}' }]);
+  });
+  it("DeepSeek V4.1 DSML (boşluklu etiketler, tipli parametre, nitelikli ad)", () => {
+    const t = `<｜DSML｜ calls>
+<｜DSML｜ invoke name="functions::memory_recall">
+<｜DSML｜ parameter name="query" string="true">Erkan Erdem</｜DSML｜ parameter>
+<｜DSML｜ parameter name="limit" string="false">5</｜DSML｜ parameter>
+</｜DSML｜ invoke>
+</｜DSML｜ calls>`;
+    expect(extractTextToolCalls(t, names)).toEqual({ calls: [{ toolName: "memory_recall", input: '{"query":"Erkan Erdem","limit":5}' }], rest: "" });
+  });
   it("bilinmeyen araç ya da bozuk JSON metinde kalır", () => {
     const t = '<tool_call name="rm_rf">{}</tool_call> <tool_call name="kb_search">{bozuk</tool_call>';
     expect(extractTextToolCalls(t, names)).toEqual({ calls: [], rest: t });
@@ -61,6 +78,16 @@ describe("textToolCallMiddleware", () => {
     expect(steps[0].toolResults[0].output).toBe("Bulundu: Erkan Erdem");
     expect(steps[0].text).toBe("Bir bakayım. ");
     expect(text).toBe("Erkan Erdem, uygulamayı geliştiren kişi.");
+  });
+
+  it("DSML akışta parçalı gelse de yakalanır", async () => {
+    const model = wrapLanguageModel({
+      model: streamingMock(["<｜DS", 'ML｜ calls>\n<｜DSML｜ invoke name="memory_recall">', '<｜DSML｜ parameter name="query" string="true">Erkan Erdem</｜DSML｜ parameter>', "</｜DSML｜ invoke>\n</｜DSML｜ calls>"]),
+      middleware: textToolCallMiddleware,
+    });
+    const r = streamText({ model, prompt: "x", tools: { memory_recall: recall }, stopWhen: isStepCount(3) });
+    expect(await r.text).toBe("Erkan Erdem, uygulamayı geliştiren kişi.");
+    expect((await r.steps)[0].toolResults[0].output).toBe("Bulundu: Erkan Erdem");
   });
 
   it("normal metinde < işaretini bozmaz", async () => {
