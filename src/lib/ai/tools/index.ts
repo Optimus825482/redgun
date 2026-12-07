@@ -1,0 +1,23 @@
+import "server-only";
+import { TOOL_NAMES } from "@/lib/ai/contracts";
+import type { AppSettings } from "@/lib/settings";
+import { errorCodeLookupTool, kbSearchTool, schemaLookupTool } from "./knowledge";
+import { incidentSearchTool, memoryRecallTool, saveIncidentTool } from "./memory";
+import { analyzeResultTool, generateSqlTool, sqlLibraryTool } from "./sql";
+import { webSearchTool } from "./web";
+
+export function buildTools(ctx: { conversationId: string; settings: AppSettings }) {
+  return {
+    [TOOL_NAMES.kbSearch]: kbSearchTool,
+    [TOOL_NAMES.memoryRecall]: memoryRecallTool(ctx.conversationId),
+    [TOOL_NAMES.incidentSearch]: incidentSearchTool,
+    [TOOL_NAMES.schemaLookup]: schemaLookupTool,
+    [TOOL_NAMES.sqlLibrary]: sqlLibraryTool(ctx.settings),
+    [TOOL_NAMES.generateSql]: generateSqlTool(ctx.settings),
+    [TOOL_NAMES.analyzeResult]: analyzeResultTool,
+    [TOOL_NAMES.errorCodeLookup]: errorCodeLookupTool,
+    [TOOL_NAMES.webSearch]: webSearchTool,
+    [TOOL_NAMES.saveIncident]: saveIncidentTool(ctx.conversationId),
+  };
+}
+export type RedgunTools = ReturnType<typeof buildTools>;
