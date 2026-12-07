@@ -31,3 +31,33 @@ export function highlightSql(sql: string): ReactNode[] {
   }
   return out;
 }
+
+const CODE_KW = new Set(
+  ("if else elif for foreach while do switch case break continue return function def class new var let const import from export " +
+    "try catch except finally throw raise public private protected static void int string bool true false null none undefined " +
+    "this self using namespace async await in is not and or echo param begin end then fi esac lambda yield").split(" "),
+);
+const CODE_TOKEN =
+  /(\/\/[^\n]*|#[^\n]*|\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->|^\s*(?:REM|::)[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`)|(\b\d+(?:\.\d+)?\b)|(\$?[A-Za-z_][A-Za-z0-9_-]*)|(\s+|[^\sA-Za-z0-9_$]+|\$)/gim;
+
+/** Genel kod renklendirme (PowerShell, bash, C#, JS, Python, JSON, XML...): yorum, dize, sayı, anahtar kelime. */
+export function highlightCode(code: string, lang: string): ReactNode[] {
+  if (/^(sql|plsql|oracle)$/i.test(lang)) return highlightSql(code);
+  if (/^(text|txt|log|plain|)$/i.test(lang)) return [code];
+  const hashComments = /^(bash|sh|shell|zsh|powershell|ps1|ps|python|py|yaml|yml|ini|conf|dockerfile)$/i.test(lang);
+  const out: ReactNode[] = [];
+  let m: RegExpExecArray | null;
+  let i = 0;
+  CODE_TOKEN.lastIndex = 0;
+  while ((m = CODE_TOKEN.exec(code))) {
+    const [t, com, str, num, word] = m;
+    const k = i++;
+    if (com && (hashComments || !t.trimStart().startsWith("#"))) out.push(<span key={k} className="sql-com">{t}</span>);
+    else if (str) out.push(<span key={k} className="sql-str">{t}</span>);
+    else if (num) out.push(<span key={k} className="sql-num">{t}</span>);
+    else if (word?.startsWith("$")) out.push(<span key={k} className="sql-fn">{t}</span>);
+    else if (word && CODE_KW.has(word.toLowerCase())) out.push(<span key={k} className="sql-kw">{t}</span>);
+    else out.push(t);
+  }
+  return out;
+}

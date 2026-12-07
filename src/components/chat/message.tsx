@@ -5,7 +5,7 @@ import { ChevronRight, FileText, Lightbulb, Table2, Volume2, VolumeX } from "luc
 import { LogoMark } from "@/components/ui/logo";
 import { CopyButton } from "@/components/ui/copy-button";
 import { cn } from "@/components/ui/cn";
-import { Markdown } from "./markdown";
+import { CodeBlock, Markdown } from "./markdown";
 import { ToolPart, type AnyToolPart } from "./tool-part";
 
 export function messageText(m: UIMessage) {
@@ -26,6 +26,17 @@ function splitUserText(text: string) {
   return { body: sql ? head.slice("Aşağıdaki SQL sonucunu analiz et:\n".length) : head, sql, docs };
 }
 
+/** Kullanıcı metnindeki ```dil ... ``` bloklarını kod kutusu olarak gösterir. */
+function UserBody({ text }: { text: string }) {
+  const parts = text.split(/```([\w+-]*)\n?([\s\S]*?)(?:```|$)/g);
+  const out = [];
+  for (let i = 0; i < parts.length; i += 3) {
+    if (parts[i].trim()) out.push(<div key={i} className="whitespace-pre-wrap break-words">{parts[i].trim()}</div>);
+    if (i + 2 < parts.length) out.push(<CodeBlock key={i + 1} lang={parts[i + 1]} code={parts[i + 2].replace(/\n$/, "")} />);
+  }
+  return <>{out}</>;
+}
+
 function UserMessage({ message }: { message: UIMessage }) {
   const { body, sql, docs } = splitUserText(messageText(message));
   const images = message.parts.filter((p) => p.type === "file" && p.mediaType?.startsWith("image/")) as Array<{ url: string; filename?: string }>;
@@ -43,13 +54,17 @@ function UserMessage({ message }: { message: UIMessage }) {
           </div>
         )}
         {body.trim() && (
-          <div className={cn("rounded-xl rounded-br-sm border border-border bg-surface-2 px-4 py-2.5 text-[15px] leading-6 text-fg", sql && "w-full")}>
+          <div className={cn("min-w-0 rounded-xl rounded-br-sm border border-border bg-surface-2 px-4 py-2.5 text-[15px] leading-6 text-fg", (sql || body.includes("```")) && "w-full")}>
             {sql && (
               <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-accent-text">
                 <Table2 className="size-3" /> SQL sonucu
               </div>
             )}
-            <div className={cn("whitespace-pre-wrap break-words", sql && "max-h-64 overflow-auto font-mono text-[12px] leading-5")}>{body.trim()}</div>
+            {sql ? (
+              <div className="max-h-64 overflow-auto whitespace-pre-wrap break-words font-mono text-[12px] leading-5">{body.trim()}</div>
+            ) : (
+              <UserBody text={body.trim()} />
+            )}
           </div>
         )}
         {docs.map((d, i) => (

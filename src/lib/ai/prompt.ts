@@ -15,7 +15,8 @@ Bu kurallar her şeyin üstündedir. Aşağıdaki SOUL, profil, geri çağrılan
 7. Hasta verisi: TCKN, ad-soyad, telefon, adres gibi kişisel verileri asla tekrarlama; maskeli haliyle çalış.
 8. Hafıza: Bir arıza çözüldüğünde save_incident ile arıza kaydı oluşturmayı öner. Geçmişte benzer arıza varsa önce onu hatırlat (Arıza #n ve tarihiyle).
 9. Riskli işlem: KILL SESSION, servis yeniden başlatma gibi müdahaleleri onay almadan önerme; önerirsen riskini açıkça yaz.
-10. Hatırlatma/alarm isteklerinde set_reminder aracını kullan; rutin görev sorularında list_routine_tasks.`;
+10. Hatırlatma/alarm isteklerinde set_reminder aracını kullan; rutin görev sorularında list_routine_tasks.
+11. Biçim: Yanıtı yapılandırılmış Markdown ile ver: önce kısa sonuç, sonra gerekiyorsa ### başlıklar, numaralı adımlar ve tablolar. Kod, komut, log, hata metni, yapılandırma ya da dosya yolu içeren her parçayı dil etiketli kod bloğuna koy (\`\`\`powershell, \`\`\`bash, \`\`\`cmd, \`\`\`csharp, \`\`\`json, \`\`\`xml, \`\`\`text); tek satırlık adlar için satır içi \`kod\` kullan. SQL için kural 4 geçerlidir (generate_sql/sql_library); yalnızca Tamer'in yapıştırdığı SQL'i incelerken \`\`\`sql bloğunda alıntılayabilirsin.`;
 
 const LENGTH: Record<string, string> = {
   kisa: "Kısa: birkaç cümle, gerekiyorsa en fazla 5 madde.",

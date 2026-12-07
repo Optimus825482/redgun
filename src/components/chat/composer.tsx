@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useImperativeHandle, useLayoutEffect, useRef, useState, type Ref } from "react";
 import type { FileUIPart } from "ai";
-import { ArrowUp, Camera, FileText, ImagePlus, Loader2, Mic, Paperclip, ShieldCheck, Square, Table2, X } from "lucide-react";
+import { ArrowUp, Camera, ClipboardPaste, Code2, FileText, ImagePlus, Loader2, Mic, Paperclip, ShieldCheck, Square, Table2, X } from "lucide-react";
 import { toast } from "sonner";
 import type { UploadResult } from "@/lib/ai/contracts";
 import { cn } from "@/components/ui/cn";
@@ -13,6 +13,15 @@ export type ComposerHandle = { openSqlPaste: (prefill?: string) => void; focus: 
 type Doc = { key: string; name: string; text?: string; truncated?: boolean; uploading: boolean };
 
 const SQL_PREFIX = "Aşağıdaki SQL sonucunu analiz et:\n";
+const CODE_KINDS = [
+  { id: "hata", label: "Hata mesajı", lang: "text", ask: "Aşağıdaki hata mesajını incele, nedenini ve çözüm adımlarını söyle:" },
+  { id: "log", label: "Log", lang: "log", ask: "Aşağıdaki log kaydını incele, sorunu ve çözümünü söyle:" },
+  { id: "sql", label: "SQL", lang: "sql", ask: "Aşağıdaki SQL cümlesini incele:" },
+  { id: "powershell", label: "PowerShell / CMD", lang: "powershell", ask: "Aşağıdaki komut/betiği incele:" },
+  { id: "kod", label: "Kod / yapılandırma", lang: "text", ask: "Aşağıdaki kodu/yapılandırmayı incele:" },
+] as const;
+type CodeKind = (typeof CODE_KINDS)[number]["id"];
+
 const DOC_ACCEPT = ".pdf,.docx,.xlsx,.xls,.csv,.txt,.log,.sql,.md,application/pdf,text/plain,text/csv";
 
 export function Composer({
@@ -30,7 +39,8 @@ export function Composer({
 }) {
   const { sttMode, assistantName } = useAppSettings();
   const [text, setText] = useState("");
-  const [mode, setMode] = useState<"chat" | "sql">("chat");
+  const [mode, setMode] = useState<"chat" | "sql" | "code">("chat");
+  const [codeKind, setCodeKind] = useState<CodeKind>("hata");
   const [docs, setDocs] = useState<Doc[]>([]);
   const [images, setImages] = useState<FileUIPart[]>([]);
   const [listening, setListening] = useState<false | "browser" | "recorder">(false);
@@ -59,7 +69,7 @@ export function Composer({
     const ta = taRef.current;
     if (!ta) return;
     ta.style.height = "auto";
-    ta.style.height = Math.min(ta.scrollHeight, mode === "sql" ? 360 : 220) + "px";
+    ta.style.height = Math.min(ta.scrollHeight, mode === "chat" ? 220 : 360) + "px";
   }, [text, mode]);
 
   useEffect(() => () => { recRef.current?.stop(); mediaRef.current?.stop(); }, []);
@@ -72,6 +82,10 @@ export function Composer({
     if (listening) stopListening();
     let body = text.trim();
     if (mode === "sql" && body) body = SQL_PREFIX + body;
+    if (mode === "code" && body) {
+      const k = CODE_KINDS.find((c) => c.id === codeKind) ?? CODE_KINDS[0];
+      body = `${k.ask}\n\`\`\`${k.lang}\n${body.replace(/`{3,}/g, "ʼʼʼ")}\n\`\`\``;
+    }
     for (const d of docs) if (d.text) body += `${body ? "\n\n" : ""}Ekli belge: ${d.name}\n${d.text}`;
     if (!body && images.length) body = "Ekteki görseli incele.";
     onSend({ text: body, files: images });
@@ -112,6 +126,29 @@ export function Composer({
         setDocs((p) => p.filter((d) => d.key !== key));
         toast.error(`${f.name}: ${e instanceof Error ? e.message : "yüklenemedi"}`);
       }
+    }
+  }
+
+  /** Panodaki görseli (ekran görüntüsü) ya da metni ekler. */
+  async function pasteFromClipboard(target: "auto" | "code" = "auto") {
+    try {
+      if (target === "auto" && navigator.clipboard?.read) {
+        const items = await navigator.clipboard.read();
+        const imgs: File[] = [];
+        for (const it of items) {
+          const type = it.types.find((t) => t.startsWith("image/"));
+          if (type) imgs.push(new File([await it.getType(type)], `ekran-goruntusu.${type.split("/")[1] || "png"}`, { type }));
+        }
+        if (imgs.length) { await addImages(imgs); toast.success("Ekran görüntüsü eklendi"); return; }
+      }
+      const t = await navigator.clipboard.readText();
+      if (!t.trim()) { toast.message("Panoda görsel ya da metin yok"); return; }
+      if (target === "code" || (/\n/.test(t) && /(exception|error|hata|ora-\d|at \w|\{|;\s*$)/im.test(t))) setMode((m) => (m === "sql" ? m : "code"));
+      setText((p) => (p.trim() ? p.replace(/\s*$/, "\n") : "") + t);
+      requestAnimationFrame(() => taRef.current?.focus());
+    } catch {
+      toast.message("Panoya erişilemedi. Ctrl+V ile doğrudan mesaj kutusuna yapıştırabilirsin.");
+      taRef.current?.focus();
     }
   }
 
@@ -188,7 +225,7 @@ export function Composer({
       <div
         className={cn(
           "rounded-xl border bg-surface shadow-md transition-colors duration-150 focus-within:border-border-strong",
-          mode === "sql" ? "border-accent/40" : "border-border",
+          mode !== "chat" ? "border-accent/40" : "border-border",
         )}
         onDragOver={(e) => e.preventDefault()}
         onDrop={(e) => {
@@ -208,6 +245,38 @@ export function Composer({
               onClick={() => setMode("chat")}
               className="ml-auto inline-flex size-7 items-center justify-center rounded-sm text-muted hover:bg-surface-2 hover:text-fg"
               aria-label="SQL modunu kapat"
+            >
+              <X className="size-3.5" />
+            </button>
+          </div>
+        )}
+
+        {mode === "code" && (
+          <div className="flex items-center gap-2 border-b border-border px-3 py-2 text-xs">
+            <Code2 className="size-3.5 text-accent-text" />
+            <span className="shrink-0 font-medium text-fg max-sm:hidden">Hata / kod yapıştır</span>
+            <div className="flex min-w-0 flex-1 gap-1 overflow-x-auto" role="radiogroup" aria-label="İçerik türü">
+              {CODE_KINDS.map((k) => (
+                <button
+                  key={k.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={codeKind === k.id}
+                  onClick={() => setCodeKind(k.id)}
+                  className={cn(
+                    "h-7 shrink-0 whitespace-nowrap rounded-sm border px-2 transition-colors duration-150",
+                    codeKind === k.id ? "border-accent/50 bg-accent-soft text-accent-text" : "border-border text-muted hover:text-fg",
+                  )}
+                >
+                  {k.label}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => setMode("chat")}
+              className="ml-auto inline-flex size-7 items-center justify-center rounded-sm text-muted hover:bg-surface-2 hover:text-fg"
+              aria-label="Kod modunu kapat"
             >
               <X className="size-3.5" />
             </button>
@@ -255,21 +324,21 @@ export function Composer({
             onChange={(e) => setText(e.target.value)}
             onKeyDown={(e) => {
               if (e.key !== "Enter" || e.nativeEvent.isComposing) return;
-              const send = mode === "sql" ? e.ctrlKey || e.metaKey : !e.shiftKey;
+              const send = mode !== "chat" ? e.ctrlKey || e.metaKey : !e.shiftKey;
               if (send) { e.preventDefault(); submit(); }
             }}
             onPaste={(e) => {
               const files = Array.from(e.clipboardData.files).filter((f) => f.type.startsWith("image/"));
               if (files.length) { e.preventDefault(); addImages(files); }
             }}
-            rows={mode === "sql" ? 6 : 1}
+            rows={mode === "chat" ? 1 : 6}
             placeholder={
-              listening ? "Dinliyorum…" : mode === "sql" ? "Sorgu sonucunu buraya yapıştır (tablo, CSV, JSON)… Ctrl+Enter ile gönder" : (assistantName.trim() ? `${assistantName.trim()}’a bir şey sor…` : "Bir şey sor…")
+              listening ? "Dinliyorum…" : mode === "sql" ? "Sorgu sonucunu buraya yapıştır (tablo, CSV, JSON)… Ctrl+Enter ile gönder" : mode === "code" ? "Hata mesajını, logu ya da kodu buraya yapıştır… Ctrl+Enter ile gönder" : (assistantName.trim() ? `${assistantName.trim()}’a bir şey sor…` : "Bir şey sor…")
             }
             aria-label="Mesaj"
             className={cn(
               "block w-full resize-none bg-transparent px-4 pt-3.5 pb-2 text-[15px] leading-6 text-fg placeholder:text-subtle focus:outline-none",
-              mode === "sql" && "font-mono text-[13px] leading-5",
+              mode !== "chat" && "font-mono text-[13px] leading-5",
             )}
           />
         </div>
@@ -280,6 +349,19 @@ export function Composer({
           </button>
           <button type="button" className={iconBtn} onClick={() => imgInput.current?.click()} aria-label="Görsel ekle" title="Görsel ekle (Ctrl+V ile ekran görüntüsü de yapıştırabilirsin)">
             <ImagePlus className="size-[18px]" />
+          </button>
+          <button type="button" className={cn(iconBtn, "max-md:hidden")} onClick={() => pasteFromClipboard()} aria-label="Panodan yapıştır" title="Panodan yapıştır (ekran görüntüsü ya da metin)">
+            <ClipboardPaste className="size-[18px]" />
+          </button>
+          <button
+            type="button"
+            className={cn(iconBtn, mode === "code" && "bg-accent-soft text-accent-text hover:bg-accent-soft hover:text-accent-text")}
+            onClick={() => setMode((m) => (m === "code" ? "chat" : "code"))}
+            aria-pressed={mode === "code"}
+            aria-label="Hata / kod yapıştır"
+            title="Hata mesajı, log ya da kod yapıştır"
+          >
+            <Code2 className="size-[18px]" />
           </button>
           <button type="button" className={cn(iconBtn, "md:hidden")} onClick={() => camInput.current?.click()} aria-label="Fotoğraf çek">
             <Camera className="size-[18px]" />
@@ -342,7 +424,7 @@ export function Composer({
                 disabled={!canSend}
                 className="inline-flex size-11 items-center justify-center rounded-full bg-accent text-accent-fg shadow-xs transition-colors duration-150 hover:bg-accent-hover disabled:bg-surface-2 disabled:text-subtle disabled:shadow-none md:size-9"
                 aria-label="Gönder"
-                title={mode === "sql" ? "Gönder (Ctrl+Enter)" : "Gönder (Enter)"}
+                title={mode !== "chat" ? "Gönder (Ctrl+Enter)" : "Gönder (Enter)"}
               >
                 <ArrowUp className="size-[18px]" />
               </button>

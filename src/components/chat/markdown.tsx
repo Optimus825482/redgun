@@ -4,7 +4,7 @@ import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { BookOpen, ClipboardList, Database, Globe, Brain, Radio } from "lucide-react";
 import { CopyButton } from "@/components/ui/copy-button";
-import { highlightSql } from "./sql-highlight";
+import { highlightCode } from "./sql-highlight";
 
 // ── Kaynak etiketleri: [KB: ...] [Şema: ...] [Arıza #12] [Web: ...] [C4] [Hafıza: ...]
 const SRC_RE = /\[(KB|Şema|Sema|Arıza|Ariza|Web|C4|Hafıza|Hafiza)((?:\s*[:#·-]\s*|\s+)[^\]\n]{0,160})?\](?!\()/g;
@@ -61,16 +61,19 @@ function nodeText(n: ReactNode): string {
   return "";
 }
 
-function CodeBlock({ lang, code }: { lang: string; code: string }) {
-  const isSql = /^(sql|plsql|oracle)$/i.test(lang);
+export function CodeBlock({ lang, code }: { lang: string; code: string }) {
+  const lines = code.split("\n").length;
   return (
-    <div className="my-4 overflow-hidden rounded-lg border border-border bg-code">
+    <div className="my-4 overflow-hidden rounded-lg border border-border bg-code text-left">
       <div className="flex h-9 items-center justify-between border-b border-border pl-3 pr-1">
-        <span className="font-mono text-[11px] uppercase tracking-wider text-subtle">{lang || "kod"}</span>
+        <span className="font-mono text-[11px] uppercase tracking-wider text-subtle">
+          {lang || "kod"}
+          {lines > 1 && <span className="ml-2 normal-case tracking-normal">{lines} satır</span>}
+        </span>
         <CopyButton text={code} />
       </div>
       <pre className="overflow-x-auto p-3 font-mono text-[13px] leading-6">
-        <code>{isSql ? highlightSql(code) : code}</code>
+        <code>{highlightCode(code, lang)}</code>
       </pre>
     </div>
   );
