@@ -1,3 +1,4 @@
+import { syncPushSubscription } from "@/components/pwa/push";
 import type { ReminderItem } from "@/lib/ai/contracts";
 
 export const TZ = "Europe/Istanbul";
@@ -35,4 +36,5 @@ export const notifyRemindersChanged = () => window.dispatchEvent(new Event(REMIN
 export async function requestNotificationPermission() {
   if (typeof Notification === "undefined" || Notification.permission !== "default") return;
   try { await Notification.requestPermission(); } catch {}
+  if ((Notification.permission as NotificationPermission) === "granted") await syncPushSubscription();
 }

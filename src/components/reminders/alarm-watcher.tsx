@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import { toast } from "sonner";
 import type { ReminderItem } from "@/lib/ai/contracts";
 import { notifyRemindersChanged, patchReminder } from "./utils";
+import { syncPushSubscription } from "@/components/pwa/push";
 
 let ctx: AudioContext | null = null;
 function beep() {
@@ -49,6 +50,7 @@ export function AlarmWatcher() {
       } catch {}
     }
     window.addEventListener("pointerdown", unlock, { once: true });
+    syncPushSubscription(); // izin daha önce verildiyse bu cihazın push aboneliğini tazele
 
     function show(r: ReminderItem) {
       if (seen.current.has(r.id)) return;

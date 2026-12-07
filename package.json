@@ -38,6 +38,7 @@
     "sonner": "^2.0.8",
     "tailwind-merge": "^3.7.3",
     "unpdf": "^2.2.3",
+    "web-push": "^4.0.0",
     "xlsx": "^0.18.5",
     "zod": "^4.6.7"
   },
@@ -47,6 +48,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/sax": "^1.2.7",
+    "@types/web-push": "^3.6.4",
     "drizzle-kit": "^0.31.11",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",

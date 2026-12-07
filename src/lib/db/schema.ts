@@ -30,6 +30,8 @@ export const appSettings = pgTable("app_settings", {
   ttsEnabled: boolean("tts_enabled").notNull().default(false),
   ttsVoice: text("tts_voice"),
   sttMode: text("stt_mode").notNull().default("browser"), // 'browser'|'provider'
+  vapidPublic: text("vapid_public"), // web push (ilk kullanımda otomatik üretilir)
+  vapidPrivateEnc: text("vapid_private_enc"),
   updatedAt: ts("updated_at"),
 });
 
@@ -301,6 +303,7 @@ export const reminders = pgTable("reminders", {
   status: text("status").notNull().default("pending"), // 'pending' | 'fired' | 'done' | 'cancelled'
   firedAt: timestamp("fired_at", { withTimezone: true }),
   routineTaskId: integer("routine_task_id"),
+  pushedAt: timestamp("pushed_at", { withTimezone: true }),
   createdAt: ts("created_at"),
 }, (t) => [index("rem_due_idx").on(t.status, t.dueAt)]);
 
@@ -328,3 +331,15 @@ export const routineTaskRuns = pgTable("routine_task_runs", {
   note: text("note"),
   doneAt: ts("done_at"),
 }, (t) => [uniqueIndex("rtr_task_date").on(t.taskId, t.forDate)]);
+
+// Web push abonelikleri (her cihaz/tarayıcı bir kayıt)
+export const pushSubscriptions = pgTable("push_subscriptions", {
+  id: serial("id").primaryKey(),
+  endpoint: text("endpoint").notNull(),
+  p256dh: text("p256dh").notNull(),
+  auth: text("auth").notNull(),
+  userAgent: text("user_agent"),
+  failures: integer("failures").notNull().default(0),
+  lastSuccessAt: timestamp("last_success_at", { withTimezone: true }),
+  createdAt: ts("created_at"),
+}, (t) => [uniqueIndex("push_endpoint").on(t.endpoint)]);

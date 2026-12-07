@@ -1,9 +1,10 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
-import { Bell, Plus, X } from "lucide-react";
+import { Plus, X } from "lucide-react";
 import { toast } from "sonner";
 import type { ReminderItem } from "@/lib/ai/contracts";
 import { Button } from "@/components/ui/button";
+import { PushCard } from "@/components/pwa/push-card";
 import { Field, inputCls } from "@/components/settings/ui";
 import { REMINDERS_CHANGED, formatDue, istanbulLocalToIso, notifyRemindersChanged, patchReminder, requestNotificationPermission } from "@/components/reminders/utils";
 
@@ -12,8 +13,6 @@ const STATUS_TR: Record<string, string> = { done: "Tamamlandı", cancelled: "İp
 export function RemindersTab() {
   const [items, setItems] = useState<ReminderItem[] | null>(null);
   const [adding, setAdding] = useState(false);
-  const [perm, setPerm] = useState<string>("granted");
-  useEffect(() => { if (typeof Notification !== "undefined") setPerm(Notification.permission); }, []);
 
   const load = useCallback(() => {
     fetch("/api/reminders?status=all", { cache: "no-store" }).then((r) => (r.ok ? r.json() : [])).then(setItems).catch(() => setItems([]));
@@ -45,8 +44,8 @@ export function RemindersTab() {
 
   return (
     <div className="space-y-4">
+      <PushCard />
       <div className="flex flex-wrap justify-end gap-2">
-        {perm === "default" && <Button variant="outline" onClick={async () => { await requestNotificationPermission(); setPerm(Notification.permission); }}><Bell /> Bildirimlere izin ver</Button>}
         {!adding && <Button variant="primary" onClick={() => setAdding(true)}><Plus /> Hatırlatıcı ekle</Button>}
       </div>
       {adding && <ReminderForm onDone={() => { setAdding(false); load(); notifyRemindersChanged(); }} />}

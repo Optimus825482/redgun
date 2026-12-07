@@ -2,6 +2,7 @@ import "server-only";
 import { and, asc, eq, gte, inArray, lte, lt, sql } from "drizzle-orm";
 import { db, schema } from "@/lib/db/client";
 import type { ReminderItem, RoutineSchedule, RoutineTaskItem, TodayRoutineItem } from "@/lib/ai/contracts";
+import { sendPushToAll } from "@/lib/push";
 import { isDueOn, istanbulDateTimeToUtc, scheduleText, timeIstanbul, todayIstanbul } from "./schedule";
 
 const { reminders, routineTasks, routineTaskRuns } = schema;
@@ -78,7 +79,26 @@ export async function getDueReminders(now: Date = new Date()): Promise<ReminderI
 
   const rows = await db.update(reminders).set({ status: "fired", firedAt: now })
     .where(and(eq(reminders.status, "pending"), lte(reminders.dueAt, now))).returning();
-  return rows.sort((a, b) => a.dueAt.getTime() - b.dueAt.getTime()).map(toReminder);
+  const fired = rows.sort((a, b) => a.dueAt.getTime() - b.dueAt.getTime()).map(toReminder);
+  // Web push: uygulama kapalı olsa da cihazlara bildirim (aynı tag ile istemci bildirimi üstüne yazar, çift olmaz)
+  for (const r of fired) {
+    try {
+      const n = await sendPushToAll({ title: "⏰ Hatırlatıcı", body: r.note ? `${r.title} — ${r.note}` : r.title, tag: `reminder-${r.id}`, url: "/gorevler", reminderId: r.id });
+      if (n > 0) await db.update(reminders).set({ pushedAt: new Date() }).where(eq(reminders.id, r.id));
+    } catch (e) { console.error("[push] gönderilemedi", e instanceof Error ? e.message : e); }
+  }
+  return fired;
+}
+
+/** Sunucu döngüsü ve istemci yoklaması için ortak giriş: zamanı gelenleri ateşler (push dahil). */
+export const dispatchDueReminders = getDueReminders;
+
+/** Ateşlenmiş ama henüz onaylanmamış (Tamam/ertele yapılmamış) son 24 saatteki alarmlar. */
+export async function getActiveAlarms(now: Date = new Date()): Promise<ReminderItem[]> {
+  const rows = await db.select().from(reminders)
+    .where(and(eq(reminders.status, "fired"), gte(reminders.firedAt, new Date(now.getTime() - 24 * 3600_000))))
+    .orderBy(asc(reminders.dueAt));
+  return rows.map(toReminder);
 }
 
 // ───────── Rutin görevler ─────────
