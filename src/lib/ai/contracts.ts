@@ -27,6 +27,7 @@ export const TOOL_NAMES = {
   analyzeResult: "analyze_result",
   errorCodeLookup: "error_code_lookup",
   webSearch: "web_search",
+  webFetch: "web_fetch",
   saveIncident: "save_incident",
 } as const;
 
@@ -64,6 +65,8 @@ export type RecallHit = {
 };
 
 export type WebResult = { title: string; url: string; snippet: string };
+export type WebSearchOutput = { provider: string; results: WebResult[] };
+export type WebFetchOutput = { url: string; title: string; text: string; truncated: boolean; via: "direct" | "jina" };
 
 export type UploadResult = {
   id: number;

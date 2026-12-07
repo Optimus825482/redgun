@@ -8,6 +8,9 @@ import { callEmbeddings, ensureVectorIndex } from "@/lib/embed";
 import { reembedAll, pendingEmbeddingJobs } from "@/lib/embed/worker";
 import { decrypt, encrypt } from "@/lib/security/crypto";
 import { guard, httpMessage, trError, type R } from "./guard";
+import { SEARCH_KINDS, SEARCH_PROVIDERS } from "@/lib/web/providers";
+import { searchWith } from "@/lib/web/search";
+import { fetchPage } from "@/lib/web/fetch";
 
 const fail = (e: unknown): { ok: false; error: string } => ({ ok: false, error: e instanceof z.ZodError ? (e.issues[0]?.message ?? "Geçersiz değer") : trError(e) });
 const url = z.string().trim().url("Geçerli bir base URL girin (https://…)").refine((u) => /^https?:\/\//.test(u), "URL http(s):// ile başlamalı").transform((u) => u.replace(/\/+$/, ""));
@@ -231,49 +234,82 @@ export async function embeddingProgress(): Promise<R<{ pending: number }>> {
 }
 
 // ───────── Web arama ─────────
-export async function saveSearch(input: { kind: string; apiKey?: string; active: boolean }): Promise<R> {
+const searchInput = z.object({
+  id: z.number().int().optional(),
+  kind: z.enum(SEARCH_KINDS),
+  apiKey: z.string().trim().optional(),
+  baseUrl: z.string().trim().optional(),
+  active: z.boolean(),
+});
+
+export async function saveSearchProvider(input: z.input<typeof searchInput>): Promise<R<{ id: number }>> {
   try {
     await guard();
-    const v = z.object({ kind: z.enum(["tavily", "brave"]), apiKey: z.string().trim().optional(), active: z.boolean() }).parse(input);
-    const [p] = await db.select().from(schema.searchProviders).orderBy(asc(schema.searchProviders.id)).limit(1);
-    if (p) {
-      const set: Partial<typeof schema.searchProviders.$inferInsert> = { kind: v.kind, active: v.active };
+    const v = searchInput.parse(input);
+    const meta = SEARCH_PROVIDERS[v.kind];
+    const baseUrl = meta.needsUrl ? v.baseUrl || "" : null;
+    if (meta.needsUrl && !/^https?:\/\/[^\s]+$/i.test(baseUrl ?? "")) return { ok: false, error: "Geçerli bir adres girin (https://…)" };
+    if (v.id) {
+      const [p] = await db.select().from(schema.searchProviders).where(eq(schema.searchProviders.id, v.id)).limit(1);
+      if (!p) return { ok: false, error: "Sağlayıcı bulunamadı" };
+      const set: Partial<typeof schema.searchProviders.$inferInsert> = { kind: v.kind, active: v.active, baseUrl };
       if (v.apiKey) set.apiKeyEnc = encrypt(v.apiKey);
-      else if (p.kind !== v.kind) return { ok: false, error: "Tür değiştiğinde yeni API anahtarı girilmeli" };
-      await db.update(schema.searchProviders).set(set).where(eq(schema.searchProviders.id, p.id));
-    } else {
-      if (!v.apiKey) return { ok: false, error: "API anahtarı gerekli" };
-      await db.insert(schema.searchProviders).values({ kind: v.kind, active: v.active, apiKeyEnc: encrypt(v.apiKey) });
+      else if (p.kind !== v.kind) set.apiKeyEnc = null;
+      if (meta.needsKey && !set.apiKeyEnc && !(p.kind === v.kind && p.apiKeyEnc)) return { ok: false, error: "API anahtarı gerekli" };
+      await db.update(schema.searchProviders).set(set).where(eq(schema.searchProviders.id, v.id));
+      return { ok: true, id: v.id };
     }
+    if (meta.needsKey && !v.apiKey) return { ok: false, error: "API anahtarı gerekli" };
+    const all = await db.select({ priority: schema.searchProviders.priority }).from(schema.searchProviders);
+    const priority = all.reduce((m, r) => Math.max(m, r.priority + 1), 0);
+    const [row] = await db.insert(schema.searchProviders)
+      .values({ kind: v.kind, active: v.active, baseUrl, priority, apiKeyEnc: v.apiKey ? encrypt(v.apiKey) : null })
+      .returning({ id: schema.searchProviders.id });
+    return { ok: true, id: row.id };
+  } catch (e) { return fail(e); }
+}
+
+export async function deleteSearchProvider(id: number): Promise<R> {
+  try {
+    await guard();
+    await db.delete(schema.searchProviders).where(eq(schema.searchProviders.id, id));
     return { ok: true };
   } catch (e) { return fail(e); }
 }
 
-export async function testSearch(input: { kind: string; apiKey?: string }): Promise<R<{ count: number; ms: number }>> {
+/** Sırayı kaydeder: ids listesindeki sıra = deneme önceliği. */
+export async function reorderSearchProviders(ids: number[]): Promise<R> {
   try {
     await guard();
+    const v = z.array(z.number().int()).max(50).parse(ids);
+    await db.transaction(async (tx) => {
+      for (const [i, id] of v.entries()) await tx.update(schema.searchProviders).set({ priority: i }).where(eq(schema.searchProviders.id, id));
+    });
+    return { ok: true };
+  } catch (e) { return fail(e); }
+}
+
+export async function testSearch(input: { id?: number; kind: string; apiKey?: string; baseUrl?: string }): Promise<R<{ count: number; ms: number; sample?: string }>> {
+  try {
+    await guard();
+    const kind = z.enum(SEARCH_KINDS).parse(input.kind);
     let key = input.apiKey?.trim() ?? "";
-    if (!key) {
-      const [p] = await db.select().from(schema.searchProviders).orderBy(asc(schema.searchProviders.id)).limit(1);
-      if (p && p.kind === input.kind) key = decrypt(p.apiKeyEnc);
+    if (!key && input.id) {
+      const [p] = await db.select().from(schema.searchProviders).where(eq(schema.searchProviders.id, input.id)).limit(1);
+      if (p?.apiKeyEnc && p.kind === kind) key = decrypt(p.apiKeyEnc);
     }
-    if (!key) return { ok: false, error: "API anahtarı gerekli" };
+    if (SEARCH_PROVIDERS[kind].needsKey && !key) return { ok: false, error: "API anahtarı gerekli" };
     const t0 = Date.now();
-    let count = 0;
-    if (input.kind === "brave") {
-      const res = await fetch("https://api.search.brave.com/res/v1/web/search?q=Karmed%20HBYS&count=3", {
-        headers: { "X-Subscription-Token": key, accept: "application/json" }, signal: AbortSignal.timeout(20_000),
-      });
-      if (!res.ok) return { ok: false, error: httpMessage(res.status) };
-      count = ((await res.json()) as { web?: { results?: unknown[] } }).web?.results?.length ?? 0;
-    } else {
-      const res = await fetch("https://api.tavily.com/search", {
-        method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
-        body: JSON.stringify({ query: "Karmed HBYS", max_results: 3 }), signal: AbortSignal.timeout(20_000),
-      });
-      if (!res.ok) return { ok: false, error: httpMessage(res.status) };
-      count = ((await res.json()) as { results?: unknown[] }).results?.length ?? 0;
-    }
-    return { ok: true, count, ms: Date.now() - t0 };
+    const r = await searchWith({ kind, key, baseUrl: input.baseUrl?.trim() || null }, "ORA-12541 TNS no listener", 3);
+    return { ok: true, count: r.length, ms: Date.now() - t0, sample: r[0]?.title };
+  } catch (e) { return fail(e); }
+}
+
+export async function testFetch(url: string): Promise<R<{ title: string; chars: number; via: string; ms: number }>> {
+  try {
+    await guard();
+    const t0 = Date.now();
+    const p = await fetchPage(z.string().url().parse(url.trim()), 4000);
+    return { ok: true, title: p.title, chars: p.text.length, via: p.via, ms: Date.now() - t0 };
   } catch (e) { return fail(e); }
 }

@@ -16,7 +16,7 @@ Uygulama (`app`) ve veritabanı (`db`, pgvector) aynı Coolify kaynağında **ik
    > `SERVICE_REALBASE64_ENCKEY` kurulumdan sonra **değiştirilmemeli**; kayıtlı API anahtarları bununla şifrelidir.
 6. **Deploy.** İlk açılışta container kendiliğinden migrasyon, seed ve bilgi tabanı yüklemesini (2.727 Karmed tablosu + kılavuzlar) yapar; birkaç dakika sürebilir.
 7. **Giriş:** `https://tamerhan.erkanerdem.online` — ilk şifre `123456Aa`, **Ayarlar → Güvenlik**'ten değiştirin.
-8. **Ayarlar'da sırayla:** LLM sağlayıcısı ekle → model ekle ve test et → **Model Rolleri**'nde "Ana sohbet"e ata → **Embedding**'de Voyage AI anahtarını ve modelini ekleyip "Aktif yap" → (isteğe bağlı) Web Arama anahtarı, asistan adı ve SOUL.
+8. **Ayarlar'da sırayla:** LLM sağlayıcısı ekle → model ekle ve test et → **Model Rolleri**'nde "Ana sohbet"e ata → **Embedding**'de Voyage AI anahtarını ve modelini ekleyip "Aktif yap" → (isteğe bağlı) Web Arama sağlayıcısı (anahtarsız DuckDuckGo varsayılan; Tavily/Brave/Exa/Serper/Jina ücretsiz kotalı, SearXNG kendi sunucun), asistan adı ve SOUL.
 9. **Bildirimler:** Görevler → Hatırlatıcılar → "Bildirimleri aç" (her cihazda bir kez). iPhone/iPad'de önce Safari → Paylaş → Ana Ekrana Ekle.
 
 ### Alan adını değiştirme

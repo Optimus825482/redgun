@@ -97,8 +97,10 @@ export const embeddingModels = pgTable("embedding_models", {
 
 export const searchProviders = pgTable("search_providers", {
   id: serial("id").primaryKey(),
-  kind: text("kind").notNull(), // 'tavily' | 'brave'
-  apiKeyEnc: text("api_key_enc").notNull(),
+  kind: text("kind").notNull(), // SearchKind: duckduckgo | searxng | tavily | brave | exa | serper | jina
+  apiKeyEnc: text("api_key_enc"), // anahtarsız sağlayıcılarda (duckduckgo, searxng) boş
+  baseUrl: text("base_url"), // searxng örnek adresi
+  priority: integer("priority").notNull().default(0), // küçük olan önce denenir
   active: boolean("active").notNull().default(true),
   createdAt: ts("created_at"),
 });

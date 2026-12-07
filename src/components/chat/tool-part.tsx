@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
-import { AlarmClock, AlertCircle, ChevronRight, ExternalLink, History, ListChecks, Loader2, Wrench } from "lucide-react";
-import type { ReminderItem, RoutineTaskItem, TodayRoutineItem, IncidentDraft, RecallHit, SqlCardOutput, WebResult } from "@/lib/ai/contracts";
+import { AlarmClock, AlertCircle, ChevronRight, ExternalLink, FileText, History, ListChecks, Loader2, Wrench } from "lucide-react";
+import type { ReminderItem, RoutineTaskItem, TodayRoutineItem, IncidentDraft, RecallHit, SqlCardOutput, WebFetchOutput, WebResult } from "@/lib/ai/contracts";
 import { TOOL_NAMES, REMINDER_TOOL_NAMES as RT } from "@/lib/ai/contracts";
 import { formatDue, notifyRemindersChanged, patchReminder, requestNotificationPermission } from "@/components/reminders/utils";
 import { cn } from "@/components/ui/cn";
@@ -27,6 +27,7 @@ const RUNNING: Record<string, string> = {
   [TOOL_NAMES.analyzeResult]: "Sonucu analiz ediyor…",
   [TOOL_NAMES.errorCodeLookup]: "Hata kodunu arıyor…",
   [TOOL_NAMES.webSearch]: "Web’de arıyor…",
+  [TOOL_NAMES.webFetch]: "Sayfayı okuyor…",
   [TOOL_NAMES.saveIncident]: "Arıza kaydı hazırlıyor…",
   [RT.setReminder]: "Hatırlatıcı kuruyor…",
   [RT.listReminders]: "Hatırlatıcılara bakıyor…",
@@ -146,6 +147,26 @@ export function ToolPart({ part }: { part: AnyToolPart }) {
               <span className="shrink-0 text-subtle">{hostOf(r.url)}</span>
             </a>
           ))}
+        </div>
+      );
+    }
+    case TOOL_NAMES.webFetch: {
+      const f = out as WebFetchOutput | undefined;
+      if (!f?.url) return null;
+      return (
+        <div className="my-2">
+          <a
+            href={f.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={f.url}
+            className="inline-flex max-w-full items-center gap-1.5 rounded-md border border-border bg-surface px-2 py-1 text-xs text-muted transition-colors duration-150 hover:border-border-strong hover:text-fg"
+          >
+            <FileText className="size-3 shrink-0 text-accent-text" />
+            <span className="shrink-0">Okundu:</span>
+            <span className="truncate text-fg">{f.title || hostOf(f.url)}</span>
+            <span className="shrink-0 text-subtle">{hostOf(f.url)}</span>
+          </a>
         </div>
       );
     }

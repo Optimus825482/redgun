@@ -7,7 +7,7 @@ import { analyzeResultTool, generateSqlTool, sqlLibraryTool } from "./sql";
 import {
   cancelReminderTool, completeRoutineTaskTool, createRoutineTaskTool, listRemindersTool, listRoutineTasksTool, setReminderTool,
 } from "./reminders";
-import { webSearchTool } from "./web";
+import { webFetchTool, webSearchTool } from "./web";
 
 export function buildTools(ctx: { conversationId: string; settings: AppSettings }) {
   return {
@@ -20,6 +20,7 @@ export function buildTools(ctx: { conversationId: string; settings: AppSettings 
     [TOOL_NAMES.analyzeResult]: analyzeResultTool,
     [TOOL_NAMES.errorCodeLookup]: errorCodeLookupTool,
     [TOOL_NAMES.webSearch]: webSearchTool,
+    [TOOL_NAMES.webFetch]: webFetchTool,
     [TOOL_NAMES.saveIncident]: saveIncidentTool(ctx.conversationId),
     [REMINDER_TOOL_NAMES.setReminder]: setReminderTool(ctx.conversationId),
     [REMINDER_TOOL_NAMES.listReminders]: listRemindersTool,
