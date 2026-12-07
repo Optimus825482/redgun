@@ -3,7 +3,7 @@
 // POST /api/chat   body: { id: conversationId, messages: UIMessage[] }  → AI SDK UI message stream
 //   - Yalnızca son kullanıcı mesajı sunucuda DB'ye yazılır; geçmiş DB'den okunur.
 //   - Ekler: kullanıcı mesajında FileUIPart (görsel: data URL) ve metne gömülü belge metni.
-// GET  /api/conversations                 → ConversationListItem[]
+// GET  /api/conversations[?arsiv=1]      → ConversationListItem[] (varsayılan arşivsizler; arsiv=1 yalnız arşivdekiler)
 // GET  /api/conversations/[id]            → { conversation, messages: UIMessage[] }
 // PATCH/DELETE /api/conversations/[id]     → başlık/pin güncelle; DELETE yalnızca arşivden gizlemez — silmez (hafıza kalıcı)
 // POST /api/upload (multipart file)       → UploadResult
@@ -77,7 +77,7 @@ export type UploadResult = {
   truncated?: boolean;
 };
 
-export type ConversationListItem = { id: string; title: string; updatedAt: string; pinned: boolean };
+export type ConversationListItem = { id: string; title: string; updatedAt: string; pinned: boolean; archived: boolean };
 export type IncidentListItem = IncidentDraft & { status: "draft" | "confirmed"; occurredAt: string };
 
 // ───────── Hatırlatıcılar ve rutin görevler ─────────

@@ -32,7 +32,7 @@ export async function saveMessage(
       id: msg.id, conversationId, seq, role: msg.role, parts: msg.parts, text, sources: sources ?? null,
     });
   }
-  await db.update(schema.conversations).set({ updatedAt: new Date() }).where(eq(schema.conversations.id, conversationId));
+  await db.update(schema.conversations).set({ updatedAt: new Date(), archivedAt: null }).where(eq(schema.conversations.id, conversationId)); // yeni mesaj arşivden çıkarır
   if (text) await enqueueEmbedding("message", msg.id);
   return { seq, text };
 }

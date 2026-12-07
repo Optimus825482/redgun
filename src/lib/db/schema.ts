@@ -113,6 +113,7 @@ export const conversations = pgTable("conversations", {
   summary: text("summary"),
   summarizedUpTo: integer("summarized_up_to").notNull().default(0), // L1→L2 özetlenen son mesaj sırası
   pinned: boolean("pinned").notNull().default(false),
+  archivedAt: timestamp("archived_at", { withTimezone: true }), // dolu = arşivde (silinmez, hafızada kalır)
   createdAt: ts("created_at"),
   updatedAt: ts("updated_at"),
 }, (t) => [index("conv_updated_idx").on(t.updatedAt)]);
