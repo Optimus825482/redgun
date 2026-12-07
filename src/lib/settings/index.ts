@@ -15,5 +15,6 @@ export async function getActiveSoul(assistantName?: string): Promise<{ id: numbe
   const name = assistantName ?? (await getSettings()).assistantName;
   const [s] = await db.select().from(schema.soulVersions).where(eq(schema.soulVersions.active, true)).orderBy(desc(schema.soulVersions.id)).limit(1);
   const raw = s?.content ?? "";
-  return { id: s?.id ?? 0, raw, content: raw.replaceAll("{{asistan_adi}}", name) };
+  const shown = name.trim() || "(henüz bir adın yok; Tamer Ayarlar > Asistan bölümünden verebilir. Kendine ad uydurma, kendinden asistan diye bahset)";
+  return { id: s?.id ?? 0, raw, content: raw.replaceAll("{{asistan_adi}}", shown) };
 }

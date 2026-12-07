@@ -76,3 +76,39 @@ export type UploadResult = {
 
 export type ConversationListItem = { id: string; title: string; updatedAt: string; pinned: boolean };
 export type IncidentListItem = IncidentDraft & { status: "draft" | "confirmed"; occurredAt: string };
+
+// ───────── Hatırlatıcılar ve rutin görevler ─────────
+// GET    /api/reminders?status=pending|all        → ReminderItem[] (dueAt artan)
+// POST   /api/reminders  {title, note?, dueAt(ISO)} → ReminderItem (createdBy 'user')
+// PATCH  /api/reminders/[id] {status?: 'done'|'cancelled', dueAt?} → ReminderItem   (erteleme = yeni dueAt + status 'pending')
+// GET    /api/reminders/due                        → ReminderItem[]: zamanı gelmiş 'pending' kayıtlar; dönerken 'fired' işaretlenir.
+//        Ayrıca bugünün saatli rutin görevleri için (remind=true, saati geçmiş, bugün için hatırlatıcı yoksa) hatırlatıcı üretip döndürür.
+//        İstemci 30 sn'de bir yoklar → alarm (ses + bildirim + toast: Tamam / 10 dk ertele).
+// GET    /api/routines                              → RoutineTaskItem[]
+// POST   /api/routines {title, description?, schedule, time?, remind?} → RoutineTaskItem
+// PATCH  /api/routines/[id] {...alanlar, active?}   → RoutineTaskItem      DELETE /api/routines/[id] → {ok:true}
+// GET    /api/routines/today                       → TodayRoutineItem[] (bugün vadesi gelen aktif görevler + durum)
+// POST   /api/routines/[id]/runs {forDate?(YYYY-MM-DD), status: 'done'|'skipped'|'undo', note?} → TodayRoutineItem
+// Tarih/saat yorumu her zaman Europe/Istanbul.
+export type RoutineSchedule =
+  | { type: "daily" } | { type: "weekly"; days: number[] } | { type: "monthly"; day: number } | { type: "once"; date: string };
+
+export type ReminderItem = {
+  id: number; title: string; note: string | null; dueAt: string;
+  createdBy: "user" | "assistant"; status: "pending" | "fired" | "done" | "cancelled"; routineTaskId: number | null;
+};
+export type RoutineTaskItem = {
+  id: number; title: string; description: string | null; schedule: RoutineSchedule;
+  time: string | null; remind: boolean; active: boolean; scheduleText: string; // ör. "Her gün 08:30", "Pzt, Çar, Cum"
+};
+export type TodayRoutineItem = RoutineTaskItem & { forDate: string; runStatus: "done" | "skipped" | null; doneAt: string | null };
+
+// Asistan araçları (part.type === `tool-<ad>`)
+export const REMINDER_TOOL_NAMES = {
+  setReminder: "set_reminder",
+  listReminders: "list_reminders",
+  cancelReminder: "cancel_reminder",
+  listRoutineTasks: "list_routine_tasks",
+  createRoutineTask: "create_routine_task",
+  completeRoutineTask: "complete_routine_task",
+} as const;

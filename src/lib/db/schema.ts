@@ -19,7 +19,7 @@ const ts = (n: string) => timestamp(n, { withTimezone: true }).notNull().default
 // ───────── Ayarlar ─────────
 export const appSettings = pgTable("app_settings", {
   id: integer("id").primaryKey().default(1), // tek satır
-  assistantName: text("assistant_name").notNull().default("Redgun"),
+  assistantName: text("assistant_name").notNull().default(""), // boş = henüz isim verilmedi
   passwordHash: text("password_hash").notNull(),
   passwordIsDefault: boolean("password_is_default").notNull().default(true),
   sessionVersion: integer("session_version").notNull().default(1), // şifre değişince artar → diğer oturumlar düşer
@@ -289,3 +289,42 @@ export const loginAttempts = pgTable("login_attempts", {
   lockedUntil: timestamp("locked_until", { withTimezone: true }),
   updatedAt: ts("updated_at"),
 });
+
+// ───────── Hatırlatıcılar ve rutin görevler ─────────
+export const reminders = pgTable("reminders", {
+  id: serial("id").primaryKey(),
+  title: text("title").notNull(),
+  note: text("note"),
+  dueAt: timestamp("due_at", { withTimezone: true }).notNull(),
+  createdBy: text("created_by").notNull().default("user"), // 'user' | 'assistant'
+  conversationId: text("conversation_id"),
+  status: text("status").notNull().default("pending"), // 'pending' | 'fired' | 'done' | 'cancelled'
+  firedAt: timestamp("fired_at", { withTimezone: true }),
+  routineTaskId: integer("routine_task_id"),
+  createdAt: ts("created_at"),
+}, (t) => [index("rem_due_idx").on(t.status, t.dueAt)]);
+
+// schedule: { type: 'daily' } | { type: 'weekly', days: number[] (1=Pzt..7=Paz) } | { type: 'monthly', day: number (1-31) } | { type: 'once', date: 'YYYY-MM-DD' }
+export type RoutineSchedule =
+  | { type: "daily" } | { type: "weekly"; days: number[] } | { type: "monthly"; day: number } | { type: "once"; date: string };
+
+export const routineTasks = pgTable("routine_tasks", {
+  id: serial("id").primaryKey(),
+  title: text("title").notNull(),
+  description: text("description"),
+  schedule: jsonb("schedule").$type<RoutineSchedule>().notNull(),
+  time: text("time"), // 'HH:MM' Europe/Istanbul; varsa o saatte alarm
+  remind: boolean("remind").notNull().default(true),
+  active: boolean("active").notNull().default(true),
+  createdAt: ts("created_at"),
+  updatedAt: ts("updated_at"),
+});
+
+export const routineTaskRuns = pgTable("routine_task_runs", {
+  id: serial("id").primaryKey(),
+  taskId: integer("task_id").notNull().references(() => routineTasks.id, { onDelete: "cascade" }),
+  forDate: text("for_date").notNull(), // 'YYYY-MM-DD' (Europe/Istanbul)
+  status: text("status").notNull().default("done"), // 'done' | 'skipped'
+  note: text("note"),
+  doneAt: ts("done_at"),
+}, (t) => [uniqueIndex("rtr_task_date").on(t.taskId, t.forDate)]);
