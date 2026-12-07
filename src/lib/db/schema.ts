@@ -27,6 +27,7 @@ export const appSettings = pgTable("app_settings", {
   schemaOwner: text("schema_owner").notNull().default("HBYS"),
   dbPrivilege: text("db_privilege").notNull().default("unknown"), // 'dba'|'catalog'|'hbys'|'unknown'
   responseLength: text("response_length").notNull().default("normal"), // 'kisa'|'normal'|'detayli'
+  userProfile: text("user_profile").notNull().default(""), // Tamer hakkında kalıcı bilgiler (her istekte bağlama eklenir)
   ttsEnabled: boolean("tts_enabled").notNull().default(false),
   ttsVoice: text("tts_voice"),
   sttMode: text("stt_mode").notNull().default("browser"), // 'browser'|'provider'

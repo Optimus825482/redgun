@@ -7,6 +7,7 @@ import { z } from "zod";
 import { db, schema } from "@/lib/db/client";
 import { getSettings } from "@/lib/settings";
 import { getModelForRole } from "@/lib/ai/registry";
+import { buildInstructions } from "@/lib/ai/prompt";
 import { createSession, destroySession, hashPassword, verifyPassword } from "@/lib/security/session";
 import { guard, trError, type R } from "./guard";
 
@@ -14,12 +15,13 @@ const fail = (e: unknown): { ok: false; error: string } => ({ ok: false, error: 
 const touch = () => ({ updatedAt: new Date() });
 
 // ───────── Asistan ─────────
-export async function saveAssistant(input: { assistantName: string; responseLength: string }): Promise<R> {
+export async function saveAssistant(input: { assistantName: string; responseLength: string; userProfile?: string }): Promise<R> {
   try {
     await guard();
     const v = z.object({
       assistantName: z.string().trim().max(40, "Asistan adı en fazla 40 karakter"),
       responseLength: z.enum(["kisa", "normal", "detayli"]),
+      userProfile: z.string().trim().max(4000, "Tamer hakkındaki bilgiler en fazla 4.000 karakter").optional(),
     }).parse(input);
     await db.update(schema.appSettings).set({ ...v, ...touch() }).where(eq(schema.appSettings.id, 1));
     return { ok: true };
@@ -66,11 +68,12 @@ export async function trySoul(content: string, question: string): Promise<R<{ te
     await guard();
     const m = await getModelForRole("chat");
     if (!m) return { ok: false, error: "Önce Model Rolleri sekmesinden bir ana sohbet (chat) modeli atayın" };
-    const name = (await getSettings()).assistantName;
+    const settings = await getSettings();
+    const shown = settings.assistantName.trim() || "(henüz bir adın yok; kendine ad uydurma, kendinden asistan diye bahset)";
     const t0 = Date.now();
     const { text } = await generateText({
       model: m.model,
-      instructions: `${content.replaceAll("{{asistan_adi}}", name)}\n\nYalnız Türkçe yanıt ver.`,
+      instructions: buildInstructions({ settings, soul: content.replaceAll("{{asistan_adi}}", shown) }),
       prompt: question.slice(0, 500) || "Kendini kısaca tanıt",
       maxOutputTokens: 500,
       abortSignal: AbortSignal.timeout(60_000),

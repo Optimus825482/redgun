@@ -1,0 +1,1 @@
+ALTER TABLE "app_settings" ADD COLUMN "user_profile" text DEFAULT '' NOT NULL;

@@ -36,6 +36,13 @@
       "when": 1796652206815,
       "tag": "0004_search_providers_multi",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796652706344,
+      "tag": "0005_user_profile",
+      "breakpoints": true
     }
   ]
 }

@@ -11,10 +11,18 @@ if (!s) {
   await sql`insert into app_settings (id, password_hash, password_is_default) values (1, ${await hash(pw)}, true)`;
   console.log("Ayarlar oluşturuldu (ilk şifre ayarlandı)");
 }
-const [soul] = await sql`select id from soul_versions limit 1`;
-if (!soul) {
-  await sql`insert into soul_versions (content, active, note) values (${readFileSync("soul/default-soul.md", "utf8")}, true, 'Varsayılan')`;
+const defaultSoul = readFileSync("soul/default-soul.md", "utf8");
+const souls = await sql`select id, content, note from soul_versions order by id`;
+if (!souls.length) {
+  await sql`insert into soul_versions (content, active, note) values (${defaultSoul}, true, 'Varsayılan')`;
   console.log("Varsayılan SOUL yüklendi");
+} else if (souls.every((v) => String(v.note ?? "").startsWith("Varsayılan")) && souls[souls.length - 1].content !== defaultSoul) {
+  // Tamer SOUL'u hiç düzenlemediyse varsayılanın yeni sürümünü etkinleştir (eski sürümler geçmişte kalır)
+  await sql.begin(async (tx) => {
+    await tx`update soul_versions set active = false where active`;
+    await tx`insert into soul_versions (content, active, note) values (${defaultSoul}, true, 'Varsayılan (güncellendi)')`;
+  });
+  console.log("Varsayılan SOUL güncellendi");
 }
 for (const c of C4_CODES) {
   await sql`insert into c4_error_codes (code, meaning, action) values (${c.code}, ${c.meaning}, ${c.action})

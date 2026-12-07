@@ -11,10 +11,11 @@ import { Card, Field, Notice, fmtDate, inputCls, selectCls, useAction } from "./
 const MAX = 8000;
 export type SoulVersion = { id: number; active: boolean; note: string | null; createdAt: string };
 
-export function AssistantSettings({ name: initName, length: initLen, soul, versions }: { name: string; length: string; soul: string; versions: SoulVersion[] }) {
+export function AssistantSettings({ name: initName, length: initLen, profile: initProfile, soul, versions }: { name: string; length: string; profile: string; soul: string; versions: SoulVersion[] }) {
   const { run, busy } = useAction();
   const [name, setName] = useState(initName);
   const [length, setLength] = useState(initLen);
+  const [profile, setProfile] = useState(initProfile);
   const [text, setText] = useState(soul);
   const [note, setNote] = useState("");
   const [tab, setTab] = useState<"edit" | "preview">("edit");
@@ -33,7 +34,7 @@ export function AssistantSettings({ name: initName, length: initLen, soul, versi
 
   return (
     <>
-      <Card title="Genel" desc="Asistanın adı ve yanıtlarının ayrıntı düzeyi.">
+      <Card title="Genel" desc="Asistanın adı, yanıtlarının ayrıntı düzeyi ve Tamer hakkında her zaman bilmesi gerekenler.">
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Asistan adı"><input className={inputCls} value={name} maxLength={40} placeholder="Henüz bir ad verilmedi" onChange={(e) => setName(e.target.value)} /></Field>
           <Field label="Yanıt uzunluğu">
@@ -42,8 +43,15 @@ export function AssistantSettings({ name: initName, length: initLen, soul, versi
             </select>
           </Field>
         </div>
+        <Field className="mt-4" label="Tamer hakkında kalıcı bilgiler" hint={`Asistan bunları her sohbette bilir (ör. aile, okul, Erkan'la arkadaşlığı). Yalnızca bu sunucudaki veritabanında saklanır. ${profile.length.toLocaleString("tr-TR")} / 4.000`}>
+          <textarea
+            value={profile} maxLength={4000} onChange={(e) => setProfile(e.target.value)} rows={5}
+            placeholder="Ör. Tamer evli ve iki çocuk babası…"
+            className="w-full resize-y rounded-md border border-border bg-bg p-3 text-[13px] leading-relaxed text-fg placeholder:text-subtle transition-colors hover:border-border-strong focus:border-border-strong focus:outline-none"
+          />
+        </Field>
         <div className="mt-4 flex justify-end">
-          <Button variant="primary" disabled={busy || (name === initName && length === initLen)} onClick={() => run(() => saveAssistant({ assistantName: name, responseLength: length }), "Asistan ayarları kaydedildi")}>
+          <Button variant="primary" disabled={busy || (name === initName && length === initLen && profile === initProfile)} onClick={() => run(() => saveAssistant({ assistantName: name, responseLength: length, userProfile: profile }), "Asistan ayarları kaydedildi")}>
             <Save /> Kaydet
           </Button>
         </div>

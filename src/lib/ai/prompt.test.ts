@@ -21,3 +21,10 @@ describe("buildInstructions", () => {
     expect(buildInstructions({ settings, soul: "x" })).not.toContain("GERİ ÇAĞRILAN BAĞLAM");
   });
 });
+
+describe("Tamer profili", () => {
+  it("doluysa kalıcı bilgi bölümü eklenir, boşsa eklenmez", () => {
+    expect(buildInstructions({ settings: { ...settings, userProfile: "Tamer evli." }, soul: "x" })).toContain("# TAMER HAKKINDA (kalıcı bilgi)\nBunları");
+    expect(buildInstructions({ settings: { ...settings, userProfile: "  " }, soul: "x" })).not.toContain("TAMER HAKKINDA");
+  });
+});

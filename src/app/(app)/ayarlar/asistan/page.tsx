@@ -13,7 +13,7 @@ export default async function Page() {
   const active = rows.find((r) => r.active);
   return (
     <AssistantSettings
-      name={s.assistantName} length={s.responseLength} soul={active?.content ?? ""}
+      name={s.assistantName} length={s.responseLength} profile={s.userProfile} soul={active?.content ?? ""}
       versions={rows.map((r) => ({ id: r.id, active: r.active, note: r.note, createdAt: r.createdAt.toISOString() }))}
     />
   );
