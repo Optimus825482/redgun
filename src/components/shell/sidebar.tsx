@@ -1,4 +1,6 @@
 "use client";
+import { SidebarClock } from "@/components/home/sidebar-clock";
+import { AppFooter } from "./app-footer";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -110,6 +112,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
       </div>
 
       <div className="space-y-2 px-3">
+        <SidebarClock />
         <Button variant="primary" className="w-full justify-start" onClick={newChat}>
           <Plus /> Yeni sohbet
         </Button>
@@ -188,6 +191,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           </button>
           <ThemeToggle />
         </div>
+        <AppFooter className="mt-2 border-t border-border pt-3 md:hidden" />
       </div>
     </div>
   );

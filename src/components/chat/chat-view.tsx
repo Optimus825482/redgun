@@ -5,8 +5,6 @@ import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type FileUIPart, type UIMessage } from "ai";
 import { AlertTriangle, ArrowDown, Cpu, RotateCcw, Settings } from "lucide-react";
 import { Greeting } from "@/components/home/greeting";
-import { LeafCalendar } from "@/components/home/leaf-calendar";
-import { DigitalClock } from "@/components/home/digital-clock";
 import { TodayRoutines, UpcomingReminders } from "@/components/home/home-panels";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { useAppSettings, displayName, EVENTS, emit } from "@/components/shell/app-context";
@@ -116,10 +114,6 @@ export function ChatView({ id, initialMessages, isNew }: { id: string; initialMe
           {empty && !error ? (
             <div className="mx-auto flex min-h-full w-full max-w-3xl flex-col justify-center gap-5 px-4 py-6 md:px-6 md:py-10">
               <Greeting />
-              <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-stretch">
-                <LeafCalendar />
-                <DigitalClock />
-              </div>
               <div className="grid gap-3 md:grid-cols-2">
                 <TodayRoutines />
                 <UpcomingReminders />

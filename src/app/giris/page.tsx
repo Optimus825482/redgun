@@ -4,6 +4,7 @@ import { isAuthenticated } from "@/lib/security/session";
 import { LogoMark } from "@/components/ui/logo";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { LoginForm } from "./login-form";
+import { AppFooter } from "@/components/shell/app-footer";
 
 export const metadata: Metadata = { title: "Giriş" };
 
@@ -28,6 +29,7 @@ export default async function LoginPage() {
           <LoginForm />
         </div>
         <p className="mt-6 text-center text-xs text-subtle">Hendek Devlet Hastanesi · Bilgi İşlem</p>
+        <AppFooter className="mt-3" />
       </div>
     </main>
   );

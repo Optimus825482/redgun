@@ -4,6 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { Menu, SquarePen, X } from "lucide-react";
 import { Wordmark } from "@/components/ui/logo";
 import { Sidebar } from "./sidebar";
+import { AppFooter } from "./app-footer";
 import { DefaultPasswordBanner } from "./default-password-banner";
 import { AlarmWatcher } from "@/components/reminders/alarm-watcher";
 import { EVENTS, emit } from "./app-context";
@@ -71,6 +72,7 @@ export function AppShell({ passwordIsDefault, children }: { passwordIsDefault: b
             </button>
           </header>
           <main className="relative min-h-0 flex-1">{children}</main>
+          <AppFooter className="hidden h-9 shrink-0 border-t border-border bg-surface/60 md:flex" />
         </div>
       </div>
     </div>
