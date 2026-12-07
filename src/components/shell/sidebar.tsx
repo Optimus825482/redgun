@@ -9,6 +9,7 @@ import { Wordmark } from "@/components/ui/logo";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/components/ui/cn";
+import { InstallButton } from "@/components/pwa/install-button";
 import { EVENTS, emit } from "./app-context";
 
 const NAV = [
@@ -175,6 +176,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
             );
           })}
         </ul>
+        <InstallButton />
         <div className="mt-2 flex items-center justify-between border-t border-border pt-2">
           <button
             type="button"
