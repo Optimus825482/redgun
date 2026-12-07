@@ -2,7 +2,7 @@
 import postgres from "postgres";
 import { hash } from "@node-rs/argon2";
 import { readFileSync } from "node:fs";
-import { C4_CODES } from "../src/lib/karmed/c4-codes-data";
+import { C4_CODES } from "../src/lib/karmed/c4-codes-data.ts";
 
 const sql = postgres(process.env.DATABASE_URL!, { max: 1 });
 const [s] = await sql`select id from app_settings where id = 1`;
