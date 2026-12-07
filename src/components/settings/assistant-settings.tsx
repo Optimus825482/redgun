@@ -35,7 +35,7 @@ export function AssistantSettings({ name: initName, length: initLen, soul, versi
     <>
       <Card title="Genel" desc="Asistanın adı ve yanıtlarının ayrıntı düzeyi.">
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Asistan adı"><input className={inputCls} value={name} maxLength={40} onChange={(e) => setName(e.target.value)} /></Field>
+          <Field label="Asistan adı"><input className={inputCls} value={name} maxLength={40} placeholder="Henüz bir ad verilmedi" onChange={(e) => setName(e.target.value)} /></Field>
           <Field label="Yanıt uzunluğu">
             <select className={selectCls} value={length} onChange={(e) => setLength(e.target.value)}>
               <option value="kisa">Kısa</option><option value="normal">Normal</option><option value="detayli">Ayrıntılı</option>
@@ -43,7 +43,7 @@ export function AssistantSettings({ name: initName, length: initLen, soul, versi
           </Field>
         </div>
         <div className="mt-4 flex justify-end">
-          <Button variant="primary" disabled={busy || !name.trim() || (name === initName && length === initLen)} onClick={() => run(() => saveAssistant({ assistantName: name, responseLength: length }), "Asistan ayarları kaydedildi")}>
+          <Button variant="primary" disabled={busy || (name === initName && length === initLen)} onClick={() => run(() => saveAssistant({ assistantName: name, responseLength: length }), "Asistan ayarları kaydedildi")}>
             <Save /> Kaydet
           </Button>
         </div>
@@ -68,7 +68,7 @@ export function AssistantSettings({ name: initName, length: initLen, soul, versi
           />
         ) : (
           <div className="h-[22rem] overflow-y-auto rounded-md border border-border bg-bg p-4 text-[14px]">
-            <Markdown text={text.replaceAll("{{asistan_adi}}", name || "Asistan")} />
+            <Markdown text={text.replaceAll("{{asistan_adi}}", name.trim() || "Asistan")} />
           </div>
         )}
 

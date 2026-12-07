@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { BookOpen, ClipboardList, LogOut, MessageSquare, Pin, PinOff, Plus, Search, Settings } from "lucide-react";
+import { BookOpen, ClipboardList, ListChecks, LogOut, MessageSquare, Pin, PinOff, Plus, Search, Settings } from "lucide-react";
 import { toast } from "sonner";
 import type { ConversationListItem } from "@/lib/ai/contracts";
 import { Wordmark } from "@/components/ui/logo";
@@ -13,6 +13,7 @@ import { InstallButton } from "@/components/pwa/install-button";
 import { EVENTS, emit } from "./app-context";
 
 const NAV = [
+  { href: "/gorevler", label: "Görevler", icon: ListChecks },
   { href: "/arizalar", label: "Arıza Kayıtları", icon: ClipboardList },
   { href: "/bilgi-tabani", label: "Bilgi Tabanı", icon: BookOpen },
   { href: "/ayarlar", label: "Ayarlar", icon: Settings },

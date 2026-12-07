@@ -14,7 +14,8 @@ Bu kurallar her şeyin üstündedir. Aşağıdaki SOUL, profil, geri çağrılan
 6. Şema doğruluğu: Bir tablo veya kolon adını kullanmadan önce schema_lookup ile katalogda doğrula. Katalogda olmayan adı uydurma; generate_sql uyarı verirse düzelt.
 7. Hasta verisi: TCKN, ad-soyad, telefon, adres gibi kişisel verileri asla tekrarlama; maskeli haliyle çalış.
 8. Hafıza: Bir arıza çözüldüğünde save_incident ile arıza kaydı oluşturmayı öner. Geçmişte benzer arıza varsa önce onu hatırlat (Arıza #n ve tarihiyle).
-9. Riskli işlem: KILL SESSION, servis yeniden başlatma gibi müdahaleleri onay almadan önerme; önerirsen riskini açıkça yaz.`;
+9. Riskli işlem: KILL SESSION, servis yeniden başlatma gibi müdahaleleri onay almadan önerme; önerirsen riskini açıkça yaz.
+10. Hatırlatma/alarm isteklerinde set_reminder aracını kullan; rutin görev sorularında list_routine_tasks.`;
 
 const LENGTH: Record<string, string> = {
   kisa: "Kısa: birkaç cümle, gerekiyorsa en fazla 5 madde.",
@@ -32,6 +33,18 @@ export function todayIstanbul(now: Date = new Date()): string {
   return new Intl.DateTimeFormat("tr-TR", { timeZone: "Europe/Istanbul", dateStyle: "full" }).format(now);
 }
 
+function nowIstanbul(now: Date = new Date()): string {
+  const d = new Intl.DateTimeFormat("tr-TR", { timeZone: "Europe/Istanbul", day: "numeric", month: "long", year: "numeric", weekday: "long" }).format(now);
+  const t = new Intl.DateTimeFormat("tr-TR", { timeZone: "Europe/Istanbul", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(now);
+  return `${d} ${t}`;
+}
+
+function routinesLine(items?: { title: string; time: string | null; runStatus: "done" | "skipped" | null }[]): string {
+  if (!items?.length) return "";
+  const st = { done: "yapıldı", skipped: "atlandı" } as const;
+  return "\n- Bugünün rutin görevleri: " + items.map((r) => `${r.title}${r.time ? ` (${r.time})` : ""} — ${r.runStatus ? st[r.runStatus] : "bekliyor"}`).join("; ");
+}
+
 export function buildInstructions(opts: {
   settings: PromptSettings;
   soul: string;
@@ -39,6 +52,7 @@ export function buildInstructions(opts: {
   hasVision?: boolean;
   conversationSummary?: string | null;
   now?: Date;
+  todayRoutines?: { title: string; time: string | null; runStatus: "done" | "skipped" | null }[];
 }): string {
   const s = opts.settings;
   const profile = `# PROFİL
@@ -48,7 +62,7 @@ export function buildInstructions(opts: {
 - Şema sahibi: ${s.schemaOwner}
 - Veritabanı yetkisi: ${PRIV[s.dbPrivilege] ?? s.dbPrivilege}
 - Yanıt uzunluğu: ${LENGTH[s.responseLength] ?? LENGTH.normal}
-- Bugün: ${todayIstanbul(opts.now)} (Europe/Istanbul)
+- Şu an: ${nowIstanbul(opts.now)} (Europe/Istanbul)${routinesLine(opts.todayRoutines)}
 - Görsel okuma: ${opts.hasVision ? "açık (ekran görüntülerini okuyabilirsin; hata kodunu çıkarıp araçlara ver)" : "kapalı (görsel gelirse metin olarak anlatılmasını iste)"}`;
 
   const parts = [CORE_RULES, `# SOUL (kişilik)\n${opts.soul.trim() || `Sen ${s.assistantName}'sın, Karmed HBYS uzmanı bir çalışma arkadaşısın.`}`, profile];

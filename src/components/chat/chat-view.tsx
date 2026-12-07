@@ -3,10 +3,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type FileUIPart, type UIMessage } from "ai";
-import { AlertTriangle, ArrowDown, Cpu, Database, Lock, Pill, RotateCcw, Settings, Radio } from "lucide-react";
-import { LogoMark } from "@/components/ui/logo";
+import { AlertTriangle, ArrowDown, Cpu, RotateCcw, Settings } from "lucide-react";
+import { Greeting } from "@/components/home/greeting";
+import { LeafCalendar } from "@/components/home/leaf-calendar";
+import { DigitalClock } from "@/components/home/digital-clock";
+import { TodayRoutines, UpcomingReminders } from "@/components/home/home-panels";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { useAppSettings, EVENTS, emit } from "@/components/shell/app-context";
+import { useAppSettings, displayName, EVENTS, emit } from "@/components/shell/app-context";
 import { Composer, type ComposerHandle } from "./composer";
 import { ChatMessage, ThinkingIndicator, messageText } from "./message";
 import { ChatActionsContext } from "./chat-context";
@@ -17,13 +20,6 @@ export function newId() {
   const b = crypto.getRandomValues(new Uint8Array(16));
   return Array.from(b, (x: number) => x.toString(16).padStart(2, "0")).join("");
 }
-
-const EXAMPLES = [
-  { icon: Radio, text: "C4 -7 hatası alıyorum" },
-  { icon: Pill, text: "Eczanede stok çıkışı yapılamıyor" },
-  { icon: Lock, text: "Sistem kilitlendi, kim kimi blokluyor?" },
-  { icon: Database, text: "Hastanın yatış bilgisi hangi tabloda?" },
-];
 
 function isModelMissing(error: Error) {
   const e = error as Error & { statusCode?: number };
@@ -118,27 +114,15 @@ export function ChatView({ id, initialMessages, isNew }: { id: string; initialMe
       <div className="flex h-full flex-col">
         <div ref={scroller} onScroll={onScroll} className="relative min-h-0 flex-1 overflow-y-auto">
           {empty && !error ? (
-            <div className="mx-auto flex min-h-full w-full max-w-3xl flex-col justify-center px-4 py-10 md:px-6">
-              <LogoMark className="size-11 text-fg" />
-              <h1 className="mt-6 text-2xl font-semibold tracking-tight text-fg md:text-[28px]">Merhaba Tamer, ben {assistantName}.</h1>
-              <p className="mt-2 max-w-xl text-[15px] leading-7 text-muted">
-                Karmed HBYS, Oracle ve hastane sistemleriyle ilgili ne yaşıyorsan anlat — hata mesajı, ekran görüntüsü ya da SQL sonucu
-                olabilir. Birlikte adım adım çözelim.
-              </p>
-              <div className="mt-8 grid gap-2 sm:grid-cols-2">
-                {EXAMPLES.map(({ icon: Icon, text }) => (
-                  <button
-                    key={text}
-                    type="button"
-                    onClick={() => send({ text, files: [] })}
-                    className="group flex min-h-14 items-center gap-3 rounded-lg border border-border bg-surface px-4 py-3 text-left text-[14px] text-fg shadow-xs transition-colors duration-150 hover:border-border-strong hover:bg-surface-2"
-                  >
-                    <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-md bg-surface-2 text-muted transition-colors duration-150 group-hover:bg-accent-soft group-hover:text-accent-text">
-                      <Icon className="size-4" />
-                    </span>
-                    {text}
-                  </button>
-                ))}
+            <div className="mx-auto flex min-h-full w-full max-w-3xl flex-col justify-center gap-5 px-4 py-6 md:px-6 md:py-10">
+              <Greeting />
+              <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-stretch">
+                <LeafCalendar />
+                <DigitalClock />
+              </div>
+              <div className="grid gap-3 md:grid-cols-2">
+                <TodayRoutines />
+                <UpcomingReminders />
               </div>
             </div>
           ) : (
@@ -147,13 +131,13 @@ export function ChatView({ id, initialMessages, isNew }: { id: string; initialMe
                 <ChatMessage
                   key={m.id}
                   message={m}
-                  name={assistantName}
+                  name={displayName(assistantName)}
                   speaking={speakingId === m.id}
                   onSpeak={onSpeak}
                   streaming={busy && m.id === last?.id}
                 />
               ))}
-              {thinking && <ThinkingIndicator name={assistantName} />}
+              {thinking && <ThinkingIndicator name={displayName(assistantName)} />}
               {error && (isModelMissing(error) ? <ModelMissing /> : (
                 <div role="alert" className="flex flex-col gap-3 rounded-lg border border-danger/30 bg-danger-soft px-4 py-3 sm:flex-row sm:items-center">
                   <AlertTriangle className="size-4 shrink-0 text-danger" />

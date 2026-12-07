@@ -1,8 +1,9 @@
 "use client";
-import { useState } from "react";
-import { AlertCircle, ChevronRight, ExternalLink, History, Loader2, Wrench } from "lucide-react";
-import type { IncidentDraft, RecallHit, SqlCardOutput, WebResult } from "@/lib/ai/contracts";
-import { TOOL_NAMES } from "@/lib/ai/contracts";
+import { useEffect, useState } from "react";
+import { AlarmClock, AlertCircle, ChevronRight, ExternalLink, History, ListChecks, Loader2, Wrench } from "lucide-react";
+import type { ReminderItem, RoutineTaskItem, TodayRoutineItem, IncidentDraft, RecallHit, SqlCardOutput, WebResult } from "@/lib/ai/contracts";
+import { TOOL_NAMES, REMINDER_TOOL_NAMES as RT } from "@/lib/ai/contracts";
+import { formatDue, notifyRemindersChanged, patchReminder, requestNotificationPermission } from "@/components/reminders/utils";
 import { cn } from "@/components/ui/cn";
 import { SqlCard } from "./sql-card";
 import { IncidentDraftCard } from "./incident-draft-card";
@@ -27,6 +28,12 @@ const RUNNING: Record<string, string> = {
   [TOOL_NAMES.errorCodeLookup]: "Hata kodunu arıyor…",
   [TOOL_NAMES.webSearch]: "Web’de arıyor…",
   [TOOL_NAMES.saveIncident]: "Arıza kaydı hazırlıyor…",
+  [RT.setReminder]: "Hatırlatıcı kuruyor…",
+  [RT.listReminders]: "Hatırlatıcılara bakıyor…",
+  [RT.cancelReminder]: "Hatırlatıcıyı iptal ediyor…",
+  [RT.listRoutineTasks]: "Rutin görevlere bakıyor…",
+  [RT.createRoutineTask]: "Rutin görev ekliyor…",
+  [RT.completeRoutineTask]: "Görevi işaretliyor…",
 };
 const DONE: Record<string, string> = {
   [TOOL_NAMES.kbSearch]: "Bilgi tabanı",
@@ -142,6 +149,34 @@ export function ToolPart({ part }: { part: AnyToolPart }) {
         </div>
       );
     }
+    case RT.setReminder:
+      return out && typeof out === "object" && "dueAt" in out ? <ReminderCard r={out as ReminderItem} /> : null;
+    case RT.createRoutineTask:
+      return out && typeof out === "object" && "title" in out ? (
+        <InfoCard icon={<ListChecks className="size-4" />} title="Rutin görev eklendi" text={`${(out as RoutineTaskItem).title} — ${(out as RoutineTaskItem).scheduleText}${(out as RoutineTaskItem).time ? ` ${(out as RoutineTaskItem).time}` : ""}`} />
+      ) : null;
+    case RT.completeRoutineTask:
+      return out && typeof out === "object" && "title" in out ? <StatusLine text={`Görev işaretlendi: ${(out as TodayRoutineItem).title}`} spinning={false} /> : null;
+    case RT.cancelReminder:
+      return <StatusLine text="Hatırlatıcı iptal edildi" spinning={false} />;
+    case RT.listReminders: {
+      const list = asArray<ReminderItem>(out, "items");
+      if (!list.length) return <StatusLine text="Bekleyen hatırlatıcı yok" spinning={false} />;
+      return (
+        <Collapsible title="Hatırlatıcılar" icon={<AlarmClock className="size-3.5" />} count={list.length}>
+          <ul className="space-y-1 py-1 text-[13px]">{list.map((r) => <li key={r.id} className="flex gap-2"><span className="truncate text-fg">{r.title}</span><span className="ml-auto shrink-0 text-subtle">{formatDue(r.dueAt)}</span></li>)}</ul>
+        </Collapsible>
+      );
+    }
+    case RT.listRoutineTasks: {
+      const list = asArray<RoutineTaskItem>(out, "items");
+      if (!list.length) return <StatusLine text="Rutin görev yok" spinning={false} />;
+      return (
+        <Collapsible title="Rutin görevler" icon={<ListChecks className="size-3.5" />} count={list.length}>
+          <ul className="space-y-1 py-1 text-[13px]">{list.map((t) => <li key={t.id} className="flex gap-2"><span className="truncate text-fg">{t.title}</span><span className="ml-auto shrink-0 text-subtle">{t.scheduleText}{t.time ? ` ${t.time}` : ""}</span></li>)}</ul>
+        </Collapsible>
+      );
+    }
     default:
       return (
         <Collapsible title={DONE[name] ?? name} icon={<Wrench className="size-3.5" />}>
@@ -151,6 +186,33 @@ export function ToolPart({ part }: { part: AnyToolPart }) {
         </Collapsible>
       );
   }
+}
+
+function InfoCard({ icon, title, text }: { icon: React.ReactNode; title: string; text: string }) {
+  return (
+    <div className="my-2 flex items-center gap-2.5 rounded-lg border border-border bg-surface px-3 py-2 text-[13px] animate-fade-in">
+      <span className="text-accent-text">{icon}</span>
+      <span className="font-medium text-fg">{title}:</span>
+      <span className="min-w-0 truncate text-muted">{text}</span>
+    </div>
+  );
+}
+
+function ReminderCard({ r }: { r: ReminderItem }) {
+  const [cancelled, setCancelled] = useState(false);
+  useEffect(() => { requestNotificationPermission(); notifyRemindersChanged(); }, []);
+  return (
+    <div className="my-2 flex items-center gap-2.5 rounded-lg border border-border bg-surface px-3 py-2 text-[13px] animate-fade-in">
+      <AlarmClock className="size-4 shrink-0 text-accent-text" />
+      <span className={cn("min-w-0 flex-1 truncate text-fg", cancelled && "line-through opacity-60")}>
+        <span className="font-medium">Hatırlatıcı kuruldu:</span> {r.title} — {formatDue(r.dueAt)}
+      </span>
+      {cancelled ? <span className="text-[12px] text-subtle">İptal edildi</span> : (
+        <button type="button" className="shrink-0 rounded px-2 py-1 text-[12px] text-muted hover:bg-surface-2 hover:text-danger"
+          onClick={() => patchReminder(r.id, { status: "cancelled" }).then(() => { setCancelled(true); notifyRemindersChanged(); }).catch(() => {})}>İptal</button>
+      )}
+    </div>
+  );
 }
 
 function hostOf(url: string) {

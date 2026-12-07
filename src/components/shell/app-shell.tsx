@@ -5,6 +5,7 @@ import { Menu, SquarePen, X } from "lucide-react";
 import { Wordmark } from "@/components/ui/logo";
 import { Sidebar } from "./sidebar";
 import { DefaultPasswordBanner } from "./default-password-banner";
+import { AlarmWatcher } from "@/components/reminders/alarm-watcher";
 import { EVENTS, emit } from "./app-context";
 
 export function AppShell({ passwordIsDefault, children }: { passwordIsDefault: boolean; children: React.ReactNode }) {
@@ -22,6 +23,7 @@ export function AppShell({ passwordIsDefault, children }: { passwordIsDefault: b
 
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-bg">
+      <AlarmWatcher />
       {passwordIsDefault && <DefaultPasswordBanner />}
       <div className="flex min-h-0 flex-1">
         {/* Masaüstü kenar çubuğu */}

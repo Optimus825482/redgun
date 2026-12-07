@@ -5,7 +5,7 @@ import { ArrowUp, Camera, FileText, ImagePlus, Loader2, Mic, Paperclip, ShieldCh
 import { toast } from "sonner";
 import type { UploadResult } from "@/lib/ai/contracts";
 import { cn } from "@/components/ui/cn";
-import { useAppSettings } from "@/components/shell/app-context";
+import { useAppSettings, displayName } from "@/components/shell/app-context";
 import { createRecognizer, imageToFilePart, type SpeechRec } from "./media";
 
 export type ComposerHandle = { openSqlPaste: (prefill?: string) => void; focus: () => void };
@@ -264,7 +264,7 @@ export function Composer({
             }}
             rows={mode === "sql" ? 6 : 1}
             placeholder={
-              listening ? "Dinliyorum…" : mode === "sql" ? "Sorgu sonucunu buraya yapıştır (tablo, CSV, JSON)… Ctrl+Enter ile gönder" : `${assistantName}’a bir şey sor…`
+              listening ? "Dinliyorum…" : mode === "sql" ? "Sorgu sonucunu buraya yapıştır (tablo, CSV, JSON)… Ctrl+Enter ile gönder" : (assistantName.trim() ? `${assistantName.trim()}’a bir şey sor…` : "Bir şey sor…")
             }
             aria-label="Mesaj"
             className={cn(
@@ -351,7 +351,7 @@ export function Composer({
         </div>
       </div>
       <p className="mt-2 hidden text-center text-[11px] text-subtle md:block">
-        {assistantName} hata yapabilir; SQL’leri çalıştırmadan önce gözden geçir.
+        {displayName(assistantName)} hata yapabilir; SQL’leri çalıştırmadan önce gözden geçir.
       </p>
 
       <input ref={docInput} type="file" accept={DOC_ACCEPT} multiple hidden onChange={(e) => { if (e.target.files) addDocs(Array.from(e.target.files)); e.target.value = ""; }} />

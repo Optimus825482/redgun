@@ -18,7 +18,7 @@ export async function saveAssistant(input: { assistantName: string; responseLeng
   try {
     await guard();
     const v = z.object({
-      assistantName: z.string().trim().min(1, "Asistan adı boş olamaz").max(40, "Asistan adı en fazla 40 karakter"),
+      assistantName: z.string().trim().max(40, "Asistan adı en fazla 40 karakter"),
       responseLength: z.enum(["kisa", "normal", "detayli"]),
     }).parse(input);
     await db.update(schema.appSettings).set({ ...v, ...touch() }).where(eq(schema.appSettings.id, 1));

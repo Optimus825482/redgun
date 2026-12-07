@@ -8,7 +8,7 @@ export type ClientSettings = {
   sttMode: string;
 };
 
-const AppContext = createContext<ClientSettings>({ assistantName: "Redgun", ttsEnabled: false, ttsVoice: null, sttMode: "browser" });
+const AppContext = createContext<ClientSettings>({ assistantName: "", ttsEnabled: false, ttsVoice: null, sttMode: "browser" });
 
 export function AppProvider({ value, children }: { value: ClientSettings; children: React.ReactNode }) {
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
@@ -21,3 +21,6 @@ export const EVENTS = {
   newChat: "redgun:new-chat",
 } as const;
 export const emit = (name: string) => window.dispatchEvent(new Event(name));
+
+/** Ad boşsa gösterim adı */
+export const displayName = (name: string) => name.trim() || "Asistan";

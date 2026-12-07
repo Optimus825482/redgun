@@ -12,6 +12,7 @@ import { buildInstructions } from "@/lib/ai/prompt";
 import { buildTools } from "@/lib/ai/tools";
 import { autoTitle, ensureConversation, rowToUIMessage, saveMessage } from "@/lib/memory/write";
 import { maybeSummarize } from "@/lib/memory/summarize";
+import { getTodayRoutines } from "@/lib/routines/service";
 import { recall } from "@/lib/memory/recall";
 import { extractSourceTags, uiMessageText } from "@/lib/memory/score";
 
@@ -77,13 +78,14 @@ export async function POST(req: Request) {
   }
 
   const [settings, fallback] = await Promise.all([getSettings(), getModelForRole("fallback")]);
-  const [soul, recalled] = await Promise.all([
+  const [soul, recalled, todayRoutines] = await Promise.all([
     getActiveSoul(settings.assistantName),
     recall(userText, { conversationId: id }).catch((e) => { console.error("[chat.recall]", e); return { hits: [], contextText: "" }; }),
+    getTodayRoutines().catch(() => []),
   ]);
 
   const instructions = buildInstructions({
-    settings, soul: soul.content, recallText: recalled.contextText, hasVision, conversationSummary: conv.summary,
+    settings, soul: soul.content, recallText: recalled.contextText, hasVision, conversationSummary: conv.summary, todayRoutines,
   });
   const tools = buildTools({ conversationId: id, settings });
   const modelMessages = await convertToModelMessages(history, { tools, ignoreIncompleteToolCalls: true });
