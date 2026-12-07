@@ -1,0 +1,2112 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name=Generator content="Microsoft Word 15 (filtered)">
+<title>BORDRO MODÜLÜ</title>
+<style>
+<!--
+ /* Font Definitions */
+ @font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+@font-face
+	{font-family:Cambria;
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Tahoma;
+	panose-1:0 0 0 0 0 0 0 0 0 0;}
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin-top:0cm;
+	margin-right:0cm;
+	margin-bottom:10.0pt;
+	margin-left:0cm;
+	line-height:115%;
+	font-size:11.0pt;
+	font-family:"Calibri","sans-serif";}
+h1
+	{mso-style-link:"Başlık 1 Char";
+	margin-top:24.0pt;
+	margin-right:0cm;
+	margin-bottom:0cm;
+	margin-left:0cm;
+	margin-bottom:.0001pt;
+	line-height:115%;
+	page-break-after:avoid;
+	font-size:14.0pt;
+	font-family:"Cambria","serif";
+	color:#365F91;}
+h2
+	{mso-style-link:"Başlık 2 Char";
+	margin-top:10.0pt;
+	margin-right:0cm;
+	margin-bottom:0cm;
+	margin-left:0cm;
+	margin-bottom:.0001pt;
+	line-height:115%;
+	page-break-after:avoid;
+	font-size:13.0pt;
+	font-family:"Cambria","serif";
+	color:#4F81BD;}
+h3
+	{mso-style-link:"Başlık 3 Char";
+	margin-top:10.0pt;
+	margin-right:0cm;
+	margin-bottom:0cm;
+	margin-left:0cm;
+	margin-bottom:.0001pt;
+	line-height:115%;
+	page-break-after:avoid;
+	font-size:11.0pt;
+	font-family:"Cambria","serif";
+	color:#4F81BD;}
+h4
+	{mso-style-link:"Başlık 4 Char";
+	margin-top:10.0pt;
+	margin-right:0cm;
+	margin-bottom:0cm;
+	margin-left:0cm;
+	margin-bottom:.0001pt;
+	line-height:115%;
+	page-break-after:avoid;
+	font-size:11.0pt;
+	font-family:"Cambria","serif";
+	color:#4F81BD;
+	font-style:italic;}
+p.MsoToc1, li.MsoToc1, div.MsoToc1
+	{margin-top:6.0pt;
+	margin-right:0cm;
+	margin-bottom:0cm;
+	margin-left:0cm;
+	margin-bottom:.0001pt;
+	line-height:115%;
+	font-size:12.0pt;
+	font-family:"Calibri","sans-serif";
+	font-weight:bold;
+	font-style:italic;}
+p.MsoToc2, li.MsoToc2, div.MsoToc2
+	{margin-top:6.0pt;
+	margin-right:0cm;
+	margin-bottom:0cm;
+	margin-left:11.0pt;
+	margin-bottom:.0001pt;
+	line-height:115%;
+	font-size:11.0pt;
+	font-family:"Calibri","sans-serif";
+	font-weight:bold;}
+p.MsoToc3, li.MsoToc3, div.MsoToc3
+	{margin-top:0cm;
+	margin-right:0cm;
+	margin-bottom:0cm;
+	margin-left:22.0pt;
+	margin-bottom:.0001pt;
+	line-height:115%;
+	font-size:10.0pt;
+	font-family:"Calibri","sans-serif";}
+p.MsoToc4, li.MsoToc4, div.MsoToc4
+	{margin-top:0cm;
+	margin-right:0cm;
+	margin-bottom:0cm;
+	margin-left:33.0pt;
+	margin-bottom:.0001pt;
+	line-height:115%;
+	font-size:10.0pt;
+	font-family:"Calibri","sans-serif";}
+p.MsoToc5, li.MsoToc5, div.MsoToc5
+	{margin-top:0cm;
+	margin-right:0cm;
+	margin-bottom:0cm;
+	margin-left:44.0pt;
+	margin-bottom:.0001pt;
+	line-height:115%;
+	font-size:10.0pt;
+	font-family:"Calibri","sans-serif";}
+p.MsoToc6, li.MsoToc6, div.MsoToc6
+	{margin-top:0cm;
+	margin-right:0cm;
+	margin-bottom:0cm;
+	margin-left:55.0pt;
+	margin-bottom:.0001pt;
+	line-height:115%;
+	font-size:10.0pt;
+	font-family:"Calibri","sans-serif";}
+p.MsoToc7, li.MsoToc7, div.MsoToc7
+	{margin-top:0cm;
+	margin-right:0cm;
+	margin-bottom:0cm;
+	margin-left:66.0pt;
+	margin-bottom:.0001pt;
+	line-height:115%;
+	font-size:10.0pt;
+	font-family:"Calibri","sans-serif";}
+p.MsoToc8, li.MsoToc8, div.MsoToc8
+	{margin-top:0cm;
+	margin-right:0cm;
+	margin-bottom:0cm;
+	margin-left:77.0pt;
+	margin-bottom:.0001pt;
+	line-height:115%;
+	font-size:10.0pt;
+	font-family:"Calibri","sans-serif";}
+p.MsoToc9, li.MsoToc9, div.MsoToc9
+	{margin-top:0cm;
+	margin-right:0cm;
+	margin-bottom:0cm;
+	margin-left:88.0pt;
+	margin-bottom:.0001pt;
+	line-height:115%;
+	font-size:10.0pt;
+	font-family:"Calibri","sans-serif";}
+p.MsoHeader, li.MsoHeader, div.MsoHeader
+	{mso-style-link:"Üstbilgi Char";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	font-size:11.0pt;
+	font-family:"Calibri","sans-serif";}
+p.MsoFooter, li.MsoFooter, div.MsoFooter
+	{mso-style-link:"Altbilgi Char";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	font-size:11.0pt;
+	font-family:"Calibri","sans-serif";}
+a:link, span.MsoHyperlink
+	{color:blue;
+	text-decoration:underline;}
+a:visited, span.MsoHyperlinkFollowed
+	{color:purple;
+	text-decoration:underline;}
+p.MsoAcetate, li.MsoAcetate, div.MsoAcetate
+	{mso-style-link:"Balon Metni Char";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	font-size:8.0pt;
+	font-family:"Tahoma","sans-serif";}
+p.MsoNoSpacing, li.MsoNoSpacing, div.MsoNoSpacing
+	{mso-style-link:"Aralık Yok Char";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	font-size:11.0pt;
+	font-family:"Calibri","sans-serif";}
+p.MsoListParagraph, li.MsoListParagraph, div.MsoListParagraph
+	{margin-top:0cm;
+	margin-right:0cm;
+	margin-bottom:10.0pt;
+	margin-left:36.0pt;
+	line-height:115%;
+	font-size:11.0pt;
+	font-family:"Calibri","sans-serif";}
+p.MsoListParagraphCxSpFirst, li.MsoListParagraphCxSpFirst, div.MsoListParagraphCxSpFirst
+	{margin-top:0cm;
+	margin-right:0cm;
+	margin-bottom:0cm;
+	margin-left:36.0pt;
+	margin-bottom:.0001pt;
+	line-height:115%;
+	font-size:11.0pt;
+	font-family:"Calibri","sans-serif";}
+p.MsoListParagraphCxSpMiddle, li.MsoListParagraphCxSpMiddle, div.MsoListParagraphCxSpMiddle
+	{margin-top:0cm;
+	margin-right:0cm;
+	margin-bottom:0cm;
+	margin-left:36.0pt;
+	margin-bottom:.0001pt;
+	line-height:115%;
+	font-size:11.0pt;
+	font-family:"Calibri","sans-serif";}
+p.MsoListParagraphCxSpLast, li.MsoListParagraphCxSpLast, div.MsoListParagraphCxSpLast
+	{margin-top:0cm;
+	margin-right:0cm;
+	margin-bottom:10.0pt;
+	margin-left:36.0pt;
+	line-height:115%;
+	font-size:11.0pt;
+	font-family:"Calibri","sans-serif";}
+p.MsoTocHeading, li.MsoTocHeading, div.MsoTocHeading
+	{margin-top:24.0pt;
+	margin-right:0cm;
+	margin-bottom:0cm;
+	margin-left:0cm;
+	margin-bottom:.0001pt;
+	line-height:115%;
+	page-break-after:avoid;
+	font-size:14.0pt;
+	font-family:"Cambria","serif";
+	color:#365F91;
+	font-weight:bold;}
+span.Balk1Char
+	{mso-style-name:"Başlık 1 Char";
+	mso-style-link:"Başlık 1";
+	font-family:"Cambria","serif";
+	color:#365F91;
+	font-weight:bold;}
+span.BalonMetniChar
+	{mso-style-name:"Balon Metni Char";
+	mso-style-link:"Balon Metni";
+	font-family:"Tahoma","sans-serif";}
+span.Balk2Char
+	{mso-style-name:"Başlık 2 Char";
+	mso-style-link:"Başlık 2";
+	font-family:"Cambria","serif";
+	color:#4F81BD;
+	font-weight:bold;}
+span.AralkYokChar
+	{mso-style-name:"Aralık Yok Char";
+	mso-style-link:"Aralık Yok";
+	font-family:"Times New Roman","serif";}
+span.stbilgiChar
+	{mso-style-name:"Üstbilgi Char";
+	mso-style-link:Üstbilgi;}
+span.AltbilgiChar
+	{mso-style-name:"Altbilgi Char";
+	mso-style-link:Altbilgi;}
+span.Balk3Char
+	{mso-style-name:"Başlık 3 Char";
+	mso-style-link:"Başlık 3";
+	font-family:"Cambria","serif";
+	color:#4F81BD;
+	font-weight:bold;}
+span.Balk4Char
+	{mso-style-name:"Başlık 4 Char";
+	mso-style-link:"Başlık 4";
+	font-family:"Cambria","serif";
+	color:#4F81BD;
+	font-weight:bold;
+	font-style:italic;}
+.MsoChpDefault
+	{font-family:"Calibri","sans-serif";}
+.MsoPapDefault
+	{margin-bottom:10.0pt;
+	line-height:115%;}
+ /* Page Definitions */
+ @page WordSection1
+	{size:595.3pt 841.9pt;
+	margin:5.65pt 1.0cm 0cm 1.0cm;}
+div.WordSection1
+	{page:WordSection1;}
+ /* List Definitions */
+ ol
+	{margin-bottom:0cm;}
+ul
+	{margin-bottom:0cm;}
+-->
+</style>
+
+</head>
+
+<body lang=TR link=blue vlink=purple>
+
+<div class=WordSection1>
+
+<p class=MsoNormal>
+
+<table cellpadding=0 cellspacing=0 align=left>
+ <tr>
+  <td width=158 height=352></td>
+ </tr>
+ <tr>
+  <td></td>
+  <td><img width=637 height=470 src="Bordro%20Klavuz_dosyalar/image001.png"
+  alt=motion.jpg></td>
+ </tr>
+</table>
+
+<span style='position:absolute;z-index:251660288;margin-left:356px;margin-top:
+0px;width:672px;height:1124px'><img width=672 height=1124
+src="Bordro%20Klavuz_dosyalar/image002.png"></span><span style='position:absolute;
+z-index:251662336;margin-left:0px;margin-top:264px;width:695px;height:74px'><img
+width=695 height=74 src="Bordro%20Klavuz_dosyalar/image003.png"
+alt="Metin Kutusu: BORDRO MODÜLÜ"></span></p>
+
+<p class=MsoNormal><br clear=all style='page-break-before:always'>
+ &nbsp;</p>
+
+<p class=MsoNormal><span style='color:red'>&nbsp;</span></p>
+
+<br clear=ALL>
+
+<p class=MsoToc1><a href="#_Toc300227586">BORDRO<span style='color:windowtext;
+display:none;text-decoration:none'>.. </span><span
+style='color:windowtext;display:none;text-decoration:none'>6</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227587">PERSONEL TANIMLARI<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>6</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227588"><b><span style='font-family:"Cambria","serif"'>Kimlik
+Bilgileri giriş işlemleri</span></b><span style='color:windowtext;display:none;
+text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>6</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227589">Özlük  Bilgileri Giriş İşlemleri<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>6</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227590">Personele Performans ,Ek Ödeme, Dssö
+Bilgi Girişleri<span style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>6</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227591">Hakediş Bilgileri Girişi<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>7</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227592">Kesintiler<span style='color:windowtext;
+display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>7</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227593">İcra Tanımlama<span style='color:
+windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>7</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227594">Bakmakla Yükümlü<span
+style='color:windowtext;display:none;text-decoration:none'>_ </span><span
+style='color:windowtext;display:none;text-decoration:none'>8</span></a></p>
+
+<p class=MsoNormal>          <a href="#_Toc300227595">İcra Takip-----------------------------------------------------------------------------------------------------------------------------------------<span
+style='color:windowtext;display:none;text-decoration:none'>8</span></a><br>
+         <span style='font-size:10.0pt;line-height:115%'>Vergi Matrah Ayrıntı
+---------------------------------------------------------------------------------------------------------------------------------------26<br>
+          Tkhk Ek Ödeme
+Bilgileri------------------------------------------------------------------------------------------------------------------------------------26<br>
+           İkys
+İzinler-----------------------------------------------------------------------------------------------------------------------------------------------------26<br>
+          Sendika
+Geçmişi----------------------------------------------------------------------------------------------------------------------------------------------26<br>
+          Giyim Yardımı-------------------------------------------------------------------------------------------------------------------------------------------------26</span></p>
+
+<p class=MsoToc3><span style='font-size:11.0pt;line-height:115%'>&nbsp;</span></p>
+
+<p class=MsoToc2><a href="#_Toc300227596">SABİT TANIMLAMALARI<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>8</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227597">Unvanlar<span style='color:windowtext;
+display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>8</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227598">Unvan Tanımlamaları (Yeni Unvan
+Ekleme,Mevcut Unvan Düzenleme,Unvanı Silme)Silme ,ekleme,düzenleme<span
+style='color:windowtext;display:none;text-decoration:none'>_ </span><span
+style='color:windowtext;display:none;text-decoration:none'>9</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227599">Görev Tanımları<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>9</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227600">Servisler<span style='color:windowtext;
+display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>9</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227601">Sınıflar<span style='color:windowtext;
+display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>9</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227602">Branşlar<span style='color:windowtext;
+display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>9</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227603">Sendikalar<span style='color:windowtext;
+display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>9</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227604">Performans<span style='color:windowtext;
+display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>9</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227605">Personellere tanımladığımız Ek
+puan,Tavan Ek Ödeme Katsayısı,Hakuks,Serbest Meslek Katsayısı,Ödül ceza Puan
+Tanımlamaları yapılan menüdür.<span style='color:windowtext;display:none;
+text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>9</span></a></p>
+
+<p class=MsoToc4><a href="#_Toc300227606">Mesai İçi Tavan Ek Ödeme Katsayısı<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>10</span></a></p>
+
+<p class=MsoToc4><a href="#_Toc300227607">Mesai Dışı Tavan Ek Ödeme Katsayısı<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>10</span></a></p>
+
+<p class=MsoToc4><a href="#_Toc300227608">Hizmet Alanı Kadro Unvan Katsayıları
+(HAKUKS)<span style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>10</span></a></p>
+
+<p class=MsoToc4><a href="#_Toc300227609">Eğitim ve Araştırma Hastaneleri Kadro
+Unvan Katsayıları<span style='color:windowtext;display:none;text-decoration:
+none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>10</span></a></p>
+
+<p class=MsoToc4><a href="#_Toc300227610">Serbest Meslek Katsayısı<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>10</span></a></p>
+
+<p class=MsoToc4><a href="#_Toc300227611">Madde 5(p) Türleri<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>10</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227612">İzin-Ayrılma-İndirim Türleri<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>10</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227613">Yasal Parametreler<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>11</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227614">Gösterge<span style='color:windowtext;
+display:none;text-decoration:none'>_ </span><span
+style='color:windowtext;display:none;text-decoration:none'>11</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227615">Çalışma  Parametreleri<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>11</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227616">Ek Gösterge Ve Kesenek Oranları<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>11</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227617">Sakatlık İndirim Oranları<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>11</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227618">Banka Tanımlamaları<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>12</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227619">Bankaların disket Format Ayarlamaları
+ve banka tanımla işlemleri buradan yapılır.<span style='color:windowtext;
+display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>12</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227620">375 KHK -209  Katsayıları Tanımlama
+ve sözleşmeli ilçe Katsayıları Tanımlama<span style='color:windowtext;
+display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>12</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227621">Sözleşmeli Persoenllerin Unvan
+Katsayıları ve 375 ten faydalanan unvanların 375 Katsayılarının tanımlaması
+buradan yapılır.<span style='color:windowtext;display:none;text-decoration:
+none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>12</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227622">Okul Tanımları<span style='color:
+windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>12</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227623">Yemek Tanımlamaları<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>12</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227624">Bakanlık Unvan Ve Branş Tanımlamaları<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>12</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227625">Tek Kişilik Bordro Hazırlama<span
+style='color:windowtext;display:none;text-decoration:none'>_ </span><span
+style='color:windowtext;display:none;text-decoration:none'>13</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227626">Tek Bordro Düzeltme<span
+style='color:windowtext;display:none;text-decoration:none'>_ </span><span
+style='color:windowtext;display:none;text-decoration:none'>13</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227627">Bordro Hazırlama Döküm Alma<span
+style='color:windowtext;display:none;text-decoration:none'>_ </span><span
+style='color:windowtext;display:none;text-decoration:none'>13</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227628">Toplu İş Sözleşmeli Bordrosu
+Hazırlama<span style='color:windowtext;display:none;text-decoration:none'>_ </span><span
+style='color:windowtext;display:none;text-decoration:none'>13</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227629">Ssk Bordrosu Hazırlama<span
+style='color:windowtext;display:none;text-decoration:none'>_ </span><span
+style='color:windowtext;display:none;text-decoration:none'>13</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227630">Nöbet Bordrosu Hazırlama<span
+style='color:windowtext;display:none;text-decoration:none'>_ </span><span
+style='color:windowtext;display:none;text-decoration:none'>14</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227631">Nöbet Fark Bordrosu Hazırlama<span
+style='color:windowtext;display:none;text-decoration:none'>_ </span><span
+style='color:windowtext;display:none;text-decoration:none'>14</span></a><br>
+4/c İşçi Bordrosu Hazırlama <span style='display:none'> 14</span></p>
+
+<p class=MsoToc2><a href="#_Toc300227632">Performans Hesaplama<span
+style='color:windowtext;display:none;text-decoration:none'>_ </span><span
+style='color:windowtext;display:none;text-decoration:none'>15</span></a></p>
+
+<p class=MsoToc4><a href="#_Toc300227633"><span style='color:windowtext;
+display:none;text-decoration:none'>_ </span><span
+style='color:windowtext;display:none;text-decoration:none'>16</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227634">Döner Bordrosu Hesaplama<span
+style='color:windowtext;display:none;text-decoration:none'>_ </span><span
+style='color:windowtext;display:none;text-decoration:none'>17</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227635">D.S.S.Ö Hesaplama<span
+style='color:windowtext;display:none;text-decoration:none'>_ </span><span
+style='color:windowtext;display:none;text-decoration:none'>19</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227636">Tabib personellerin  sabit
+ödemelerinin hesabları buradan  yapılmaktadır. Kesnek Aktarımları için.Kesenek
+olustur menüsü ile istenilen konuma  txt formatında aktarılır.<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>19</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227637">D.S.S.Ö Fark Hesaplama<span
+style='color:windowtext;display:none;text-decoration:none'>_ </span><span
+style='color:windowtext;display:none;text-decoration:none'>19</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227638">666 Sayılı K.H.K<span
+style='color:windowtext;display:none;text-decoration:none'>_ </span><span
+style='color:windowtext;display:none;font-weight:normal;text-decoration:none'>Hata!
+Yer işareti tanımlanmamış.</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227639">Yardım<span style='color:windowtext;
+display:none;text-decoration:none'>_ </span><span
+style='color:windowtext;display:none;text-decoration:none'>19</span></a></p>
+
+<p class=MsoToc1><a href="#_Toc300227640">TANIMLAR<span style='color:windowtext;
+display:none;text-decoration:none'>. </span><span
+style='color:windowtext;display:none;text-decoration:none'>19</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227641">Sabitler<span style='color:windowtext;
+display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>19</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227642">SABİT TANIMLAMALARI<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>19</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227643">Unvanlar<span style='color:windowtext;
+display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>20</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227644">Unvan Tanımlamaları (Yeni Unvan
+Ekleme,Mevcut Unvan Düzenleme,Unvanı Silme)Silme ,ekleme,düzenleme<span
+style='color:windowtext;display:none;text-decoration:none'>_ </span><span
+style='color:windowtext;display:none;text-decoration:none'>20</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227645">Görev Tanımları<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>20</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227646">Servisler<span style='color:windowtext;
+display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>21</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227647">Sınıflar<span style='color:windowtext;
+display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>21</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227648">Branşlar<span style='color:windowtext;
+display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>21</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227649">Sendikalar<span style='color:windowtext;
+display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>21</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227650">Performans<span style='color:windowtext;
+display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>21</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227651">Personellere tanımladığımız Ek
+puan,Tavan Ek Ödeme Katsayısı,Hakuks,Serbest Meslek Katsayısı,Ödül ceza Puan
+Tanımlamaları yapılan menüdür.<span style='color:windowtext;display:none;
+text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>21</span></a></p>
+
+<p class=MsoToc4><a href="#_Toc300227652">Mesai İçi Tavan Ek Ödeme Katsayısı<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>21</span></a></p>
+
+<p class=MsoToc4><a href="#_Toc300227653">Mesai Dışı Tavan Ek Ödeme Katsayısı<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>21</span></a></p>
+
+<p class=MsoToc4><a href="#_Toc300227654">Hizmet Alanı Kadro Unvan Katsayıları
+(HAKUKS)<span style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>21</span></a></p>
+
+<p class=MsoToc4><a href="#_Toc300227655">Eğitim ve Araştırma Hastaneleri Kadro
+Unvan Katsayıları<span style='color:windowtext;display:none;text-decoration:
+none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>22</span></a></p>
+
+<p class=MsoToc4><a href="#_Toc300227656">Serbest Meslek Katsayısı<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>22</span></a></p>
+
+<p class=MsoToc4><a href="#_Toc300227657">Madde 5(p) Türleri<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>22</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227658">İzin-Ayrılma-İndirim Türleri<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>22</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227659">Yasal Parametreler<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>22</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227660">Gösterge<span style='color:windowtext;
+display:none;text-decoration:none'>_ </span><span
+style='color:windowtext;display:none;text-decoration:none'>22</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227661">Çalışma  Parametreleri<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>22</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227662">Dil Puanları<span style='color:windowtext;
+display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>23</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227663">Ek Gösterge Ve Kesenek Oranları<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>23</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227664">Sakatlık İndirim Oranları<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>23</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227665">Banka Tanımlamaları<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>23</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227666">Bankaların disket Format Ayarlamaları
+ve banka tanımla işlemleri buradan yapılır.<span style='color:windowtext;
+display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>23</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227667">375 KHK -209  Katsayıları Tanımlama
+ve sözleşmeli ilçe Katsayıları Tanımlama<span style='color:windowtext;
+display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>23</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227668">Sözleşmeli Persoenllerin Unvan
+Katsayıları ve 375 ten faydalanan unvanların 375 Katsayılarının tanımlaması
+buradan yapılır.<span style='color:windowtext;display:none;text-decoration:
+none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>23</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227669">Okul Tanımları<span style='color:
+windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>23</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227670">Yemek Tanımlamaları<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>23</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227671">Bakanlık Unvan Ve Branş Tanımlamaları<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>23</span></a></p>
+
+<p class=MsoNormal><span style='font-size:10.0pt;line-height:115%'>          Giyim
+Tanımları<span style='display:none'>                                                                                                                                                                                        
+23</span></span></p>
+
+<p class=MsoToc2><a href="#_Toc300227681">Stajyer Öğrenci Tanımları<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>27</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227682">Kurum Bilgileri<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>27</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227683">Klinik Tanımaları<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>28</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227684">Eczane Hastane Tanımları<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>28</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227685">Tahakkuk Ayarları<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>28</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227686">Kullanıcı Yetki Tanımlamaları<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>28</span></a></p>
+
+<p class=MsoToc1><a href="#_Toc300227687">MAAŞ<span style='color:windowtext;
+display:none;text-decoration:none'>. </span><span
+style='color:windowtext;display:none;text-decoration:none'>29</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227688">Eczane Hastane Kesintisini döneme
+tanımlama<span style='color:windowtext;display:none;text-decoration:none'>_ </span><span
+style='color:windowtext;display:none;text-decoration:none'>29</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227689">Tek Kişilik Bordro Hesaplama<span
+style='color:windowtext;display:none;text-decoration:none'>_ </span><span
+style='color:windowtext;display:none;text-decoration:none'>29</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227690">Bordro Hesaplama<span
+style='color:windowtext;display:none;text-decoration:none'>_ </span><span
+style='color:windowtext;display:none;text-decoration:none'>29</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227691">Maaş Fark Bordrosu Hesaplama<span
+style='color:windowtext;display:none;text-decoration:none'>_ </span><span
+style='color:windowtext;display:none;text-decoration:none'>29</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227692">SSK Bordrosu Hesaplama<span
+style='color:windowtext;display:none;text-decoration:none'>_ </span><span
+style='color:windowtext;display:none;text-decoration:none'>29</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227693">SSK Tek Kişilik Bordro Hesaplama<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>29</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227694">SSK Toplu Bordro Hesaplama<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>30</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227695">SSK Fark Bordrosu Hesaplama<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>30</span></a></p>
+
+<p class=MsoToc3><a href="#_Toc300227696">SSK Bordrosu 14 Günlük Fark Bordrosu
+Hesaplama<span style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>30</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227698">Fark Bordrosu<span style='color:windowtext;
+display:none;text-decoration:none'>_ </span><span
+style='color:windowtext;display:none;text-decoration:none'>31</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227699">Emekli Kesenekleri İcmal Bordrosu<span
+style='color:windowtext;display:none;text-decoration:none'>_ </span><span
+style='color:windowtext;display:none;text-decoration:none'>31</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227700">Stajyer Öğrenci Bordrosu<span
+style='color:windowtext;display:none;text-decoration:none'>_ </span><span
+style='color:windowtext;display:none;text-decoration:none'>32</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227701">Terfi Bordrosu<span style='color:
+windowtext;display:none;text-decoration:none'>_ </span><span
+style='color:windowtext;display:none;text-decoration:none'>32</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227702">Cezalı Personellere Bordro Hazırlama<span
+style='color:windowtext;display:none;text-decoration:none'>_ </span><span
+style='color:windowtext;display:none;text-decoration:none'>32</span></a></p>
+
+<p class=MsoToc1><a href="#_Toc300227703">EK ÖDEME<span style='color:windowtext;
+display:none;text-decoration:none'>. </span><span
+style='color:windowtext;display:none;text-decoration:none'>32</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227704">Performans Hesaplama (Ek Ödemede
+Performans Puanı Hesaplama)<span style='color:windowtext;display:none;
+text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>32</span></a></p>
+
+<p class=MsoToc4><a href="#_Toc300227705">Mesai dışı Performans  hesaplamaları 
+için yapılması gerekenler.<span style='color:windowtext;display:none;
+text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>33</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227706">Döner Bordro Hesaplama (Ek Ödeme
+Bordrosu Tutar hesaplama)<span style='color:windowtext;display:none;text-decoration:
+none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>34</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227707">DSSÖ Hesaplanması (Döner Sermaye
+Sabit Ödemesi)<span style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>36</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227708">Tabib personellerin  sabit
+ödemelerinin hesabları buradan  yapılmaktadır. Kesnek Aktarımları için.Kesenek
+olustur menüsü ile istenilen konuma  txt formatında aktarılır.<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>36</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227709">D.S.S.Ö Fark Hesaplama<span
+style='color:windowtext;display:none;text-decoration:none'>_ </span><span
+style='color:windowtext;display:none;text-decoration:none'>36</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227710">375 Sayılı KHK  Göre Ek Ödeme
+Hesaplama<span style='color:windowtext;display:none;text-decoration:none'>_ </span><span
+style='color:windowtext;display:none;text-decoration:none'>37</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227711">Ek Ödeme Döner Bordrosuna fark
+hesaplama<span style='color:windowtext;display:none;text-decoration:none'>_ </span><span
+style='color:windowtext;display:none;text-decoration:none'>37</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227712">Ek Ödeme Bordrosundaki yaptığımız
+yanlışlıkları düzeltmek için kullanılır. Sadece farkı hesaplanacak personel
+için düzenlemeler yapılır. Düzeltilecek Performans Ek Ödeme Hesaplama
+menüsündeki gibi işlemler sırası  yapılır.Aynı dönemin normal bordosu ile
+veriler birebir aynı gelir.<span style='color:windowtext;display:none;
+text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>37</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227713">Yemek Kesinti Listesi<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>38</span></a></p>
+
+<p class=MsoToc1><a href="#_Toc300227714">ARAÇLAR<span style='color:windowtext;
+display:none;text-decoration:none'>. </span><span
+style='color:windowtext;display:none;text-decoration:none'>38</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227715">Ek Ödeme Performans Takip sitemi
+Raporları<span style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>38</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227716">Döner İstatistik Raporu<span
+style='color:windowtext;display:none;text-decoration:none'>_ </span><span
+style='color:windowtext;display:none;text-decoration:none'>38</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227717">Yeni Performans Takip Sistemi
+Raporları<span style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>38</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227718">İnternete Gönder<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>38</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227719">Dönem Karşılaştır<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>38</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227720">Ayrıntılı Maaş Raporu<span
+style='color:windowtext;display:none;text-decoration:none'>_ </span><span
+style='color:windowtext;display:none;text-decoration:none'>38</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227721">Terfi Listesi<span style='color:windowtext;
+display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>38</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227722">Vergi Matrahları Listesi<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>38</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227723">Vergi Matrahlarını Sıfırla<span
+style='color:windowtext;display:none;text-decoration:none'>_ </span><span
+style='color:windowtext;display:none;text-decoration:none'>38</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227724">SSK Prim Listesi ve E –Bildirge XML
+Dosyası Oluşturma<span style='color:windowtext;display:none;text-decoration:
+none'>_ </span><span
+style='color:windowtext;display:none;text-decoration:none'>39</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227725">Kesenek Bildirim Listesi<span
+style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>39</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227726">Banka Disketi<span style='color:windowtext;
+display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>39</span></a></p>
+
+<p class=MsoToc2><a href="#_Toc300227727">Veri Tabanı Güncelleştirmelerini
+Kontrol et<span style='color:windowtext;display:none;text-decoration:none'> </span><span
+style='color:windowtext;display:none;text-decoration:none'>39</span></a></p>
+
+<p class=MsoNormal style='margin-right:21.2pt'><span style='color:red'><br
+clear=all style='page-break-before:always'>
+ &nbsp;</span></p>
+
+<h1><a name="_Toc300227586"><span style='color:red'>BORDRO</span></a></h1>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal><img width=718 height=53
+src="Bordro%20Klavuz_dosyalar/image004.png"></p>
+
+<p class=MsoListParagraphCxSpFirst style='margin-left:18.0pt'>        <br>
+<a name="_Toc300227587"><span style='font-size:14.0pt;line-height:115%;
+color:red'>PERSONEL TANIMLARI</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><span
+style='position:absolute;z-index:251665408;left:0px;margin-left:180px;
+margin-top:211px;width:68px;height:19px'><img width=68 height=19
+src="Bordro%20Klavuz_dosyalar/image005.png"></span><span style='position:absolute;
+z-index:251664384;left:0px;margin-left:114px;margin-top:172px;width:134px;
+height:31px'><img width=134 height=31
+src="Bordro%20Klavuz_dosyalar/image006.png"></span><span style='position:absolute;
+z-index:251663360;left:0px;margin-left:51px;margin-top:39px;width:86px;
+height:44px'><img width=86 height=44 src="Bordro%20Klavuz_dosyalar/image007.png"></span><span
+style='color:red'><img width=718 height=397
+src="Bordro%20Klavuz_dosyalar/image008.png"></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><span
+style='color:red'>&nbsp;</span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><a
+name="_Toc300227588"><b><span style='font-family:"Cambria","serif";color:red'>Kimlik
+Bilgileri giriş işlemleri</span></b></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><span
+style='color:red'>&nbsp;</span></p>
+
+<p class=MsoListParagraphCxSpLast style='margin-left:18.0pt'>Personellerin T.C.
+Kimlik no ,Emekli Sicil No ,Kurum Sicil no ,Cinsiyeti,Doğum Tarihi,Öğrenim
+Durumu ,Saymanlık Numarası v.b. bilgileri girilir.</p>
+
+<h3 style='text-indent:18.0pt'><a name="_Toc300227589"><span style='color:red'>Özlük 
+Bilgileri Giriş İşlemleri</span></a></h3>
+
+<p class=MsoNormal style='margin-left:18.0pt'><br>
+        Personellerin Banka bilgileri, Memuriyete Başlama tarihi , Birimlerin
+seçilmesi,Unvanların seçilmesi,Görevlerin seçilmesi,Kuruma başlama
+bilgileri,sendika seçimleri ,maaş hesaplanmasının yapılıp yapılmayacağı v.b.
+personele tanımlar yapılır.<br>
+<br>
+</p>
+
+<h3 style='text-indent:18.0pt'><a name="_Toc300227590"><span style='color:red'>Personele
+Performans ,Ek Ödeme, Dssö Bilgi Girişleri</span></a></h3>
+
+<p class=MsoNormal>        <br>
+        Ek Ödeme alacak personellerin katsayı tanımlamaları(HAKUKS,Serbest
+meslek Katsayısı,Hesap Çeşidi) yapılır. İdari (Başhekim,Başhekim Yard.,Hastane
+Müdürü,Müdür Yard.,Başhemşire)personellerin YMBP Katsayılarının hesaplanması
+için gereken ayarları buradan yapabilirisiniz.DSSÖ Hesaplanacak Doktor
+personellerin hesaplanıp hesaplanmayacağı  ayarı ve ayriyeten  375 no’ lu
+yasadan faydalanmayanların  ayarlarını da yapabilirsiniz.</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<h3 style='text-indent:18.0pt'><span style='color:red'>        <a
+name="_Toc300227591">Hakediş Bilgileri Girişi</a></span></h3>
+
+<p class=MsoNormal><br>
+        Personellerin  türlerini seçebilirsiniz.(4/B li ,657 ,Sözleşmeli ’mi(4924)5510
+sonrası personel) Derece Kademe ,Kıdem Yılı,Eş Yardımı,Eş Çalışma Durumunu,Özel
+sigortaları,Sabit Maaş tutarlarını (Ptt,Tekel’den gecen özelleştirme personelleri
+için),Terfi Tarihini,Baştabiplik Tazminatı bilgilerini girebilirisiniz. </p>
+
+<p class=MsoNormal><img width=690 height=95 id="6 Resim"
+src="Bordro%20Klavuz_dosyalar/image009.jpg" alt="Personel Türü.JPG"></p>
+
+<h3 style='text-indent:35.4pt'><a name="_Toc300227592"><span style='color:red'>Kesintiler</span></a></h3>
+
+<p class=MsoNormal style='text-indent:18.0pt'><span style='color:red'><br>
+</span>        Nafaka ve icra kesintilerini,Kefaret kesinti tarihini ,maaş için
+rapor gününü,ceza oranlamaları,sendika tanımlamaları,askerlik borçlanması,kişi
+borcu v.b. maaştaki kesintileri girebilirisiniz. </p>
+
+<h3 style='text-indent:18.0pt'><a name="_Toc300227593"><span style='color:red'>İcra
+Tanımlama</span></a></h3>
+
+<p class=MsoNormal>Secili personel icra tanımlaması yapmak için “ +” butonundan
+yeni dosya acılır. Acılan dosyanın bilgileri (Dosya No,Karar Tarihi,Mahkeme
+Adı,Toplam Tutar ve Aktif ) girilir.İcranın Maaş tan Mı Dönerden mi Hangi
+oranlarda Kesileceği gibi bilgileri</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>Ekran İki bölümden oluşmaktadır.Üst kısımda icra Dosya
+tanımlamalarını alt kısımda kesinti miktarları tarihleri ve bordro türlerini
+görebiliriz.</p>
+
+<p class=MsoNormal style='text-indent:18.0pt'><img width=718 height=207
+src="Bordro%20Klavuz_dosyalar/image010.png"></p>
+
+<p class=MsoNormal style='text-indent:18.0pt'>&nbsp;</p>
+
+<h3 style='text-indent:35.4pt'><a name="_Toc300227594"><span style='color:red'>Bakmakla
+Yükümlü</span></a></h3>
+
+<p class=MsoNormal style='text-indent:18.0pt'><img width=653 height=113
+id="7 Resim" src="Bordro%20Klavuz_dosyalar/image011.jpg"
+alt="Bakmakla yükümlü.JPG"><br>
+        Personellerin çocuk tanımlarını buradan yapabilirisiniz.(Doğum Tarihini
+Gün Ay Yıl olarak Hesaplanmaktadır.) </p>
+
+<h3 style='text-indent:35.4pt'><span style='color:red'> Vergi Matrah Ayrıntı</span></h3>
+
+<p class=MsoNormal style='text-indent:18.0pt'><br>
+       Personellerin ay ay vergi matrahlarının takip edildiği ekran </p>
+
+<p class=MsoNormal style='text-indent:18.0pt'><img width=718 height=260
+id="8 Resim" src="Bordro%20Klavuz_dosyalar/image012.jpg" alt=Adsız.jpg></p>
+
+<p class=MsoNormal style='text-indent:18.0pt'><span style='color:red'>T.K.H.K
+Ek Ödeme<br>
+     </span><span style='color:black'>Sekreterlik personellerinin ek ödeme
+bilgilerinin tanımlandığı ekran</span></p>
+
+<p class=MsoNormal style='text-indent:18.0pt'><span style='position:absolute;
+z-index:251666432;left:0px;margin-left:147px;margin-top:50px;width:313px;
+height:23px'><img width=313 height=23
+src="Bordro%20Klavuz_dosyalar/image013.png"></span><span style='color:red'><img
+width=472 height=321 src="Bordro%20Klavuz_dosyalar/image014.png"></span></p>
+
+<p class=MsoNormal style='text-indent:18.0pt'><span style='color:red'>&nbsp;</span></p>
+
+<p class=MsoNormal style='text-indent:18.0pt'><span style='color:red'>İKYS
+İzinler<br>
+</span><span style='color:black'>Personellerin Yıl içerisinde kullandıkları
+izin rapor vs. bilgilerinin görüntülendiği ekran.</span></p>
+
+<p class=MsoListParagraphCxSpFirst style='margin-left:18.0pt'><span
+style='color:red'><img width=718 height=212
+src="Bordro%20Klavuz_dosyalar/image015.png"></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><span
+style='color:red'>Giyim Yardımı</span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><span
+style='color:black'>Sisteme tanıtılan giyeceklerin personellere tanımlandığı
+ekran aynı ünvanlı personellere toplu tanımlamada yapılabilir.</span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><span
+style='color:black'><img width=718 height=233
+src="Bordro%20Klavuz_dosyalar/image016.png"></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><a
+name="_Toc300227596"><span style='color:red'>SABİT TANIMLAMALARI</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><span
+style='color:red'><img width=718 height=505
+src="Bordro%20Klavuz_dosyalar/image017.png"></span><span style='color:red'><br>
+<a name="_Toc300227597">Unvanlar</a></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><br>
+<a name="_Toc300227598">Unvan Tanımlamaları (Yeni Unvan Ekleme,Mevcut Unvan
+Düzenleme,Unvanı Silme)Silme ,ekleme,düzenleme</a> </p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>Unvanın dereceye
+Göre Ek göstergesi ,özel hizmet puanı,Ek Tazminat 28/B ,Nöbet Puanı ,Yan Ödeme
+Puanı,Brüt Ücretini,İşveren Prim Oranını,Tavan Ek Ödeme Katsayısı  tanımlarını
+yapabilirsiniz.</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><img width=718
+height=399 src="Bordro%20Klavuz_dosyalar/image018.png"></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><a
+name="_Toc300227599"><span style='color:red'>Görev Tanımları</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><br>
+Personellerin Görev Tanımlarını  buradan yapabilirsiniz.Standart kadro 
+katsayısı ayarlamaları buradan yapılır. </p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>&nbsp;</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><a
+name="_Toc300227600"><span style='color:red'>Servisler</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><br>
+Kurum içerisindeki servisleri buradan tanımlama yapabilirsiniz.</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>&nbsp;</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><a
+name="_Toc300227601"><span style='color:red'>Sınıflar</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>&nbsp;</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>Personellerin
+sınıf tanımlamaları buradan yapılır.</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>&nbsp;</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><a
+name="_Toc300227602"><span style='color:red'>Branşlar</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><span
+style='color:red'>&nbsp;</span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>Uzman Hekimlerin
+Branş türlerini buradan tanımlıyoruz.Branşa Göre Birim Performans Katsayısı
+alan hekimler için tanımlamaları buradan yapabilirsiniz. <br>
+<br>
+</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><a
+name="_Toc300227603"><span style='color:red'>Sendikalar</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><br>
+Sendika tanımlamaları buradan yapabilirsiniz.<br>
+<br>
+</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'> <a
+name="_Toc300227604"><span style='color:red'>Performans</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><a
+name="_Toc300227605">Personellere tanımladığımız Ek puan,Tavan Ek Ödeme
+Katsayısı,Hakuks,Serbest Meslek Katsayısı,Ödül ceza Puan Tanımlamaları yapılan
+menüdür.</a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><img width=718
+height=229 src="Bordro%20Klavuz_dosyalar/image019.jpg"><br>
+        <a name="_Toc300227606"><span style='color:red'>Mesai İçi Tavan Ek
+Ödeme Katsayısı</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>&nbsp;</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>Ek Ödemeden
+Faydalan Personellerin Teks tanımlamaları  Buradan Yapılır.</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>&nbsp;</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>        <span
+style='color:red'> <a name="_Toc300227607">Mesai Dışı Tavan Ek Ödeme Katsayısı</a></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>&nbsp;</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>Mesai Dışı
+Çalışması bulunan kurumlarda ek Ödemeden faydalanmak için teks tanımlamaları
+buradan yapabilirsiniz.</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>&nbsp;</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>        <a
+name="_Toc300227608"><span style='color:red'>Hizmet Alanı Kadro Unvan
+Katsayıları (HAKUKS)</span></a></p>
+
+<p class=MsoListParagraphCxSpLast style='margin-left:18.0pt'><br>
+Ek Ödeme Alan personellerin HAKUKS  katsayılarının sabit olarak  tanımlanması
+buradan yapılır.     </p>
+
+<h4>                <a name="_Toc300227609"><span style='color:red'>Eğitim ve
+Araştırma Hastaneleri Kadro Unvan Katsayıları</span></a></h4>
+
+<p class=MsoListParagraph style='margin-left:18.0pt'>Eğitim Araştırma
+Hastaneleri için HAKUKS tanımlamaları buradan yapabilirisiniz</p>
+
+<h4>                <a name="_Toc300227610"><span style='color:red'>Serbest
+Meslek Katsayısı</span></a></h4>
+
+<p class=MsoNormal><span style='color:red'><br>
+</span>Personel Serbest Çalışma durumlarına göre seçilen katsayıyı buradan
+tanımlayabilirsiniz.            <span style='color:red'>Ek Puan Türleri</span></p>
+
+<p class=MsoNormal><br>
+Net Performans  puanın hesabında  bağlı bulunduğu komisyona göre Hastane
+ortalamasının %10,%20 oranında faydalanılmasını sağlayan oranlamaları buradan
+yapabilirsiniz.</p>
+
+<p class=MsoListParagraphCxSpFirst style='margin-left:18.0pt'>        <a
+name="_Toc300227611"><span style='color:red'>Madde 5(p) Türleri</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>Net Performans 
+puanın hesabında  aldığı ödüllendirme yada cezaya göre Hastane ortalamasının
+%10,%20 oranında faydalanılmasını veya cezalanmasını  sağlayan oranlamaları
+buradan yapabilirsiniz.<br>
+<br>
+</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>&nbsp;</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>&nbsp;</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><a
+name="_Toc300227612"><span style='color:red'>İzin-Ayrılma-İndirim Türleri</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>&nbsp;</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>Ssk 4/b
+personellerinin izin türleri buradan girebilirsiniz.Bu izin türleri ssk pirim
+listesini xml olarak e bildirgeye gönderirken faydalanabilirsiniz.</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>&nbsp;</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>&nbsp;</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><a
+name="_Toc300227613"><span style='color:red'>Yasal Parametreler</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>Bakanlıkça
+bildirilen maaş hesaplamada kullanılan katsayıları (Maaş Katsayısı,Yan ödeme
+katsayısı,Taban aylık) ay ay tanımlayabiliriz.Vergi Dilimleri ,icap nöbet
+oranları gibi sabitleri girebilirsiniz. </p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><img width=718
+height=489 id="Resim 7" src="Bordro%20Klavuz_dosyalar/image020.png"><br>
+<a name="_Toc300227614"><span style='color:red'>Gösterge</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><span
+style='color:red'>&nbsp;</span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>Personellerin
+hakedişteki derece kademelerine göre gösterge puan tablosunu oluşturabiliriz.<br>
+<br>
+</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><a
+name="_Toc300227615"><span style='color:red'>Çalışma  Parametreleri</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><span
+style='color:red'>&nbsp;</span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>Saymanlıkların 
+görüş farklılıklarından kaynaklanan bazı esneklikler için program hesap
+ayarlarını buradan ayarlayabilirsiniz.</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>&nbsp;</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><span
+style='color:red'>Dil Puanları</span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>&nbsp;</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>Personellerin
+yabancı dil tazminatlarını için buradan tanımlamalar yapılır.A,B,C  düzeyinde
+dil puanları açıklanan katsayılara göre yazılır.</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>&nbsp;</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><a
+name="_Toc300227616"><span style='color:red'>Ek Gösterge Ve Kesenek Oranları</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>&nbsp;</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>Emekli Keseneği
+Hesabı İçin Ek gösterge puanın kesenek oranı  tanımlanması buradan yapılır.</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><span
+style='color:red'>&nbsp;</span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><a
+name="_Toc300227617"><span style='color:red'>Sakatlık İndirim Oranları</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>&nbsp;</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>Sakatlık
+derecesine göre vergi indirim  tutarları ocakta ve temmuzda açıklanan
+katsayılarla beraberinde buradan değiştirilir.</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><img width=719
+height=92 src="Bordro%20Klavuz_dosyalar/image021.jpg"></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>Yön Tusları ile
+(&lt;, &gt;) ileri geri giderek diğer sabit tanımlamaları görebilirsiniz.</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><a
+name="_Toc300227618"><span style='color:red'>Banka Tanımlamaları</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><span
+style='color:red'>&nbsp;</span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><a
+name="_Toc300227619">Bankaların disket Format Ayarlamaları ve banka tanımla
+işlemleri buradan yapılır.</a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><span
+style='color:red'>&nbsp;</span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><a
+name="_Toc300227620"><span style='color:red'>375 KHK -209  Katsayıları
+Tanımlama ve sözleşmeli ilçe Katsayıları Tanımlama</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><span
+style='color:red'>&nbsp;</span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><a
+name="_Toc300227621">Sözleşmeli Personellerin Unvan Katsayıları ve 375 ten
+faydalanan unvanların 375 Katsayılarının tanımlaması buradan yapılır.</a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><span
+style='color:red'>&nbsp;</span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><a
+name="_Toc300227622"><span style='color:red'>Okul Tanımları</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><span
+style='color:red'>&nbsp;</span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>Stajer
+Öğrencilerin okudukları okul tanımları buradan yapılmaktadır.</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><span
+style='color:red'>&nbsp;</span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><a
+name="_Toc300227623"><span style='color:red'>Yemek Tanımlamaları</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><span
+style='color:red'>&nbsp;</span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><span
+style='color:red'>&nbsp;</span></p>
+
+<p class=MsoListParagraphCxSpLast style='margin-left:18.0pt'><a
+name="_Toc300227624"><span style='color:red'>Bakanlık Unvan Ve Branş
+Tanımlamaları</span></a></p>
+
+<p class=MsoNormal><img width=719 height=226
+src="Bordro%20Klavuz_dosyalar/image022.jpg"></p>
+
+<h2><a name="_Toc300227625"><span style='color:red'>Tek Kişilik Bordro
+Hazırlama</span></a></h2>
+
+<h2><span style='color:red'><img width=427 height=274 id="11 Resim"
+src="Bordro%20Klavuz_dosyalar/image023.jpg" alt="Tek Kişilik bordro.JPG"></span></h2>
+
+<p class=MsoNormal>657 Personellerin ,4924 ‘lü Personellerin ve 5510 sonrası
+personellerin tek kişilik bordrosunu hesaplamasını ve dökümünü almamızı
+sağlar.(Bankalara Kredi Başvuruları için Kullanılabilir.)</p>
+
+<h2><a name="_Toc300227626"><span style='color:red'><img width=91 height=74
+src="Bordro%20Klavuz_dosyalar/image024.png"></span></a><span style='color:red'>Tek
+Bordro Düzeltme</span></h2>
+
+<p class=MsoNormal>657 ,4924,5510 sonrası personeller için Tek kişin bordro
+düzeltmesini yapmamızı sağlar.Düzenleme yapılacak kişinin o dönemdeki maaşının
+kesinleşmiş olması gerekmektedir.</p>
+
+<h2><a name="_Toc300227627"><span style='color:red'><img width=59 height=62
+src="Bordro%20Klavuz_dosyalar/image025.png"></span></a><span style='color:red'>Bordro
+Hazırlama Döküm Alma</span></h2>
+
+<p class=MsoNormal>657 li,4924 lü ve 5510 personellerin Toplu bordro hesabını
+yapıp dökümlerini alabileceğimiz ekrandır.Personel tanımlarındaki veriler göre
+maaş hesabı yapar.İlgi dönemi seçtikten sonra “Getir” butonuna basınız.Otomatik
+terfi ekranında terfileri gözden geçirdikten sonra  “Hesapla” butonu ile dönem
+hesaplanması bitirilir. Dökümleri almak İçin  “Listeler” menüsüne giriniz.</p>
+
+<h2><span style='color:red'><img width=103 height=69
+src="Bordro%20Klavuz_dosyalar/image026.png"></span><span style='color:red'> <a
+name="_Toc300227628">Toplu İş Sözleşmeli Bordrosu Hazırlama</a></span></h2>
+
+<p class=MsoNormal>Toplu iş sözleşmesi olan personellerin toplu bordro hesabını
+yapmaya yarayan menüdür.</p>
+
+<h2><span style='color:red'><img width=67 height=71 id="Resim 1"
+src="Bordro%20Klavuz_dosyalar/image027.png"></span><span style='color:red'> <a
+name="_Toc300227629">Ssk Bordrosu Hazırlama</a></span></h2>
+
+<p class=MsoNormal>SSK 4/B li personellerin Maaş Hesaplaması buradan yapılır.İlgili
+Dönem seçildikten sonra “Getir” butonuna basılır. “Hesapla” demeden önce  varsa
+personelin ek sik günü sözleşme pul bedeli alınacak ise Sözleşme Pul Ay Sayısı
+yazılır.hesaplama bitirilir.Bordro  Yazdır butonu bordro dökümü alınır.Diğer
+dökümler için Raporlar Menüsünü kullanınız.</p>
+
+<p class=MsoNormal><img width=80 height=70
+src="Bordro%20Klavuz_dosyalar/image028.png"> <span style='color:red'>4/c İşçi
+Bordrosu Hazırlama</span></p>
+
+<p class=MsoNormal><span style='color:black'>4/c li personellerin maaş
+hesaplaması buradan yapılır.İlgili dönem seçildikten sonra GETİR butonuna
+basılır.</span></p>
+
+<p class=MsoNormal><span style='color:black'>Hesapla demeden önce varsa
+personelin eksik günü girilir ve hesapla dedikten sonra hesaplama bitmiş olur.</span></p>
+
+<p class=MsoNormal><span style='color:black'>Bordro yazdır butonundan bordro
+dokumu alınır.Diğer dökümler için raporla bölümü kullanılır.</span></p>
+
+<h2><span style='color:red'><img width=72 height=69
+src="Bordro%20Klavuz_dosyalar/image029.png"></span><span style='color:red'> <a
+name="_Toc300227630">Nöbet Bordrosu Hazırlama</a></span></h2>
+
+<p class=MsoNormal>Nöbet  ve icap nöbeti tutan personellerin nöbet saat
+bilgileri ve puantaj cetveli gibi giriş işlemlerini buradan yapılır.Listeye
+gelmeyen personeller için Personel Tanımları/Özlük Menüsünde Nöbet Hesaplansın
+çeklimi kontrol ediniz.</p>
+
+<p class=MsoNormal>Diğer dökümleri banka listesi ,icar listesi,tahakkuk gibi
+dökümleri raporlar menüsünden alabiliriz.</p>
+
+<p class=MsoNormal><img width=718 height=458
+src="Bordro%20Klavuz_dosyalar/image030.png"></p>
+
+<h2><span style='color:red'>&nbsp;</span></h2>
+
+<h2><span style='color:red'> <a name="_Toc300227631">Nöbet Fark Bordrosu
+Hazırlama</a></span></h2>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>Nöbet bordrosunda yapılan hataları düzenlemek yeniden
+hesaplamak için kullanılır.</p>
+
+<h2><span style='color:red'> <a name="_Toc300227632">Performans Hesaplama</a></span></h2>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>Hastane bünyesinde ek ödemeden faydalanacak personellerin
+Performans Hesaplaması için gerekli (Girişimsel İşlem Puanları,Eksik
+Günleri,Rapor Günleri,Fazla Mesai Saatleri ,Özellikli Birim Çalışma Saati,Ek
+Puanları,Ödül Ceza Puanları) veriler buradan girilir. İkys Programından eksik
+gün bilgileri ve HBYS den girişimsel işlem puanlarını otomatik çeker (Otomatik
+puan ve izin bilgilerinin gelmesi için personel sicil numaralarının yönetimde
+,ikys de ve bordro programında eşit olmalıdır.)Personelin adı soyadı unvanı
+görev yeri derece kademe gibi bilgilerini personel tanımlarından
+çekilmektedir.Branş bilgileri görev yeri bilgilerinde personel tanımlarında
+yapılan değişiklikleri güncellemek için  Performans işlemleri /Branş güncelle
+diyerek yapabiliriz.<img width=547 height=322 id="13 Resim"
+src="Bordro%20Klavuz_dosyalar/image031.png" alt="performans işlemleri.png"></p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>Personellerin Riskli Birim saat  çalıştığı birim ,görev yeri
+gibi bilgilerini değiştirmek ve ekranda personelin Hakuks,Açgks,Standart Kadro
+Katsayısı ,eksik günü rapor günü gibi bilgileri değiştirebiliriz.</p>
+
+<p class=MsoNormal><img width=718 height=526 id="Resim 8"
+src="Bordro%20Klavuz_dosyalar/image032.png"></p>
+
+<h2><a name="_Toc300227634"><span style='color:red'>Döner Bordrosu Hesaplama</span></a></h2>
+
+<h2><span style='color:red'><img width=718 height=119
+src="Bordro%20Klavuz_dosyalar/image033.png"></span></h2>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>Dönem seçildikten sonra getir denir.Kurum Performans Kat
+Sayısı Dağıtılabilecek üst limit ve Ek Ödemede Dağıtılacak Hastane geliri
+yazıldıktan sonra Hesapla denir.Personellerin ek ödeme bilgilerinde değişiklik
+yapmak için personel üzerinde sağ tıklanır.</p>
+
+<p class=MsoNormal><img width=316 height=335 id="26 Resim"
+src="Bordro%20Klavuz_dosyalar/image034.jpg" alt="döner Sağ tık Menü.jpg"></p>
+
+<p class=MsoNormal>Karşımıza gelen menüde en sık kullanacağımız kısım “Ek Ödeme
+Bilgileri” menüsüdür buradan personelin Derece kademsini ve unvanını
+değiştirerek hesaplama yapabiliriz.</p>
+
+<p class=MsoNormal><img width=364 height=233
+src="Bordro%20Klavuz_dosyalar/image035.jpg"></p>
+
+<h2><span style='color:red'> <a name="_Toc300227635">D.S.S.Ö Hesaplama</a></span></h2>
+
+<h2><a name="_Toc300227636"><span style='font-size:11.0pt;line-height:115%;
+color:windowtext;font-weight:normal'>Tabib personellerin  sabit ödemelerinin
+hesabları buradan  yapılmaktadır. Kesnek Aktarımları için.Kesenek olustur
+menüsü ile istenilen konuma  txt formatında aktarılır.</span></a></h2>
+
+<h2><span style='color:red'><img width=718 height=368
+src="Bordro%20Klavuz_dosyalar/image036.png"></span></h2>
+
+<h2><span style='color:red'> <a name="_Toc300227637">D.S.S.Ö Fark Hesaplama</a></span></h2>
+
+<h2><span style='color:red'>&nbsp;</span></h2>
+
+<p class=MsoNormal>Dssö Hesaplamasında Yapılan yanlış hesaplamalardaki
+düzenlemeler için kullanılır.</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<h2><span style='color:red'> <a name="_Toc300227639">Yardım</a></span></h2>
+
+<p class=MsoNormal>Bordro güncellemeleri ve Versiyon notları gibi bilgileri
+buradan takip edebilirisiniz.</p>
+
+<h1><a name="_Toc300227640">TANIMLAR</a></h1>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<h2><a name="_Toc300227641">Sabitler</a></h2>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoListParagraphCxSpFirst style='margin-left:18.0pt'><a
+name="_Toc300227642"><span style='color:red'>SABİT TANIMLAMALARI</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><span
+style='color:red'><img width=674 height=289 id="9 Resim"
+src="Bordro%20Klavuz_dosyalar/image037.jpg" alt="Sabitler Unvan taımları.JPG"></span><span
+style='color:red'><br>
+<a name="_Toc300227643">Unvanlar</a></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><br>
+<a name="_Toc300227644">Unvan Tanımlamaları (Yeni Unvan Ekleme,Mevcut Unvan
+Düzenleme,Unvanı Silme)Silme ,ekleme,düzenleme</a> </p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>Unvanın dereceye
+Göre Ek göstergesi ,özel hizmet puanı,Ek Tazminat 28/B ,Nöbet Puanı ,Yan Ödeme
+Puanı,Bürüt Ücretini,İşveren Prim Oranını,Tavan Ek Ödeme Katsayısı  tanımlarını
+yapabilirsiniz.</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><img width=458
+height=440 src="Bordro%20Klavuz_dosyalar/image038.png"></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><a
+name="_Toc300227645"><span style='color:red'>Görev Tanımları</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><br>
+Personellerin Görev Tanımlarını  buradan yapabilirsiniz.Standart kadro 
+katsayısı ayarlamaları buradan yapılır. </p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>&nbsp;</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><a
+name="_Toc300227646"><span style='color:red'>Servisler</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><br>
+01.06.2011 den geçerli olmak üzere yayınlanan Birim Performans yönetmeliği İçin
+Birim tanımlarını Buradan yapılmaktadır.</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>&nbsp;</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><a
+name="_Toc300227647"><span style='color:red'>Sınıflar</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>&nbsp;</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>Personellerin
+sınıf tanımlamaları buradan yapılır.</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>&nbsp;</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><a
+name="_Toc300227648"><span style='color:red'>Branşlar</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><span
+style='color:red'>&nbsp;</span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>Uzman Hekimlerin
+Branş türlerini buradan tanımlıyoruz.Branşa Göre Birim Performans Katsayısı
+alan hekimler için tanımlamaları buradan yapabilirsiniz. <br>
+<br>
+</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><a
+name="_Toc300227649"><span style='color:red'>Sendikalar</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><br>
+Sendika tanımlamaları buradan yapabilirsiniz.<br>
+<br>
+</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'> <a
+name="_Toc300227650"><span style='color:red'>Performans</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><a
+name="_Toc300227651">Personellere tanımladığımız Ek puan,Tavan Ek Ödeme
+Katsayısı,Hakuks,Serbest Meslek Katsayısı,Ödül ceza Puan Tanımlamaları yapılan
+menüdür.</a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><img width=718
+height=229 src="Bordro%20Klavuz_dosyalar/image039.jpg"><br>
+        <a name="_Toc300227652"><span style='color:red'>Mesai İçi Tavan Ek
+Ödeme Katsayısı</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>&nbsp;</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>Ek Ödemeden
+Faydalan Personellerin Teks tanımlamaları  Buradan Yapılır.</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>&nbsp;</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>        <span
+style='color:red'> <a name="_Toc300227653">Mesai Dışı Tavan Ek Ödeme Katsayısı</a></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>&nbsp;</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>Mesai Dışı
+Çalışması bulunan kurumlarda ek Ödemeden faydalanmak için teks tanımlamaları
+buradan yapabilirsiniz.</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>&nbsp;</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>        <a
+name="_Toc300227654"><span style='color:red'>Hizmet Alanı Kadro Unvan
+Katsayıları (HAKUKS)</span></a></p>
+
+<p class=MsoListParagraphCxSpLast style='margin-left:18.0pt'><br>
+Ek Ödeme Alan personellerin HAKUKS  katsayılarının sabit olarak  tanımlanması
+buradan yapılır.     </p>
+
+<h4>                <a name="_Toc300227655"><span style='color:red'>Eğitim ve
+Araştırma Hastaneleri Kadro Unvan Katsayıları</span></a></h4>
+
+<p class=MsoListParagraph style='margin-left:18.0pt'>Eğitim Araştırma
+Hastaneleri için HAKUKS tanımlamaları buradan yapabilirisiniz</p>
+
+<h4>                <a name="_Toc300227656"><span style='color:red'>Serbest
+Meslek Katsayısı</span></a></h4>
+
+<p class=MsoNormal><span style='color:red'><br>
+</span>Personel Serbest Çalışma durumlarına göre seçilen katsayıyı buradan
+tanımlayabilirsiniz.            <span style='color:red'>Ek Puan Türleri</span></p>
+
+<p class=MsoNormal><br>
+Net Performans  puanın hesabında  bağlı bulunduğu komisyona göre Hastane
+ortalamasının %10,%20 oranında faydalanılmasını sağlayan oranlamaları buradan
+yapabilirsiniz.</p>
+
+<p class=MsoListParagraphCxSpFirst style='margin-left:18.0pt'>        <a
+name="_Toc300227657"><span style='color:red'>Madde 5(p) Türleri</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>Net Performans 
+puanın hesabında  aldığı ödüllendirme yada cezaya göre Hastane ortalamasının
+%10,%20 oranında faydalanılmasını veya cezalanmasını  sağlayan oranlamaları
+buradan yapabilirsiniz.<br>
+<br>
+</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>&nbsp;</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>&nbsp;</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><a
+name="_Toc300227658"><span style='color:red'>İzin-Ayrılma-İndirim Türleri</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>&nbsp;</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>Ssk 4/b
+personellerinin izin türleri buradan girebilirsiniz.Bu izin türleri ssk pirim
+listesini xml olarak e bildirgeye gönderirken faydalanabilirsiniz.</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>&nbsp;</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>&nbsp;</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><a
+name="_Toc300227659"><span style='color:red'>Yasal Parametreler</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>Bakanlıkça
+bildirilen maaş hesaplamada kullanılan katsayıları (Maaş Katsayısı,Yan ödeme
+katsayısı,Taban aylık) ay ay tanımlayabiliriz.Vergi Dilimleri ,icap nöbet
+oranları gibi sabitleri girebilirsiniz. </p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><img width=641
+height=280 src="Bordro%20Klavuz_dosyalar/image040.jpg"><br>
+<a name="_Toc300227660"><span style='color:red'>Gösterge</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><span
+style='color:red'>&nbsp;</span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>Personellerin
+hak ediş deki derece kademelerine göre gösterge puan tablosunu oluşturabiliriz.<br>
+<br>
+</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><a
+name="_Toc300227661"><span style='color:red'>Çalışma  Parametreleri</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><span
+style='color:red'>&nbsp;</span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>Saymanlıkların 
+görüş farklılıklarından kaynaklanan bazı esneklikler için program hesap
+ayarlarını buradan ayarlayabilirsiniz.</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>&nbsp;</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><a
+name="_Toc300227662"><span style='color:red'>Dil Puanları</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>&nbsp;</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>Personellerin
+yabancı dil tazminatlarını için buradan tanımlamalar yapılır.A,B,C  düzeyinde
+dil puanları açıklanan katsayılara göre yazılır.</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>&nbsp;</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><a
+name="_Toc300227663"><span style='color:red'>Ek Gösterge Ve Kesenek Oranları</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>&nbsp;</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>Emekli Keseneği
+Hesabı İçin Ek gösterge puanın kesenek oranı  tanımlanması buradan yapılır.</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><span
+style='color:red'>&nbsp;</span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><a
+name="_Toc300227664"><span style='color:red'>Sakatlık İndirim Oranları</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>&nbsp;</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>Sakatlık
+derecesine göre vergi indirim  tutarları ocakta ve temmuzda açıklanan
+katsayılarla beraberinde buradan değiştirilir.</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><img width=719
+height=92 src="Bordro%20Klavuz_dosyalar/image041.jpg"></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>Yön Tusları ile
+(&lt;, &gt;) ileri geri giderek diğer sabit tanımlamaları görebilirsiniz.</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><a
+name="_Toc300227665"><span style='color:red'>Banka Tanımlamaları</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><span
+style='color:red'>&nbsp;</span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><a
+name="_Toc300227666">Bankaların disket Format Ayarlamaları ve banka tanımla
+işlemleri buradan yapılır.</a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><span
+style='color:red'>&nbsp;</span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><a
+name="_Toc300227667"><span style='color:red'>375 KHK -209  Katsayıları
+Tanımlama ve sözleşmeli ilçe Katsayıları Tanımlama</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><span
+style='color:red'>&nbsp;</span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><a
+name="_Toc300227668">Sözleşmeli Personellerin Unvan Katsayıları ve 375 ten
+faydalanan unvanların 375 Katsayılarının tanımlaması buradan yapılır.</a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><span
+style='color:red'>&nbsp;</span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><a
+name="_Toc300227669"><span style='color:red'>Okul Tanımları</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><span
+style='color:red'>&nbsp;</span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'>Stajer
+Öğrencilerin okudukları okul tanımları buradan yapılmaktadır.</p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><span
+style='color:red'>&nbsp;</span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><a
+name="_Toc300227670"><span style='color:red'>Yemek Tanımlamaları</span></a></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><span
+style='color:red'>&nbsp;</span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:18.0pt'><span
+style='color:red'>&nbsp;</span></p>
+
+<p class=MsoListParagraphCxSpLast style='margin-left:18.0pt'><a
+name="_Toc300227671"><span style='color:red'>Bakanlık Unvan Ve Branş
+Tanımlamaları</span></a></p>
+
+<p class=MsoNormal><img width=719 height=226
+src="Bordro%20Klavuz_dosyalar/image042.jpg"></p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<h2><img width=97 height=72 id="Resim 25"
+src="Bordro%20Klavuz_dosyalar/image043.png">  <a name="_Toc300227681">Stajyer
+Öğrenci Tanımları</a> </h2>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>Hastane bünyesinde stajyerlik yapmakta olan öğrenci
+personellerin kayıtlarını yapıldığı bölümdür.</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<h2><img width=64 height=71 id="Resim 24"
+src="Bordro%20Klavuz_dosyalar/image044.png">     <a name="_Toc300227682">Kurum
+Bilgileri</a></h2>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal> <img width=279 height=278 id="40 Resim"
+src="Bordro%20Klavuz_dosyalar/image045.jpg" alt="Kurum bilgileri.JPG">  <img
+width=276 height=278 id="41 Resim" src="Bordro%20Klavuz_dosyalar/image046.jpg"
+alt=birimtanımları.JPG></p>
+
+<p class=MsoNormal>Hastanenin sabit bilgileri olan adres banka adı hesap
+numarası kurum turu, kurum basak sayısı ,birim gurup tanımlamaları ,web bilgi gönderimi
+için adres kullanıcı adı şifre,Mutemet,Hastane Müdürü,Başhekim imza  isimleri 
+gibi bilgilerin giriş ekranıdır.</p>
+
+<h2><img width=59 height=76 id="42 Resim"
+src="Bordro%20Klavuz_dosyalar/image047.jpg" alt="icon klinik Tanımları.jpg">  <a
+name="_Toc300227683">Klinik Tanımaları</a></h2>
+
+<p class=MsoNormal>3 . Basamak Eğitim araştırma Hastanelerindeki klinik
+bilgilerini tanımlandığı bölümdür.</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>İlaç ve katılım payı kesintisi yapılacak eczane ve hastane
+bilgileri buradan girilir.</p>
+
+<h2><img width=65 height=69 id="Resim 23"
+src="Bordro%20Klavuz_dosyalar/image048.png">  <a name="_Toc300227685">Tahakkuk
+Ayarları</a></h2>
+
+<p class=MsoNormal>Ödeme emirlerin Kağıt üzerindeki sıraları ve hesaplama
+formülleri buradan ayarlanmaktadır.</p>
+
+<p class=MsoNormal><img width=321 height=227 id="45 Resim"
+src="Bordro%20Klavuz_dosyalar/image049.jpg" alt="tahakkuk ayrıntı.JPG"></p>
+
+<h2><img width=94 height=77 id="Resim 22"
+src="Bordro%20Klavuz_dosyalar/image050.png">  <a name="_Toc300227686">Kullanıcı
+Yetki Tanımlamaları</a></h2>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>Bordro programını kullanmada yetkisi olan personellerin
+nelerde düzenleme silme yapacağını belirleyen bölümdür.</p>
+
+<h1><a name="_Toc300227687">MAAŞ</a></h1>
+
+<h2><img width=99 height=91 id="60 Resim"
+src="Bordro%20Klavuz_dosyalar/image051.jpg" alt="icon Tek Kişilik Bordro.jpg"> <a
+name="_Toc300227689">Tek Kişilik Bordro Hesaplama</a></h2>
+
+<p class=MsoNormal>Personellerin ,4924 ‘lü Personellerin ve 5510 sonrası
+personellerin tek kişilik bordrosunu hesaplamasını ve dökümünü almamızı
+sağlar.(Bankalara Kredi Başvuruları için Kullanılabilir.)</p>
+
+<h2><img width=69 height=91 id="61 Resim"
+src="Bordro%20Klavuz_dosyalar/image052.jpg" alt="icon Bordro Hazırlama.png"> <a
+name="_Toc300227690">Bordro Hesaplama</a> </h2>
+
+<p class=MsoNormal>657 li,4924 lü ve 5510 personellerin Toplu bordro hesabını
+yapıp dökümlerini alabileceğimiz ekrandır.Personel tanımlarındaki veriler göre
+maaş hesabı yapar.İlgi dönemi seçtikten sonra “Getir” butonuna basınız.Otomatik
+terfi ekranında terfileri gözden geçirdikten sonra  “Hesapla” butonu ile dönem
+hesaplanması bitirilir. Dökümleri almak İçin  “Listeler” menüsüne giriniz.</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<h2><img width=72 height=69 id="Resim 21"
+src="Bordro%20Klavuz_dosyalar/image053.png"> <a name="_Toc300227691">Maaş Fark
+Bordrosu Hesaplama</a></h2>
+
+<p class=MsoNormal>Aynı dönemde personelde değişen bilgilerin arasındaki farkı
+vermeye yarayan modüldür.<br>
+<img width=80 height=70 id="Resim 2" src="Bordro%20Klavuz_dosyalar/image028.png"> <span
+style='font-size:15.0pt;line-height:115%;color:#4F81BD'>4/C İşçi Bordrosu</span><span
+style='color:#4F81BD'><br>
+</span><span style='color:black'>4/ c li personellerin tek kişilik bordro
+yapmaya yarar.</span></p>
+
+<h2><img width=67 height=71 id="Resim 20"
+src="Bordro%20Klavuz_dosyalar/image027.png">  <a name="_Toc300227692">SSK
+Bordrosu Hesaplama</a></h2>
+
+<h3>                <a name="_Toc300227693">SSK Tek Kişilik Bordro Hesaplama</a></h3>
+
+<p class=MsoNormal>SSK lı personellere tek kişilik bordro yapmaya yarar.Bankaya
+Kredi başvurularında kullanılabilir.</p>
+
+<h3>                <a name="_Toc300227694"><img width=67 height=71 id="Resim 4"
+src="Bordro%20Klavuz_dosyalar/image027.png"> SSK Toplu Bordro Hesaplama</a></h3>
+
+<p class=MsoNormal>SSK lı personellerin toplu bordro hesaplama işlemlerinin
+yapıldığı bölümdür.Raporlar Menüsünden Agi ,Banka Listesi ,kefaret listesi gibi
+dökümleri alabiliriz.<br>
+<img width=718 height=414 id="Resim 3"
+src="Bordro%20Klavuz_dosyalar/image054.png"></p>
+
+<h3>                <a name="_Toc300227695"><img width=67 height=71 id="Resim 6"
+src="Bordro%20Klavuz_dosyalar/image027.png"> SSK Fark Bordrosu Hesaplama</a> </h3>
+
+<p class=MsoNormal>SSK lı personellerin  aynı dönemde yapılan yanlışlıkları
+düzeltmek maksadın da kullanılır.</p>
+
+<h3>                <a name="_Toc300227696"><img width=67 height=71 id="Resim 5"
+src="Bordro%20Klavuz_dosyalar/image027.png"> SSK Bordrosu 14 Günlük Fark
+Bordrosu Hesaplama</a></h3>
+
+<p class=MsoNormal>SSK Personellerin Ocak ve Temmuz aylarında 14 günlük fark
+bordrosunu hesaplamaya yarar.”Uygula” butonunun solundaki boşluğa eksik gün sayısı
+yazılır.(16) “14 Günlük Fark Bordrosu Oluştur” denilir sonrasında hesapla
+diyerek 14 Günlük fark oluşturulur.</p>
+
+<h2> <img width=64 height=72 id="Resim 9"
+src="Bordro%20Klavuz_dosyalar/image055.png"> <a name="_Toc300227697">Nöbet
+Bordrosu</a><br>
+ </h2>
+
+<p class=MsoNormal>Nöbet  ve icap nöbeti tutan personellerin nöbet saat
+bilgileri ve puantaj cetveli gibi giriş işlemlerini buradan yapılır.Listeye
+gelmeyen personeller için Personel Tanımları/Özlük Menüsünde Nöbet Hesaplansın
+çeklimi kontrol ediniz.</p>
+
+<p class=MsoNormal><span style='position:absolute;z-index:251667456;margin-left:
+113px;margin-top:83px;width:67px;height:139px'><img width=67 height=139
+src="Bordro%20Klavuz_dosyalar/image056.png"></span>Diğer dökümleri banka
+listesi ,icar listesi,tahakkuk gibi dökümleri raporlar menüsünden alabiliriz.<br>
+<img width=718 height=472 id="Resim 10"
+src="Bordro%20Klavuz_dosyalar/image057.png"></p>
+
+<h2><img width=72 height=69 id="Resim 19"
+src="Bordro%20Klavuz_dosyalar/image053.png">  <a name="_Toc300227698">Fark
+Bordrosu</a></h2>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>657,5510 ve 4924 lü personellerin Ocak ve Temmuz ayındaki 14
+günlük fark bordrosu hesaplanmasında kullanılır.</p>
+
+<h2><img width=125 height=72 id="Resim 18"
+src="Bordro%20Klavuz_dosyalar/image058.png"> <a name="_Toc300227699">Emekli
+Kesenekleri İcmal Bordrosu</a></h2>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>Hesaplama yapılan dönemlerde personellerin emekli
+kesenekleri tutarlarının ay ay listesini getiren bölümdür.</p>
+
+<h2><img width=96 height=78 id="67 Resim"
+src="Bordro%20Klavuz_dosyalar/image059.jpg"
+alt="icon stajer öğrenci bordrosu.jpg">  <a name="_Toc300227700">Stajyer
+Öğrenci Bordrosu</a></h2>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>Hastane bünyesinde çalışan stajyer öğrencilerin bordro
+hesaplamalarına yarayan bölümdür.</p>
+
+<h2><img width=73 height=95 id="68 Resim"
+src="Bordro%20Klavuz_dosyalar/image060.jpg" alt="icon Terfi bordrosu.jpg">  <a
+name="_Toc300227701">Terfi Bordrosu</a></h2>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>657 personellerin geçmiş aylardaki ve yıllardan gelen
+terfilerinin hesaplamaya yarayan bölümdür.</p>
+
+<h2><img width=78 height=88 id="69 Resim"
+src="Bordro%20Klavuz_dosyalar/image061.jpg"
+alt="icon Cezalı persoenl bordrosu.jpg">   <a name="_Toc300227702">Cezalı
+Personellere Bordro Hazırlama</a></h2>
+
+<p class=MsoNormal>Cezalı personellerin mahkeme kararındaki ceza oranlamalarına
+göre bordro hesabının yapıldığı bölümdür.</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<h2><img width=67 height=75 id="Resim 11"
+src="Bordro%20Klavuz_dosyalar/image062.png">  <a name="_Toc300227707">DSSÖ
+Hesaplanması (Döner Sermaye Sabit Ödemesi)</a></h2>
+
+<h2><a name="_Toc300227708"><span style='font-size:11.0pt;line-height:115%;
+color:windowtext;font-weight:normal'>Tabib personellerin  sabit ödemelerinin
+hesabları buradan  yapılmaktadır. Kesnek Aktarımları için.Kesenek olustur
+menüsü ile istenilen konuma  txt formatında aktarılır.</span></a></h2>
+
+<h2><span style='color:red'><img width=718 height=368 id="Resim 12"
+src="Bordro%20Klavuz_dosyalar/image063.png"></span></h2>
+
+<h2><span style='color:#548DD4'><img width=67 height=75 id="Resim 13"
+src="Bordro%20Klavuz_dosyalar/image062.png"></span><span style='color:#548DD4'> 
+ <a name="_Toc300227709">D.S.S.Ö Fark Hesaplama</a></span></h2>
+
+<h2><span style='color:red'>&nbsp;</span></h2>
+
+<p class=MsoNormal>DSSÖ Hesaplamasında Yapılan yanlış hesaplamalardaki
+düzenlemeler için kullanılır.</p>
+
+<h2><img width=71 height=74 id="Resim 14"
+src="Bordro%20Klavuz_dosyalar/image064.png"> <a name="_Toc300227710">666 Sayılı
+KHK  Göre Ek Ödeme Hesaplama</a></h2>
+
+<p class=MsoNormal><img width=718 height=427 id="Resim 15"
+src="Bordro%20Klavuz_dosyalar/image065.png"></p>
+
+<p class=MsoNormal> Personellerin  dönerlerinde alamsı gereken minimum tutardan
+az olduğunda.375 KHK katsayıların göre döner tutarları bulunur ve aradaki
+farkın dökümünü almaya yarayan menüdür.</p>
+
+<h2> <img width=174 height=74 id="Resim 16"
+src="Bordro%20Klavuz_dosyalar/image066.png"> <a name="_Toc300227711">Ek Ödeme
+Döner Bordrosuna fark hesaplama</a></h2>
+
+<h2><a name="_Toc300227712"><span style='font-size:11.0pt;line-height:115%;
+font-family:"Calibri","sans-serif";color:windowtext;font-weight:normal'>Ek
+Ödeme Bordrosundaki yaptığımız yanlışlıkları düzeltmek için kullanılır. Sadece
+farkı hesaplanacak personel için düzenlemeler yapılır. Düzeltilecek Performans
+Ek Ödeme Hesaplama menüsündeki gibi işlemler sırası  yapılır.Aynı dönemin
+normal bordosu ile veriler birebir aynı gelir.</span></a></h2>
+
+<p class=MsoNormal>Ek Ödeme Bordrosu  Hesaplanması Menüsünde varsa kurumun
+dağıtılacağı tutarda farklılık onlar düzenlenir ve hesaplama yapılır.Bordro
+dökümlerini “Fark Bordrosu Yazdır” menüsünden banka listesini de “Fark Banka
+Listesi” butonlarından alınır.</p>
+
+<p class=MsoNormal><img width=718 height=127 id="90 Resim"
+src="Bordro%20Klavuz_dosyalar/image067.jpg" alt="Döner Fark Bordrosu.JPG"></p>
+
+<h1><a name="_Toc300227714">ARAÇLAR</a></h1>
+
+<p class=MsoNormal><img width=718 height=53 id="Resim 17"
+src="Bordro%20Klavuz_dosyalar/image068.png"></p>
+
+<h2><a name="_Toc300227715">Ek Ödeme Performans Takip sitemi Raporları</a></h2>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>Ek Ödeme Bilgilerini Excel den xml aktarılması için
+kullanılır.</p>
+
+<h2><a name="_Toc300227716">Döner İstatistik Raporu</a></h2>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>Döner Bordrosunda seçilen döneme Ait İstatistiki verileri
+getirir Maksimum burüt ,minumum bürüt,minumum net maksimum net gibi bazı
+verileri almamızı sağlar unvan göre  sıralama mevcuttur.</p>
+
+<h2><a name="_Toc300227717">Yeni Performans Takip Sistemi Raporları</a></h2>
+
+<p class=MsoNormal>YMBP takip sitemine bilgilerin yüklene bilmesi için gerekli
+raporlar almanı sağlar Branş bilgi formu gibi raporlar buradan alınır.</p>
+
+<h2><a name="_Toc300227718">İnternete Gönder</a></h2>
+
+<p class=MsoNormal>PTS veri aktarımları için kullanılır.Aktarım yaparken
+Personel İşlemleri,Kurum İşlemleri,Personel İşlemleri Tümü olarak gönderim
+okuma silme işlemi yapılabilmektedir.</p>
+
+<h2><a name="_Toc300227719">Dönem Karşılaştır</a></h2>
+
+<p class=MsoNormal>İki dönem Arası maaş bilgilerini karşılaştırmak için
+kullanılmaktadır.</p>
+
+<h2><a name="_Toc300227720">Ayrıntılı Maaş Raporu</a></h2>
+
+<p class=MsoNormal>Personellerin Maaş bilgilerinin ayrıntılı dökümünü
+alabileceğimiz menüdür.</p>
+
+<h2><a name="_Toc300227721">Terfi Listesi</a></h2>
+
+<p class=MsoNormal>Terfisi gelen personellerin listesi alabileceğimiz bölümdür</p>
+
+<h2><a name="_Toc300227722">Vergi Matrahları Listesi</a></h2>
+
+<p class=MsoNormal>Personellerin güncel vergi matrahlarını göre bileceğimiz
+görünen vergi matrahlarını değiştirebileceğimiz bölümdür.</p>
+
+<h2><a name="_Toc300227723">Vergi Matrahlarını Sıfırla</a></h2>
+
+<p class=MsoNormal>Yılsonunda vergi matrahlarının sıfırlanması için
+kullandığımız menüdür.</p>
+
+<h2><a name="_Toc300227724">SSK Prim Listesi ve E –Bildirge XML Dosyası
+Oluşturma</a></h2>
+
+<p class=MsoNormal>4b li personellerin Prim dökümlerini gruplara,birimlere ve
+maaş,döner nöbet bilgisine göre liste alabileceğimiz bölümdür.</p>
+
+<h2><a name="_Toc300227725">Kesenek Bildirim Listesi</a></h2>
+
+<p class=MsoNormal>657 ,4924,5510 personellerin hesaplarına bordroya göre
+kesenek txt formatında aktarımı sağlanabilir.</p>
+
+<h2><a name="_Toc300227726">Banka Disketi</a></h2>
+
+<p class=MsoNormal>Bordro türüne göre banka disketi oluşturabileceğimiz
+menüdür.</p>
+
+<h2><a name="_Toc300227727">Veri Tabanı Güncelleştirmelerini Kontrol et</a></h2>
+
+<p class=MsoNormal>Veritabanına yeni eklenen alanları tabloya eklemek için
+kullandığımız bölümdür.</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+</div>
+
+</body>
+
+</html>

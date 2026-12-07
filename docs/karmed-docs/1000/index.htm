@@ -1,0 +1,944 @@
+﻿<html>
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=Windows-1254">
+<meta name=Generator content="Microsoft Word 15 (filtered)">
+<title> C4 Server</title>
+<style>
+<!--
+ /* Font Definitions */
+ @font-face
+	{font-family:Wingdings;
+	panose-1:5 0 0 0 0 0 0 0 0 0;}
+@font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+@font-face
+	{font-family:Verdana;
+	panose-1:2 11 6 4 3 5 4 4 2 4;}
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin-top:0cm;
+	margin-right:0cm;
+	margin-bottom:8.0pt;
+	margin-left:0cm;
+	line-height:107%;
+	font-size:11.0pt;
+	font-family:"Calibri",sans-serif;}
+h1
+	{mso-style-link:"Başlık 1 Char";
+	margin-right:0cm;
+	margin-left:0cm;
+	font-size:24.0pt;
+	font-family:"Times New Roman",serif;
+	font-weight:bold;}
+h2
+	{mso-style-link:"Başlık 2 Char";
+	margin-right:0cm;
+	margin-left:0cm;
+	font-size:18.0pt;
+	font-family:"Times New Roman",serif;
+	font-weight:bold;}
+h3
+	{mso-style-link:"Başlık 3 Char";
+	margin-right:0cm;
+	margin-left:0cm;
+	font-size:13.5pt;
+	font-family:"Times New Roman",serif;
+	font-weight:bold;}
+a:link, span.MsoHyperlink
+	{color:blue;
+	text-decoration:underline;}
+a:visited, span.MsoHyperlinkFollowed
+	{color:#954F72;
+	text-decoration:underline;}
+p
+	{margin-right:0cm;
+	margin-left:0cm;
+	font-size:12.0pt;
+	font-family:"Times New Roman",serif;}
+p.MsoListParagraph, li.MsoListParagraph, div.MsoListParagraph
+	{margin-top:0cm;
+	margin-right:0cm;
+	margin-bottom:8.0pt;
+	margin-left:36.0pt;
+	line-height:107%;
+	font-size:11.0pt;
+	font-family:"Calibri",sans-serif;}
+p.MsoListParagraphCxSpFirst, li.MsoListParagraphCxSpFirst, div.MsoListParagraphCxSpFirst
+	{margin-top:0cm;
+	margin-right:0cm;
+	margin-bottom:0cm;
+	margin-left:36.0pt;
+	margin-bottom:.0001pt;
+	line-height:107%;
+	font-size:11.0pt;
+	font-family:"Calibri",sans-serif;}
+p.MsoListParagraphCxSpMiddle, li.MsoListParagraphCxSpMiddle, div.MsoListParagraphCxSpMiddle
+	{margin-top:0cm;
+	margin-right:0cm;
+	margin-bottom:0cm;
+	margin-left:36.0pt;
+	margin-bottom:.0001pt;
+	line-height:107%;
+	font-size:11.0pt;
+	font-family:"Calibri",sans-serif;}
+p.MsoListParagraphCxSpLast, li.MsoListParagraphCxSpLast, div.MsoListParagraphCxSpLast
+	{margin-top:0cm;
+	margin-right:0cm;
+	margin-bottom:8.0pt;
+	margin-left:36.0pt;
+	line-height:107%;
+	font-size:11.0pt;
+	font-family:"Calibri",sans-serif;}
+span.Balk1Char
+	{mso-style-name:"Başlık 1 Char";
+	mso-style-link:"Başlık 1";
+	font-family:"Times New Roman",serif;
+	font-weight:bold;}
+span.Balk2Char
+	{mso-style-name:"Başlık 2 Char";
+	mso-style-link:"Başlık 2";
+	font-family:"Times New Roman",serif;
+	font-weight:bold;}
+span.Balk3Char
+	{mso-style-name:"Başlık 3 Char";
+	mso-style-link:"Başlık 3";
+	font-family:"Times New Roman",serif;
+	font-weight:bold;}
+span.apple-converted-space
+	{mso-style-name:apple-converted-space;}
+.MsoChpDefault
+	{font-family:"Calibri",sans-serif;}
+.MsoPapDefault
+	{margin-bottom:8.0pt;
+	line-height:107%;}
+@page WordSection1
+	{size:595.3pt 841.9pt;
+	margin:70.85pt 70.85pt 70.85pt 70.85pt;}
+div.WordSection1
+	{page:WordSection1;}
+ /* List Definitions */
+ ol
+	{margin-bottom:0cm;}
+ul
+	{margin-bottom:0cm;}
+-->
+</style>
+
+<STYLE TYPE="text/css"><!--
+.Style0 { border-style: solid; padding:3; border-left-width: 0; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-color: rgb(0,0,0); border-top-color: rgb(0,0,0); border-right-color: rgb(0,0,0); border-bottom-color: rgb(0,0,0); font-family: 'Tahoma'; mso-font-charset: 1; font-size: 8pt; color: rgb(109,109,109); background-color: rgb(255,255,255)}
+
+.Style1 { border-style: solid; padding:3; border-left-width: 1; border-top-width: 1; border-right-width: 1; border-bottom-width: 1; border-left-color: rgb(160,160,160); border-top-color: rgb(160,160,160); border-right-color: rgb(160,160,160); border-bottom-color: rgb(160,160,160); font-family: 'Microsoft Sans Serif'; mso-font-charset: 1; font-weight: bold; font-size: 10pt; color: rgb(0,0,0); background-color: rgb(192,192,192)}
+
+.Style2 { border-style: solid; padding:3; border-left-width: 1; border-top-width: 1; border-right-width: 1; border-bottom-width: 1; border-left-color: rgb(160,160,160); border-top-color: rgb(160,160,160); border-right-color: rgb(160,160,160); border-bottom-color: rgb(160,160,160); font-family: 'Tahoma'; mso-font-charset: 1; font-size: 8pt; color: rgb(0,0,0); background-color: rgb(192,192,192)}
+
+.Style3 { border-style: solid; padding:3; border-left-width: 1; border-top-width: 1; border-right-width: 1; border-bottom-width: 1; border-left-color: rgb(160,160,160); border-top-color: rgb(160,160,160); border-right-color: rgb(160,160,160); border-bottom-color: rgb(160,160,160); font-family: 'Tahoma'; mso-font-charset: 1; font-size: 8pt; color: rgb(0,0,0); background-color: rgb(192,192,192)}
+
+.Style4 { border-style: solid; padding:3; border-left-width: 1; border-top-width: 1; border-right-width: 1; border-bottom-width: 1; border-left-color: rgb(160,160,160); border-top-color: rgb(160,160,160); border-right-color: rgb(160,160,160); border-bottom-color: rgb(160,160,160); font-family: 'Tahoma'; mso-font-charset: 1; font-size: 8pt; color: rgb(0,0,0); background-color: rgb(255,255,255)}
+
+.Style5 { border-style: solid; padding:3; border-left-width: 1; border-top-width: 1; border-right-width: 1; border-bottom-width: 1; border-left-color: rgb(160,160,160); border-top-color: rgb(160,160,160); border-right-color: rgb(160,160,160); border-bottom-color: rgb(160,160,160); font-family: 'Tahoma'; mso-font-charset: 1; font-size: 8pt; color: rgb(0,0,0); background-color: rgb(255,255,255)}
+
+.Style6 { border-style: solid; padding:3; border-left-width: 0; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-color: rgb(0,0,0); border-top-color: rgb(0,0,0); border-right-color: rgb(0,0,0); border-bottom-color: rgb(0,0,0); font-family: 'Microsoft Sans Serif'; mso-font-charset: 1; font-size: 10pt; color: rgb(0,0,0); background-color: rgb(192,192,192)}
+
+.Style7 { border-style: solid; padding:3; border-left-width: 1; border-top-width: 1; border-right-width: 0; border-bottom-width: 1; border-left-color: rgb(160,160,160); border-top-color: rgb(160,160,160); border-right-color: rgb(0,0,0); border-bottom-color: rgb(160,160,160); font-family: 'Microsoft Sans Serif'; mso-font-charset: 1; font-size: 10pt; color: rgb(0,0,0); background-color: rgb(192,192,192)}
+
+.Style8 { border-style: solid; padding:3; border-left-width: 0; border-top-width: 1; border-right-width: 0; border-bottom-width: 1; border-left-color: rgb(0,0,0); border-top-color: rgb(160,160,160); border-right-color: rgb(0,0,0); border-bottom-color: rgb(160,160,160); font-family: 'Microsoft Sans Serif'; mso-font-charset: 1; font-size: 10pt; color: rgb(0,0,0); background-color: rgb(192,192,192)}
+
+.Style9 { border-style: solid; padding:3; border-left-width: 0; border-top-width: 1; border-right-width: 1; border-bottom-width: 1; border-left-color: rgb(0,0,0); border-top-color: rgb(160,160,160); border-right-color: rgb(160,160,160); border-bottom-color: rgb(160,160,160); font-family: 'Microsoft Sans Serif'; mso-font-charset: 1; font-size: 10pt; color: rgb(0,0,0); background-color: rgb(192,192,192)}
+
+.Style10 { border-style: solid;padding:0px; border-left-width: 1; border-top-width: 1; border-right-width: 0; border-bottom-width: 1; border-left-color: rgb(160,160,160); border-top-color: rgb(160,160,160); border-right-color: rgb(0,0,0); border-bottom-color: rgb(160,160,160); font-family: 'Microsoft Sans Serif'; mso-font-charset: 1; font-size: 1pt; color: rgb(0,0,0); background-color: rgb(192,192,192)}
+
+.Style11 { border-style: solid;padding:0px; border-left-width: 0; border-top-width: 1; border-right-width: 0; border-bottom-width: 1; border-left-color: rgb(0,0,0); border-top-color: rgb(160,160,160); border-right-color: rgb(0,0,0); border-bottom-color: rgb(160,160,160); font-family: 'Microsoft Sans Serif'; mso-font-charset: 1; font-size: 1pt; color: rgb(0,0,0); background-color: rgb(192,192,192)}
+
+.Style12 { border-style: solid;padding:0px; border-left-width: 0; border-top-width: 1; border-right-width: 1; border-bottom-width: 1; border-left-color: rgb(0,0,0); border-top-color: rgb(160,160,160); border-right-color: rgb(160,160,160); border-bottom-color: rgb(160,160,160); font-family: 'Microsoft Sans Serif'; mso-font-charset: 1; font-size: 1pt; color: rgb(0,0,0); background-color: rgb(192,192,192)}
+
+--></STYLE>
+
+</head>
+
+<body lang=TR link=blue vlink="#954F72">
+
+<div class=WordSection1>
+
+<p class=MsoListParagraphCxSpFirst style='margin-left:72.0pt;text-indent:-18.0pt'><span
+style='font-size:16.0pt;line-height:107%;font-family:Symbol'>·<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span><b><span
+style='font-size:16.0pt;line-height:107%'>YENİ YIL DEVİR İŞLEMLERİ
+İÇİNYAPILMASI GEREKENLER</span></b></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-left:72.0pt'><b><span
+style='font-size:16.0pt;line-height:107%'>&nbsp;</span></b></p>
+
+<p class=MsoListParagraphCxSpMiddle><b>ÖNEMLİ NOT:Hastane Bilgi işlemci
+arkadaşların telefonları yılbaşı gecesı açık bulunması.Sorun yaşanması durumunda
+listedeki sorumlu olarak görünen destekteki arkadaşlarımızlardan destek almaları
+ve  C4 exenin bulunduğu makınaya bağlantı bilgilerini mutlaka sorumlu
+destekteki arkadaşlarına 31 aralık mesai bitimine kadar iletmeleri.(aksi bir
+durum olduğunda müdehale edilebilmesi için) gerekmektedir.</b></p>
+
+<p class=MsoListParagraphCxSpLast>&nbsp;</p>
+
+<p class=MsoNormal style='line-height:normal'><a name="Yılbaşı_İşlemleri_"></a><a
+href="http://depo.kardelenyazilim.com/destek/yardim/?prm=FRM3301059-1000-FrmRegisterAyar-#ustyilbasi"><b><span
+style='font-size:24.0pt;font-family:"Verdana",sans-serif;color:#445566'>Yılbaşı
+İşlemleri</span></b></a></p>
+
+<p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+font-family:"Verdana",sans-serif;color:black'>Her yıl başında sıfırdan
+başlaması gereken Protokol numaraları,defter numaraları vb. numaraları
+sıfırlayıp ilgili ayarları yapan bölümdür. Yılbaşı işlemleri 31 Aralık günü
+saat 23:50 de yapılmalıdır. İşlemler başlamadan önce çalışmakta olan&nbsp;<b>programlar
+kapatılmalı</b>&nbsp;ve C4 Server&nbsp;<b>duraklatılmalıdır</b>. Saat&nbsp;<b>00:00</b>&nbsp;olduğunda
+sistem tekrar başlatılmalıdır. Aşağıda sunucu türüne göre işlemlerin nasıl
+yapılacağı tarif edilmiştir. tüm işlemlere başlamadan önce&nbsp;<b>veri
+tabanını</b>&nbsp;<b>harici bir ortama yedek almanız önemle tavsiye
+edilir.&nbsp;</b>Yılbaşı işlemleri bittikten sonra protokol numaraları,defter
+numaraları,icmal numaraları,vezne özel numaraları,vs... numaraların 1 den
+başlayıp başlamadığını kontrol ediniz.Yıl başı işlemleri sonucu oluşan log
+dosyasını&nbsp;</span><a href="mailto:bilaluysal@kardelenyazilim.com"><span
+style='font-size:12.0pt;font-family:"Verdana",sans-serif;color:#445566'>bilaluysal@kardelenyazilim.com</span></a><span
+style='font-size:12.0pt;font-family:"Verdana",sans-serif;color:black'>adresine
+gönderiniz.</span>
+her hangi bir <strong>sorun durumunda iletişim kurulacakların </strong>listesi <a href="2014_iletisimlistesi.htm">2014 Yılı görevlendirme listesi</a> dökümanında gösterilmiştir.
+</p>
+
+<p class=MsoNormal style='line-height:normal'><b><span style='font-size:21.0pt;
+font-family:"Verdana",sans-serif;color:#996655'>Oracle Veri Tabanı Sunucusu</span></b></p>
+
+<p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+font-family:"Verdana",sans-serif;color:black'>Eğer sisteminizde oracle
+kullanılıyorsa yapılması gereken işlemler aşağıdadır.Yıl ekleme sırasında hata
+oluşursa eğer aşağıdaki komutu&nbsp;<b>system</b>&nbsp;kullanıcısı ile
+çalıştırarak hbys kullanıcısına yetki veriniz.<br>
+</span><b><span style='font-size:12.0pt;font-family:"Verdana",sans-serif;
+color:green'>grant insert on sistem.yil to hbys;</span></b></p>
+
+<p class=MsoNormal style='margin-left:43.5pt;text-indent:-18.0pt;line-height:
+normal'><span style='font-size:12.0pt;font-family:"Verdana",sans-serif;
+color:black'>1.<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span><span
+style='font-size:12.0pt;font-family:"Verdana",sans-serif;color:black'>C4 Server
+duraklatın</span></p>
+
+<p class=MsoNormal style='margin-left:43.5pt;text-indent:-18.0pt;line-height:
+normal'><span style='font-size:12.0pt;font-family:"Verdana",sans-serif;
+color:black'>2.<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span><span
+style='font-size:12.0pt;font-family:"Verdana",sans-serif;color:black'><img
+border=0 width=258 height=199 id="Resim 8" src="index_dosyalar/image001.png"
+alt="c4Popup menu"></span></p>
+
+<p class=MsoNormal style='margin-left:43.5pt;text-indent:-18.0pt;line-height:
+normal'><span style='font-size:12.0pt;font-family:"Verdana",sans-serif;
+color:black'>3.<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span><span
+style='font-size:12.0pt;font-family:"Verdana",sans-serif;color:black'>C4 Server
+ayarlar ekranındaki&nbsp;<img border=0 width=74 height=96 id="Resim 7"
+src="index_dosyalar/image002.png" alt="Yıl başı işlemleri">&nbsp;Yılbaşı
+işlemleri butonunu tıklayın.</span></p>
+
+<p class=MsoNormal style='margin-left:43.5pt;text-indent:-18.0pt;line-height:
+normal'><span style='font-size:12.0pt;font-family:"Verdana",sans-serif;
+color:black'>4.<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span><span
+style='font-size:12.0pt;font-family:"Verdana",sans-serif;color:black'>C4 Server
+Başlatın</span></p>
+
+<p class=MsoNormal style='margin-left:43.5pt;text-indent:-18.0pt;line-height:
+normal'><span style='font-size:12.0pt;font-family:"Verdana",sans-serif;
+color:black'>5.<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span><span
+style='font-size:12.0pt;font-family:"Verdana",sans-serif;color:black'><img
+border=0 width=258 height=199 id="Resim 6" src="index_dosyalar/image001.png"
+alt="c4Popup menu"></span></p>
+
+<p class=MsoNormal style='line-height:normal'><b><span style='font-size:21.0pt;
+font-family:"Verdana",sans-serif;color:#996655'>Firebird Veri Tabanı Sunucusu</span></b></p>
+
+<p class=MsoNormal style='line-height:normal'><b><span style='font-size:18.0pt;
+font-family:"Verdana",sans-serif;color:#996655'>Windows</span></b></p>
+
+<p class=MsoNormal style='margin-left:43.5pt;text-indent:-18.0pt;line-height:
+normal'><span style='font-size:12.0pt;font-family:"Verdana",sans-serif;
+color:black'>1.<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span><span
+style='font-size:12.0pt;font-family:"Verdana",sans-serif;color:black'>C4
+Server'i duraklat<br>
+<img border=0 width=258 height=199 id="Resim 5"
+src="index_dosyalar/image001.png" alt="c4Popup menu"></span></p>
+
+<p class=MsoNormal style='margin-left:43.5pt;text-indent:-18.0pt;line-height:
+normal'><span style='font-size:12.0pt;font-family:"Verdana",sans-serif;
+color:black'>2.<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span><span
+style='font-size:12.0pt;font-family:"Verdana",sans-serif;color:black'>Denetim
+masındaki firebird kontrol aracını kullanarak Firebird Server durdurun<img
+border=0 width=298 height=322 id="Resim 4" src="index_dosyalar/image003.png"
+alt="Firebird Ctrl Win"></span></p>
+
+<p class=MsoNormal style='margin-left:43.5pt;text-indent:-18.0pt;line-height:
+normal'><span style='font-size:12.0pt;font-family:"Verdana",sans-serif;
+color:black'>3.<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span><span
+style='font-size:12.0pt;font-family:"Verdana",sans-serif;color:black'>HBYS2009.GDB
+dosyasının adını HBYS2010.GDB yapın</span></p>
+
+<p class=MsoNormal style='margin-left:43.5pt;text-indent:-18.0pt;line-height:
+normal'><span style='font-size:12.0pt;font-family:"Verdana",sans-serif;
+color:black'>4.<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span><span
+style='font-size:12.0pt;font-family:"Verdana",sans-serif;color:black'>Firebird
+serveri başlatın.</span></p>
+
+<p class=MsoNormal style='margin-left:43.5pt;text-indent:-18.0pt;line-height:
+normal'><span style='font-size:12.0pt;font-family:"Verdana",sans-serif;
+color:black'>5.<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span><span
+style='font-size:12.0pt;font-family:"Verdana",sans-serif;color:black'>C4 Server
+Başlatın</span></p>
+
+<p class=MsoNormal style='margin-left:43.5pt;text-indent:-18.0pt;line-height:
+normal'><span style='font-size:12.0pt;font-family:"Verdana",sans-serif;
+color:black'>6.<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span><span
+style='font-size:12.0pt;font-family:"Verdana",sans-serif;color:black'>Ayarlar
+Ekranındaki yıl başı&nbsp;<img border=0 width=74 height=96 id="Resim 3"
+src="index_dosyalar/image002.png" alt="Yıl başı işlemleri">işlemleri butonuna
+tıklayarak işlemleri başlatın</span></p>
+
+<p class=MsoNormal style='line-height:normal'><b><span style='font-size:18.0pt;
+font-family:"Verdana",sans-serif;color:#996655'>Linux</span></b></p>
+
+<p class=MsoNormal style='margin-left:43.5pt;text-indent:-18.0pt;line-height:
+normal'><span style='font-size:12.0pt;font-family:"Verdana",sans-serif;
+color:black'>1.<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span><span
+style='font-size:12.0pt;font-family:"Verdana",sans-serif;color:black'>C4
+Server'i duralat<br>
+<img border=0 width=258 height=199 id="Resim 2"
+src="index_dosyalar/image001.png" alt="c4Popup menu"></span></p>
+
+<p class=MsoNormal style='margin-left:43.5pt;text-indent:-18.0pt;line-height:
+normal'><span style='font-size:12.0pt;font-family:"Verdana",sans-serif;
+color:black'>2.<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span><span
+style='font-size:12.0pt;font-family:"Verdana",sans-serif;color:black'>service
+firebird stop kullanarak Firebird Server durdurun</span></p>
+
+<p class=MsoNormal style='margin-left:43.5pt;text-indent:-18.0pt;line-height:
+normal'><span style='font-size:12.0pt;font-family:"Verdana",sans-serif;
+color:black'>3.<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span><span
+style='font-size:12.0pt;font-family:"Verdana",sans-serif;color:black'>HBYS2009.GDB
+dosyasının adını HBYS2010.GDB yapın(mv HBYS2009.GDB HBYS2010.GDB)</span></p>
+
+<p class=MsoNormal style='margin-left:43.5pt;text-indent:-18.0pt;line-height:
+normal'><span style='font-size:12.0pt;font-family:"Verdana",sans-serif;
+color:black'>4.<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span><span
+style='font-size:12.0pt;font-family:"Verdana",sans-serif;color:black'>service
+firebird start komutunu kullanarak Firebird serveri başlatın.</span></p>
+
+<p class=MsoNormal style='margin-left:43.5pt;text-indent:-18.0pt;line-height:
+normal'><span style='font-size:12.0pt;font-family:"Verdana",sans-serif;
+color:black'>5.<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span><span
+style='font-size:12.0pt;font-family:"Verdana",sans-serif;color:black'>C4 Server
+başlat</span></p>
+
+<p class=MsoNormal style='margin-left:43.5pt;text-indent:-18.0pt;line-height:
+normal'><span style='font-size:12.0pt;font-family:"Verdana",sans-serif;
+color:black'>6.<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span><span
+style='font-size:12.0pt;font-family:"Verdana",sans-serif;color:black'>Ayarlar
+Ekranındaki yıl başı&nbsp;<img border=0 width=74 height=96 id="Resim 1"
+src="index_dosyalar/image002.png" alt="Yıl başı işlemleri">&nbsp;işlemleri
+butonuna tıklayarak işlemleri başlatın</span></p>
+
+<p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+font-family:"Verdana",sans-serif;color:black'>&nbsp;</span></p>
+<h1>C4 Server Terminal Hata Kodları</h1>
+<div>
+<TABLE BORDER="0" CELLSPACING="0" WIDTH="17724">
+<TR>
+<TD WIDTH="74" HEIGHT="0"></TD>
+<TD WIDTH="60" HEIGHT="0"></TD>
+<TD WIDTH="86" HEIGHT="0"></TD>
+<TD WIDTH="17504" HEIGHT="0"></TD>
+</TR>
+<TR>
+<TD ALIGN="LEFT" CLASS="Style1" HEIGHT="0px">Kod</TD>
+<TD ALIGN="LEFT" CLASS="Style1" HEIGHT="0px">Tür</TD>
+<TD ALIGN="LEFT" CLASS="Style1" HEIGHT="0px">Açıklama</TD>
+<TD ALIGN="LEFT" CLASS="Style1" HEIGHT="0px">Yapılabilecek İşlemler</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">-101</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Terminal</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">ExternalException veya HariciHata</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">c:c_4 klasorünü varligindan emin olun. Bu klasorde yazma hakkini kontrol edin. C4 server güncelleyin</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">-100</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Terminal</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">C4 Servera baglanilamadi</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Ag baglantilarini kontrol edin. C4Server'in çalistigindan emin olun</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">-99</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Terminal</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Modul kodu girilmemis</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Modül ile ilgilenen programciya haber verin</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">-98</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Terminal</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Hash bilgisi dogrulanamadi</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Exe güncelleyin</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">-17</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Terminal</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Dosya boyutu gecersiz</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">VerTakip.xml dosyasi geçersiz. Makine bilgilerini girip versiyon gunllemesi yapmayi deneyin.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">-16</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Terminal</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Mesajlasmada checksum uyumsuzlugu</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Ilgili modülü güncelleyin. C4_Server güncelleyin</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">-15</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Terminal</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">C4 Server versiyon numarasi uyumsuz</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">C4_Server güncelleyin</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">-14</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Terminal</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">XML dosya hash bilgisi uyumsuz</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Versiyon takip sisteminde kurum adında türkçe karakter varsa kaldırın ve listeyi güncelleyin. XML dosya içeriğinde değişiklik yapılmışsa değişiklikleri geri alın. Versiyon listesini güncelleyin. C4Server Güncelleyin</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">-13</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Terminal</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Dosya indirme basarisiz oldu</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Internet baglantisini kontrol edin. Versyion takip sisteminden hata mesajlairni kontrol edin. C4Server güncelleyin</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">-12</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Terminal</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Dosya tarihi eski</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Versiyon güncelleme yapın, C4Server güncelleyin</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">-11</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Terminal</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Dosya tarihi uymuyor</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Versiyon güncelleme yapın, C4Server güncelleyin</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">-10</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Terminal</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">XML Dosya bilgi uyusmazligi</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Versiyon güncelleme yapin, C4Server güncelleyin</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">-9</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Terminal</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">XML Dosyasi yuklenemedi</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Internet baglantisini kontrol edin.Versiyon takip sisteminden hatalari kontrol edin,C:C_4 dizinin yazma izinlerini kontrol edin,C4 Server'i güncelleyin.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">-8</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Terminal</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">XML dosyasi gecersiz</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">C4 Server'i güncelleyin</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">-7</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Terminal</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Tanimlanmamis modul kodu</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Ilgili kurumun modülü kullanma iznini arastirin. Eger izinlerle ilgili sorun yoksa Modül ile ilgilenen programciya haber verin</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">-6</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Terminal</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Bilinmeyen modul kodu</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Modül ile ilgilenen programciya haber verin</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">-5</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Terminal</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Versiyon numarasi izin verilenden daha buyuk</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Versiyon takip sisteminde üst versiyon numarasinin dogru girilip girilmedigini kontrol edin</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">-4</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Terminal</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Versiyon numarasi izin verilenden daha kucuk</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Modülün güncellenmesini saglayin veya versiyon takip sisteminde alt versiyon numarasinin dogru girilip girilmedigini kontrol edin</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">-3</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Terminal</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">C4Serverin tarihi ile terminalin tarihi uyusmuyor</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Terminallerin saati ile c4server'in saatini esitleyin.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">-2</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Terminal</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Versiyon numarasi girilmemis</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Modül ile ilgilenen programciya haber verin</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">-1</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Terminal</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Modul Kodu girilmemis</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Modül ile ilgilenen programciya haber verin</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">0</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Islem Basarili</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Islem Basari Ile Gerçeklesmistir</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">1</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Giris Bilgisi Bos</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">C4Serverdan bilgi gelmedi.C4Server güncelleyiniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">2</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">XML Versiyonu Atanmamis</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">C4Server xml versiyonu gelmemis.C4Server güncelleyiniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">3</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Kurum Kodu Atanmamis</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Kurum kodu gelmemis.C4Server güncelleyiniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">4</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Makine No Atanmamis</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">C4Server makine no gelmemis.C4Server güncelleyiniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">5</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Disk Boyutu Atanmamis</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">C4Server Disk boyutu gelmemis.C4Server güncelleyiniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">6</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Islemci Bilgisi Atanmamis</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">C4Server islemci bilgisi gelmemis.C4Server güncelleyiniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">7</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Local Ip Atanmamis</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">C4Server Local Ip gelmemis.C4Server güncelleyiniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">8</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">LocalHostName Atanmamis</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">LocalHostName gelmemis.C4Server güncelleyiniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">9</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">C4M Atanmamis</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">C4M gelmemis.C4Server güncelleyiniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">10</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">HDD Serino Atanmamis</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">HDD seri no gelmemis.C4Server güncelleyiniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">11</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">C4 Versiyon Atanmamis</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">C4Server versiyonu gelmemis.C4Server güncelleyiniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">12</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">C4 Exe Adi Atanmamis</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">C4Server exe adi gelmemis.C4Server güncelleyiniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">13</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Lokal Zaman Atanmamis</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">C4Server sistem zamani gelmemis.C4Server güncelleyiniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">14</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Calisan Modul Listesi Atanmamis</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Çalisan modul listesi gelmemis.C4Server güncelleyiniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">15</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Database Versiyon Atanmamis</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Database versiyonu gelmemis.C4Server güncelleyiniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">16</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">XMLUtil Versiyon Atanmamis</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">C4Server xml versiyon gelmemis.C4Server güncelleyiniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">17</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Guvenlik Kodu Atanmamis</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Güvenlik kodu gelmemis.C4Server güncelleyiniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">18</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">OSV Atanmamis</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">OSV gelmemis.C4Server güncelleyiniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">19</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Sistem Calisma Suresi Atanmamis</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Sistemin çalisma süresi gelmemis.C4Server güncelleyiniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">20</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">WinUserName Atanmamis</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Windows kullanici adi gelmemis.C4Server güncelleyiniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">21</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">BIOS Bilgileri Atanmamis</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Bios bilgileri gelmemis.C4Server güncelleyiniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">22</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Random Kod Atanmamis</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Random kod gelmemis.C4Server güncelleyiniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">23</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Kurum Kodu Bos Olamaz</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Kurum kodu hatalı.C4Serverdan kurum kodunu kontrol ediniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">24</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Kurum Kodu Cok Uzun</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Kurum kodu hatali.C4Serverdan kurum kodunu kontrol ediniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">25</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Kurum Kodu Cok Kisa</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Kurum kodu hatali.C4Serverdan kurum kodunu kontrol ediniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">26</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Makina No Bos Olamaz</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">C4Server çalışan makinenin Makine no boş.Kontrol ediniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">27</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Makina No Gecersiz</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">C4Server çalisan makinenin makine no hatali.Kontrol ediniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">28</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Disk Size Cok Kisa</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">C4Server çalisan makinenin disk boyutu hatali.Kontrol ediniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">29</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Local Zaman Gecersiz</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">C4Server çalisan makinenin local zamani hatali.Kontrol ediniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">30</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Local IP Cok Kisa</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">C4Server çalisan makinenin local Ip si hatali.Kontrol ediniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">31</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Local IP Cok Uzun</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">C4Server çalisan makinenin local Ip si hatali.Kontrol ediniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">32</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Guvenlik Kodu Tutmuyor</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Gelen bilgiler ile güvenlik kodu uyusmuyor.Yazilimci ile gorüsünüz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">33</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Lokal Zaman Uyumsuz</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">C4Server saati ile sistem saati arasında uyuşmazlık vardır.C4Server çalışan makinenin sistem saatini kontrol ediniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">34</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Random Kod Gecersiz</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">C4Serverdan gelen random kod hatali.C4Server güncelleyiniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">35</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">XMLUtl Versiyon Hatali</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">C4Server xml versiyonu hatali.C4Server Exesini güncelleyiniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">36</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Bilinmeyen Server</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Gelen Makine No(Mac) sistemde bulunamadı.Makine numarası değişti ise makine numarasını kurum server kaydına ekleyiniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">37</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Bilinmeyen Kurum Kodu</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Kurum kodu sistemde bulunamadı.Gelen kurum kodunu kontrol ediniz.Kurum yeni bir kurum ise kurum bilgilerinden tanımlama yapınız.Kurum kodu hatalı girilmiş ise C4Server dan kurum kodunu düzeltiniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">38</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Sozlesme Tarihi Gecti</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Kurumun sözlesme tarihi bitmistir.Kurum bilgilerinden kontrol ediniz.Sözlesmesi bitmis ise kuruma haber veriniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">39</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Modul Yetkiniz Yok</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Kurumun modul yetkisi yok.Kuruma enaz bir tane modul yetkisi veriniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">40</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Sorgu Bilgisi Bulunamadi</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Sistemde hastane için bir sorgu bulunamadi.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">41</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Sorgu Sonucu Atanmamis</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Sorgu sonucu gelmemis.C4Server güncelleyiniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">42</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Sorgu Sonucu Hata Mesaji Atanmamis</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Sorgu sonucu hata gelmemis.C4Server güncelleyiniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">43</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Sorgu Kodu Atanmamis</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Sorgu kodu gelmemis.C4Server güncelleyiniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">44</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Sorgu Kodu Hatali</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Sorgu kodu sistemde bulunamadi.Sorgu kodu hatali veya aktif degil.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">45</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Modul Kaydetme Hatasi</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Modül bilgileri veritanina kaydedilirken hata olustu.Yazilimci ile görüsünüz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">46</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Kurum Olay Kaydetme Hatasi</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Versiyon verme sirasinda hata olustu.Versiyon takip sonucu veritabanina yazilamadi.Yazilimci ile görüsünüz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">47</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Tc Kimlik No Bos</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Tc Kimlik No Alani Bos Gönderilmis.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">48</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Tc Kimlik No Hatali</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Tc Kimlik No Hatali Gönderilmis.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">49</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Kurum Adi Bos</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Kurum Adi Bilgisi Bos Gönderilmis.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">50</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Kurum Adi Hatali</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Kurum Adi Bilgisi Hatali yada Bos.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">51</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Kurum Il Bilgisi Bos</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Kurum Il Bilgisi Bos Gönderilmis.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">52</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Kurum Il Bilgisi Hatali</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Kurum Il Bilgisi Bos veya Hatali Gönderilmis.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">53</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Kurum Ilce Bilgisi Bos</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Kurum Ilçe Bilgisi Bos Gönderilmis.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">54</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Kurum Ilce Bilgisi Hatali</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Kurum Ilçe Bilgisi Bos veya Hatali Gönderilmis.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">55</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Kurum Turu Hatali</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Kurum Türü Bilgisi Hatali Gönderilmis.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">56</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">E-Mail Bilgisi Bos</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">E-Mail bilgisi Bos Gönderilmis.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">57</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">E-Mail Bilgisi Hatali</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">E-Mail Bilgisi Hatali yada Bos.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">58</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Makine Bilgileri Bos</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Makine Bilgileri Bos Gönderilemez.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">59</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Mac Adresi Kullanimda</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Mac Adresi Farkli Bir Kurum Için Kullaniliyor.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">60</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">CPU Bilgisi Kullanimda</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">CPU Bilgisi Farkli Bir Kurumda Kullanimda</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">61</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Kurum Bilgisi Kullanimda</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Kurum Daha Önce Tanimlamis.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">62</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Kurum Kaydi Yaparken Hata Olustu</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Kurumlar tablosuna kayit eklerken hata olustu.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">63</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Kurum Server Kaydi Eklerken Hata Olustu</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Kurum Server tablosuna kayit eklerken hata olustu.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">64</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Kurum Cpu Kaydederken Hata Olustu</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Kurum Cpu Bilgisi Kaydederken Hata Olustu.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">65</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Kurum Mac Kaydederken Hata Olustu</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Kurum Mac Bilgisi Kaydederken Hata Olustu.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">66</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Mail Gonderme Basarisiz Oldu</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Mail Gonderirken Hata Olustu.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">67</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Mail Adresi Farkli Kurumda Kullaniliyor</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Mail adresinizi Degistiriniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">9997</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Terminal</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Server Baglanti Hatasi</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Veritanina baglanilamadi.Yazilimci ile görüsünüz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">9998</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Veritabani Hatasi</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Veritabani islemlerinde bilinmeyen bir hata olustu.Yazilimci ile görüsünüz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style4" HEIGHT="0px">9999</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Bilinmeyen Hata</TD>
+<TD ALIGN="LEFT" CLASS="Style5" HEIGHT="0px">Hatanın sebebi bilinmiyor.Yazılımcı ile görüşünüz.</TD>
+</TR>
+<TR>
+<TD ALIGN="RIGHT" CLASS="Style2" HEIGHT="0px">68</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Server</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Hash Bilgisi Hatali</TD>
+<TD ALIGN="LEFT" CLASS="Style3" HEIGHT="0px">Exe Versiyonunu Güncelleyiniz.</TD>
+</TR>
+<TR>
+<TD ALIGN="LEFT" CLASS="Style10" HEIGHT="0px">&nbsp</TD>
+<TD ALIGN="LEFT" CLASS="Style11" HEIGHT="0px">&nbsp</TD>
+<TD ALIGN="LEFT" CLASS="Style11" HEIGHT="0px">&nbsp</TD>
+<TD ALIGN="LEFT" CLASS="Style12" HEIGHT="0px">&nbsp</TD>
+</TR>
+</TABLE>
+</div>
+
+<p class=MsoNormal align=center style='margin-top:1.5pt;margin-right:0cm;
+margin-bottom:4.5pt;margin-left:0cm;text-align:center;line-height:normal;
+background:#8899AA'><span style='font-size:10.0pt;font-family:"Verdana",sans-serif;
+color:white'>Copyright © Kardelen Yazılım</span></p>
+
+<p class=MsoListParagraph>&nbsp;</p>
+
+</div>
+
+
+
+</body>
+
+
+
+</html>

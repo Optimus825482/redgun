@@ -1,0 +1,23 @@
+Sayfa1 
+ 
+ 
+ 
+ 
+ 7770 
+ 20490 
+ 0 
+ 0 
+ 810 
+ 0.0001 
+ False 
+ False 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ Bu sayfa çerçeveler kullanıyor ancak tarayıcınız çerçeveleri desteklemiyor.

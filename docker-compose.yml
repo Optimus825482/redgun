@@ -1,53 +1,50 @@
+# REDGUN — Coolify (Docker Compose build pack) dağıtımı
+# İki ayrı container: app (Next.js) ve db (PostgreSQL 17 + pgvector), aynı Coolify kaynağında.
+# Alan adı Coolify'da app servisine verilir (Domains: https://tamerhan.erkanerdem.online:3000).
+# Gizli değerler (DB kullanıcı/şifre, oturum sırrı, şifreleme anahtarı) Coolify tarafından bir kez üretilir ve saklanır.
 services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      - SERVICE_URL_APP_3000
+      - APP_DOMAIN=${APP_DOMAIN:-tamerhan.erkanerdem.online}
+      - DATABASE_URL=postgres://${SERVICE_USER_POSTGRES}:${SERVICE_PASSWORD_POSTGRES}@db:5432/redgun
+      - APP_SECRET=${SERVICE_PASSWORD_64_APPSECRET}
+      # 32 rastgele baytın gerçek base64'ü. DİKKAT: kurulumdan sonra değiştirilirse kayıtlı API anahtarları çözülemez.
+      - ENCRYPTION_KEY=${SERVICE_REALBASE64_ENCKEY}
+      - INITIAL_PASSWORD=${INITIAL_PASSWORD:-123456Aa}
+      - NODE_ENV=production
+      - HOSTNAME=0.0.0.0
+      - PORT=3000
+      - TZ=Europe/Istanbul
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/giris').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 90s
+
   db:
     image: pgvector/pgvector:pg17
     restart: unless-stopped
     environment:
-      POSTGRES_USER: redgun
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD .env içinde tanımlı olmalı}
-      POSTGRES_DB: redgun
+      - POSTGRES_USER=${SERVICE_USER_POSTGRES}
+      - POSTGRES_PASSWORD=${SERVICE_PASSWORD_POSTGRES}
+      - POSTGRES_DB=redgun
+      - TZ=Europe/Istanbul
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - redgun-pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U redgun -d redgun"]
+      test: ["CMD-SHELL", "pg_isready -d redgun -U \"$$POSTGRES_USER\""]
       interval: 5s
       timeout: 5s
       retries: 20
-    networks: [internal]
-
-  app:
-    build: .
-    restart: unless-stopped
-    env_file: .env
-    environment:
-      HOSTNAME: 0.0.0.0
-      PORT: "3000"
-      NODE_ENV: production
-    depends_on:
-      db:
-        condition: service_healthy
-    networks: [internal]
-
-  caddy:
-    image: caddy:2
-    restart: unless-stopped
-    ports:
-      - "80:80"
-      - "443:443"
-      - "443:443/udp"
-    environment:
-      APP_DOMAIN: ${APP_DOMAIN:?APP_DOMAIN .env içinde tanımlı olmalı}
-    volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy_data:/data
-      - caddy_config:/config
-    depends_on: [app]
-    networks: [internal]
-
-networks:
-  internal:
 
 volumes:
-  pgdata:
-  caddy_data:
-  caddy_config:
+  redgun-pgdata:
