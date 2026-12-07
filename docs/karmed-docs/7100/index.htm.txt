@@ -1,0 +1,1912 @@
+BORDRO MODÜLÜ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+ | 
+ 
+
+ 
+ | 
+ | 
+ 
+
+
+
+ 
+
+
+ 
+ 
+
+
+ 
+
+
+ 
+
+ BORDRO .. 6 
+
+
+ PERSONEL TANIMLARI 6 
+
+
+ Kimlik
+Bilgileri giriş işlemleri 6 
+
+
+ Özlük  Bilgileri Giriş İşlemleri 6 
+
+
+ Personele Performans ,Ek Ödeme, Dssö
+Bilgi Girişleri 6 
+
+
+ Hakediş Bilgileri Girişi 7 
+
+
+ Kesintiler 7 
+
+
+ İcra Tanımlama 7 
+
+
+ Bakmakla Yükümlü _ 8 
+
+
+
+         Vergi Matrah Ayrıntı
+
+          Tkhk Ek Ödeme
+
+           İkys
+
+          Sendika
+
+          Giyim Yardımı-------------------------------------------------------------------------------------------------------------------------------------------------26 
+
+
+ 
+
+
+ SABİT TANIMLAMALARI 8 
+
+
+ Unvanlar 8 
+
+
+ Unvan Tanımlamaları (Yeni Unvan
+Ekleme,Mevcut Unvan Düzenleme,Unvanı Silme)Silme ,ekleme,düzenleme _ 9 
+
+
+ Görev Tanımları 9 
+
+
+ Servisler 9 
+
+
+ Sınıflar 9 
+
+
+ Branşlar 9 
+
+
+ Sendikalar 9 
+
+
+ Performans 9 
+
+
+ Personellere tanımladığımız Ek
+puan,Tavan Ek Ödeme Katsayısı,Hakuks,Serbest Meslek Katsayısı,Ödül ceza Puan
+Tanımlamaları yapılan menüdür. 9 
+
+
+ Mesai İçi Tavan Ek Ödeme Katsayısı 10 
+
+
+ Mesai Dışı Tavan Ek Ödeme Katsayısı 10 
+
+
+ Hizmet Alanı Kadro Unvan Katsayıları
+(HAKUKS) 10 
+
+
+ Eğitim ve Araştırma Hastaneleri Kadro
+Unvan Katsayıları 10 
+
+
+ Serbest Meslek Katsayısı 10 
+
+
+ Madde 5(p) Türleri 10 
+
+
+ İzin-Ayrılma-İndirim Türleri 10 
+
+
+ Yasal Parametreler 11 
+
+
+ Gösterge _ 11 
+
+
+ Çalışma  Parametreleri 11 
+
+
+ Ek Gösterge Ve Kesenek Oranları 11 
+
+
+ Sakatlık İndirim Oranları 11 
+
+
+ Banka Tanımlamaları 12 
+
+
+ Bankaların disket Format Ayarlamaları
+ve banka tanımla işlemleri buradan yapılır. 12 
+
+
+ 375 KHK -209  Katsayıları Tanımlama
+ve sözleşmeli ilçe Katsayıları Tanımlama 12 
+
+
+ Sözleşmeli Persoenllerin Unvan
+Katsayıları ve 375 ten faydalanan unvanların 375 Katsayılarının tanımlaması
+buradan yapılır. 12 
+
+
+ Okul Tanımları 12 
+
+
+ Yemek Tanımlamaları 12 
+
+
+ Bakanlık Unvan Ve Branş Tanımlamaları 12 
+
+
+ Tek Kişilik Bordro Hazırlama _ 13 
+
+
+ Tek Bordro Düzeltme _ 13 
+
+
+ Bordro Hazırlama Döküm Alma _ 13 
+
+
+ Toplu İş Sözleşmeli Bordrosu
+Hazırlama _ 13 
+
+
+ Ssk Bordrosu Hazırlama _ 13 
+
+
+ Nöbet Bordrosu Hazırlama _ 14 
+
+
+ Nöbet Fark Bordrosu Hazırlama _ 14 
+
+4/c İşçi Bordrosu Hazırlama 14 
+
+
+ Performans Hesaplama _ 15 
+
+
+ _ 16 
+
+
+ Döner Bordrosu Hesaplama _ 17 
+
+
+ D.S.S.Ö Hesaplama _ 19 
+
+
+ Tabib personellerin  sabit
+ödemelerinin hesabları buradan  yapılmaktadır. Kesnek Aktarımları için.Kesenek
+olustur menüsü ile istenilen konuma  txt formatında aktarılır. 19 
+
+
+ D.S.S.Ö Fark Hesaplama _ 19 
+
+
+ 666 Sayılı K.H.K _ Hata!
+Yer işareti tanımlanmamış. 
+
+
+ Yardım _ 19 
+
+
+ TANIMLAR . 19 
+
+
+ Sabitler 19 
+
+
+ SABİT TANIMLAMALARI 19 
+
+
+ Unvanlar 20 
+
+
+ Unvan Tanımlamaları (Yeni Unvan
+Ekleme,Mevcut Unvan Düzenleme,Unvanı Silme)Silme ,ekleme,düzenleme _ 20 
+
+
+ Görev Tanımları 20 
+
+
+ Servisler 21 
+
+
+ Sınıflar 21 
+
+
+ Branşlar 21 
+
+
+ Sendikalar 21 
+
+
+ Performans 21 
+
+
+ Personellere tanımladığımız Ek
+puan,Tavan Ek Ödeme Katsayısı,Hakuks,Serbest Meslek Katsayısı,Ödül ceza Puan
+Tanımlamaları yapılan menüdür. 21 
+
+
+ Mesai İçi Tavan Ek Ödeme Katsayısı 21 
+
+
+ Mesai Dışı Tavan Ek Ödeme Katsayısı 21 
+
+
+ Hizmet Alanı Kadro Unvan Katsayıları
+(HAKUKS) 21 
+
+
+ Eğitim ve Araştırma Hastaneleri Kadro
+Unvan Katsayıları 22 
+
+
+ Serbest Meslek Katsayısı 22 
+
+
+ Madde 5(p) Türleri 22 
+
+
+ İzin-Ayrılma-İndirim Türleri 22 
+
+
+ Yasal Parametreler 22 
+
+
+ Gösterge _ 22 
+
+
+ Çalışma  Parametreleri 22 
+
+
+ Dil Puanları 23 
+
+
+ Ek Gösterge Ve Kesenek Oranları 23 
+
+
+ Sakatlık İndirim Oranları 23 
+
+
+ Banka Tanımlamaları 23 
+
+
+ Bankaların disket Format Ayarlamaları
+ve banka tanımla işlemleri buradan yapılır. 23 
+
+
+ 375 KHK -209  Katsayıları Tanımlama
+ve sözleşmeli ilçe Katsayıları Tanımlama 23 
+
+
+ Sözleşmeli Persoenllerin Unvan
+Katsayıları ve 375 ten faydalanan unvanların 375 Katsayılarının tanımlaması
+buradan yapılır. 23 
+
+
+ Okul Tanımları 23 
+
+
+ Yemek Tanımlamaları 23 
+
+
+ Bakanlık Unvan Ve Branş Tanımlamaları 23 
+
+
+           Giyim
+Tanımları                                                                                                                                                                                        
+23 
+
+
+ Stajyer Öğrenci Tanımları 27 
+
+
+ Kurum Bilgileri 27 
+
+
+ Klinik Tanımaları 28 
+
+
+ Eczane Hastane Tanımları 28 
+
+
+ Tahakkuk Ayarları 28 
+
+
+ Kullanıcı Yetki Tanımlamaları 28 
+
+
+ MAAŞ . 29 
+
+
+ Eczane Hastane Kesintisini döneme
+tanımlama _ 29 
+
+
+ Tek Kişilik Bordro Hesaplama _ 29 
+
+
+ Bordro Hesaplama _ 29 
+
+
+ Maaş Fark Bordrosu Hesaplama _ 29 
+
+
+ SSK Bordrosu Hesaplama _ 29 
+
+
+ SSK Tek Kişilik Bordro Hesaplama 29 
+
+
+ SSK Toplu Bordro Hesaplama 30 
+
+
+ SSK Fark Bordrosu Hesaplama 30 
+
+
+ SSK Bordrosu 14 Günlük Fark Bordrosu
+Hesaplama 30 
+
+
+ Fark Bordrosu _ 31 
+
+
+ Emekli Kesenekleri İcmal Bordrosu _ 31 
+
+
+ Stajyer Öğrenci Bordrosu _ 32 
+
+
+ Terfi Bordrosu _ 32 
+
+
+ Cezalı Personellere Bordro Hazırlama _ 32 
+
+
+ EK ÖDEME . 32 
+
+
+ Performans Hesaplama (Ek Ödemede
+Performans Puanı Hesaplama) 32 
+
+
+ Mesai dışı Performans  hesaplamaları 
+için yapılması gerekenler. 33 
+
+
+ Döner Bordro Hesaplama (Ek Ödeme
+Bordrosu Tutar hesaplama) 34 
+
+
+ DSSÖ Hesaplanması (Döner Sermaye
+Sabit Ödemesi) 36 
+
+
+ Tabib personellerin  sabit
+ödemelerinin hesabları buradan  yapılmaktadır. Kesnek Aktarımları için.Kesenek
+olustur menüsü ile istenilen konuma  txt formatında aktarılır. 36 
+
+
+ D.S.S.Ö Fark Hesaplama _ 36 
+
+
+ 375 Sayılı KHK  Göre Ek Ödeme
+Hesaplama _ 37 
+
+
+ Ek Ödeme Döner Bordrosuna fark
+hesaplama _ 37 
+
+
+ Ek Ödeme Bordrosundaki yaptığımız
+yanlışlıkları düzeltmek için kullanılır. Sadece farkı hesaplanacak personel
+için düzenlemeler yapılır. Düzeltilecek Performans Ek Ödeme Hesaplama
+menüsündeki gibi işlemler sırası  yapılır.Aynı dönemin normal bordosu ile
+veriler birebir aynı gelir. 37 
+
+
+ Yemek Kesinti Listesi 38 
+
+
+ ARAÇLAR . 38 
+
+
+ Ek Ödeme Performans Takip sitemi
+Raporları 38 
+
+
+ Döner İstatistik Raporu _ 38 
+
+
+ Yeni Performans Takip Sistemi
+Raporları 38 
+
+
+ İnternete Gönder 38 
+
+
+ Dönem Karşılaştır 38 
+
+
+ Ayrıntılı Maaş Raporu _ 38 
+
+
+ Terfi Listesi 38 
+
+
+ Vergi Matrahları Listesi 38 
+
+
+ Vergi Matrahlarını Sıfırla _ 38 
+
+
+ SSK Prim Listesi ve E –Bildirge XML
+Dosyası Oluşturma _ 39 
+
+
+ Kesenek Bildirim Listesi 39 
+
+
+ Banka Disketi 39 
+
+
+ Veri Tabanı Güncelleştirmelerini
+Kontrol et 39 
+
+
+ 
+ 
+
+
+ BORDRO 
+
+
+ 
+
+
+ 
+
+
+         
+
+ PERSONEL TANIMLARI 
+
+
+ 
+
+
+ 
+
+
+ Kimlik
+Bilgileri giriş işlemleri 
+
+
+ 
+
+
+ Personellerin T.C.
+Kimlik no ,Emekli Sicil No ,Kurum Sicil no ,Cinsiyeti,Doğum Tarihi,Öğrenim
+Durumu ,Saymanlık Numarası v.b. bilgileri girilir.
+
+
+ Özlük 
+Bilgileri Giriş İşlemleri 
+
+
+ 
+
+        Personellerin Banka bilgileri, Memuriyete Başlama tarihi , Birimlerin
+seçilmesi,Unvanların seçilmesi,Görevlerin seçilmesi,Kuruma başlama
+bilgileri,sendika seçimleri ,maaş hesaplanmasının yapılıp yapılmayacağı v.b.
+personele tanımlar yapılır.
+
+
+
+
+ Personele
+Performans ,Ek Ödeme, Dssö Bilgi Girişleri 
+
+
+         
+
+        Ek Ödeme alacak personellerin katsayı tanımlamaları(HAKUKS,Serbest
+meslek Katsayısı,Hesap Çeşidi) yapılır. İdari (Başhekim,Başhekim Yard.,Hastane
+Müdürü,Müdür Yard.,Başhemşire)personellerin YMBP Katsayılarının hesaplanması
+için gereken ayarları buradan yapabilirisiniz.DSSÖ Hesaplanacak Doktor
+personellerin hesaplanıp hesaplanmayacağı  ayarı ve ayriyeten  375 no’ lu
+yasadan faydalanmayanların  ayarlarını da yapabilirsiniz.
+
+
+ 
+
+
+         Hakediş Bilgileri Girişi 
+
+
+ 
+
+        Personellerin  türlerini seçebilirsiniz.(4/B li ,657 ,Sözleşmeli ’mi(4924)5510
+sonrası personel) Derece Kademe ,Kıdem Yılı,Eş Yardımı,Eş Çalışma Durumunu,Özel
+sigortaları,Sabit Maaş tutarlarını (Ptt,Tekel’den gecen özelleştirme personelleri
+için),Terfi Tarihini,Baştabiplik Tazminatı bilgilerini girebilirisiniz. 
+
+
+ 
+
+
+ Kesintiler 
+
+
+ 
+
+         Nafaka ve icra kesintilerini,Kefaret kesinti tarihini ,maaş için
+rapor gününü,ceza oranlamaları,sendika tanımlamaları,askerlik borçlanması,kişi
+borcu v.b. maaştaki kesintileri girebilirisiniz. 
+
+
+ İcra
+Tanımlama 
+
+
+ Secili personel icra tanımlaması yapmak için “ +” butonundan
+yeni dosya acılır. Acılan dosyanın bilgileri (Dosya No,Karar Tarihi,Mahkeme
+Adı,Toplam Tutar ve Aktif ) girilir.İcranın Maaş tan Mı Dönerden mi Hangi
+oranlarda Kesileceği gibi bilgileri
+
+
+ 
+
+
+ Ekran İki bölümden oluşmaktadır.Üst kısımda icra Dosya
+tanımlamalarını alt kısımda kesinti miktarları tarihleri ve bordro türlerini
+görebiliriz.
+
+
+ 
+
+
+ 
+
+
+ Bakmakla
+Yükümlü 
+
+
+ 
+
+        Personellerin çocuk tanımlarını buradan yapabilirisiniz.(Doğum Tarihini
+Gün Ay Yıl olarak Hesaplanmaktadır.) 
+
+
+  Vergi Matrah Ayrıntı 
+
+
+ 
+
+       Personellerin ay ay vergi matrahlarının takip edildiği ekran 
+
+
+ 
+
+
+ T.K.H.K
+Ek Ödeme
+
+     Sekreterlik personellerinin ek ödeme
+bilgilerinin tanımlandığı ekran 
+
+
+ 
+
+
+ 
+
+
+ İKYS
+İzinler
+
+ Personellerin Yıl içerisinde kullandıkları
+izin rapor vs. bilgilerinin görüntülendiği ekran. 
+
+
+ 
+
+
+ Giyim Yardımı 
+
+
+ Sisteme tanıtılan giyeceklerin personellere tanımlandığı
+ekran aynı ünvanlı personellere toplu tanımlamada yapılabilir. 
+
+
+ 
+
+
+ SABİT TANIMLAMALARI 
+
+
+ 
+
+ Unvanlar 
+
+
+ 
+
+ Unvan Tanımlamaları (Yeni Unvan Ekleme,Mevcut Unvan
+Düzenleme,Unvanı Silme)Silme ,ekleme,düzenleme 
+
+
+ Unvanın dereceye
+Göre Ek göstergesi ,özel hizmet puanı,Ek Tazminat 28/B ,Nöbet Puanı ,Yan Ödeme
+Puanı,Brüt Ücretini,İşveren Prim Oranını,Tavan Ek Ödeme Katsayısı  tanımlarını
+yapabilirsiniz.
+
+
+ 
+
+
+ Görev Tanımları 
+
+
+ 
+
+Personellerin Görev Tanımlarını  buradan yapabilirsiniz.Standart kadro 
+katsayısı ayarlamaları buradan yapılır. 
+
+
+ 
+
+
+ Servisler 
+
+
+ 
+
+Kurum içerisindeki servisleri buradan tanımlama yapabilirsiniz.
+
+
+ 
+
+
+ Sınıflar 
+
+
+ 
+
+
+ Personellerin
+sınıf tanımlamaları buradan yapılır.
+
+
+ 
+
+
+ Branşlar 
+
+
+ 
+
+
+ Uzman Hekimlerin
+Branş türlerini buradan tanımlıyoruz.Branşa Göre Birim Performans Katsayısı
+alan hekimler için tanımlamaları buradan yapabilirsiniz. 
+
+
+
+
+ Sendikalar 
+
+
+ 
+
+Sendika tanımlamaları buradan yapabilirsiniz.
+
+
+
+
+   Performans 
+
+
+ Personellere tanımladığımız Ek puan,Tavan Ek Ödeme
+Katsayısı,Hakuks,Serbest Meslek Katsayısı,Ödül ceza Puan Tanımlamaları yapılan
+menüdür. 
+
+
+ 
+
+        Mesai İçi Tavan Ek
+Ödeme Katsayısı 
+
+
+ 
+
+
+ Ek Ödemeden
+Faydalan Personellerin Teks tanımlamaları  Buradan Yapılır.
+
+
+ 
+
+
+           Mesai Dışı Tavan Ek Ödeme Katsayısı 
+
+
+ 
+
+
+ Mesai Dışı
+Çalışması bulunan kurumlarda ek Ödemeden faydalanmak için teks tanımlamaları
+buradan yapabilirsiniz.
+
+
+ 
+
+
+         Hizmet Alanı Kadro Unvan
+Katsayıları (HAKUKS) 
+
+
+ 
+
+Ek Ödeme Alan personellerin HAKUKS  katsayılarının sabit olarak  tanımlanması
+buradan yapılır.     
+
+
+                 Eğitim ve
+Araştırma Hastaneleri Kadro Unvan Katsayıları 
+
+
+ Eğitim Araştırma
+Hastaneleri için HAKUKS tanımlamaları buradan yapabilirisiniz
+
+
+                 Serbest
+Meslek Katsayısı 
+
+
+ 
+
+ Personel Serbest Çalışma durumlarına göre seçilen katsayıyı buradan
+tanımlayabilirsiniz.            Ek Puan Türleri 
+
+
+ 
+
+Net Performans  puanın hesabında  bağlı bulunduğu komisyona göre Hastane
+ortalamasının %10,%20 oranında faydalanılmasını sağlayan oranlamaları buradan
+yapabilirsiniz.
+
+
+         Madde 5(p) Türleri 
+
+
+ Net Performans 
+puanın hesabında  aldığı ödüllendirme yada cezaya göre Hastane ortalamasının
+%10,%20 oranında faydalanılmasını veya cezalanmasını  sağlayan oranlamaları
+buradan yapabilirsiniz.
+
+
+
+
+ 
+
+
+ 
+
+
+ İzin-Ayrılma-İndirim Türleri 
+
+
+ 
+
+
+ Ssk 4/b
+personellerinin izin türleri buradan girebilirsiniz.Bu izin türleri ssk pirim
+listesini xml olarak e bildirgeye gönderirken faydalanabilirsiniz.
+
+
+ 
+
+
+ 
+
+
+ Yasal Parametreler 
+
+
+ Bakanlıkça
+bildirilen maaş hesaplamada kullanılan katsayıları (Maaş Katsayısı,Yan ödeme
+katsayısı,Taban aylık) ay ay tanımlayabiliriz.Vergi Dilimleri ,icap nöbet
+oranları gibi sabitleri girebilirsiniz. 
+
+
+ 
+
+ Gösterge 
+
+
+ 
+
+
+ Personellerin
+hakedişteki derece kademelerine göre gösterge puan tablosunu oluşturabiliriz.
+
+
+
+
+ Çalışma  Parametreleri 
+
+
+ 
+
+
+ Saymanlıkların 
+görüş farklılıklarından kaynaklanan bazı esneklikler için program hesap
+ayarlarını buradan ayarlayabilirsiniz.
+
+
+ 
+
+
+ Dil Puanları 
+
+
+ 
+
+
+ Personellerin
+yabancı dil tazminatlarını için buradan tanımlamalar yapılır.A,B,C  düzeyinde
+dil puanları açıklanan katsayılara göre yazılır.
+
+
+ 
+
+
+ Ek Gösterge Ve Kesenek Oranları 
+
+
+ 
+
+
+ Emekli Keseneği
+Hesabı İçin Ek gösterge puanın kesenek oranı  tanımlanması buradan yapılır.
+
+
+ 
+
+
+ Sakatlık İndirim Oranları 
+
+
+ 
+
+
+ Sakatlık
+derecesine göre vergi indirim  tutarları ocakta ve temmuzda açıklanan
+katsayılarla beraberinde buradan değiştirilir.
+
+
+ 
+
+
+ Yön Tusları ile
+(<, >) ileri geri giderek diğer sabit tanımlamaları görebilirsiniz.
+
+
+ Banka Tanımlamaları 
+
+
+ 
+
+
+ Bankaların disket Format Ayarlamaları ve banka tanımla
+işlemleri buradan yapılır. 
+
+
+ 
+
+
+ 375 KHK -209  Katsayıları
+Tanımlama ve sözleşmeli ilçe Katsayıları Tanımlama 
+
+
+ 
+
+
+ Sözleşmeli Personellerin Unvan Katsayıları ve 375 ten
+faydalanan unvanların 375 Katsayılarının tanımlaması buradan yapılır. 
+
+
+ 
+
+
+ Okul Tanımları 
+
+
+ 
+
+
+ Stajer
+Öğrencilerin okudukları okul tanımları buradan yapılmaktadır.
+
+
+ 
+
+
+ Yemek Tanımlamaları 
+
+
+ 
+
+
+ 
+
+
+ Bakanlık Unvan Ve Branş
+Tanımlamaları 
+
+
+ 
+
+
+ Tek Kişilik Bordro
+Hazırlama 
+
+
+ 
+
+
+ 657 Personellerin ,4924 ‘lü Personellerin ve 5510 sonrası
+personellerin tek kişilik bordrosunu hesaplamasını ve dökümünü almamızı
+sağlar.(Bankalara Kredi Başvuruları için Kullanılabilir.)
+
+
+ Tek
+Bordro Düzeltme 
+
+
+ 657 ,4924,5510 sonrası personeller için Tek kişin bordro
+düzeltmesini yapmamızı sağlar.Düzenleme yapılacak kişinin o dönemdeki maaşının
+kesinleşmiş olması gerekmektedir.
+
+
+ Bordro
+Hazırlama Döküm Alma 
+
+
+ 657 li,4924 lü ve 5510 personellerin Toplu bordro hesabını
+yapıp dökümlerini alabileceğimiz ekrandır.Personel tanımlarındaki veriler göre
+maaş hesabı yapar.İlgi dönemi seçtikten sonra “Getir” butonuna basınız.Otomatik
+terfi ekranında terfileri gözden geçirdikten sonra  “Hesapla” butonu ile dönem
+hesaplanması bitirilir. Dökümleri almak İçin  “Listeler” menüsüne giriniz.
+
+
+   Toplu İş Sözleşmeli Bordrosu Hazırlama 
+
+
+ Toplu iş sözleşmesi olan personellerin toplu bordro hesabını
+yapmaya yarayan menüdür.
+
+
+   Ssk Bordrosu Hazırlama 
+
+
+ SSK 4/B li personellerin Maaş Hesaplaması buradan yapılır.İlgili
+Dönem seçildikten sonra “Getir” butonuna basılır. “Hesapla” demeden önce  varsa
+personelin ek sik günü sözleşme pul bedeli alınacak ise Sözleşme Pul Ay Sayısı
+yazılır.hesaplama bitirilir.Bordro  Yazdır butonu bordro dökümü alınır.Diğer
+dökümler için Raporlar Menüsünü kullanınız.
+
+
+   4/c İşçi
+Bordrosu Hazırlama 
+
+
+ 4/c li personellerin maaş
+hesaplaması buradan yapılır.İlgili dönem seçildikten sonra GETİR butonuna
+basılır. 
+
+
+ Hesapla demeden önce varsa
+personelin eksik günü girilir ve hesapla dedikten sonra hesaplama bitmiş olur. 
+
+
+ Bordro yazdır butonundan bordro
+dokumu alınır.Diğer dökümler için raporla bölümü kullanılır. 
+
+
+   Nöbet Bordrosu Hazırlama 
+
+
+ Nöbet  ve icap nöbeti tutan personellerin nöbet saat
+bilgileri ve puantaj cetveli gibi giriş işlemlerini buradan yapılır.Listeye
+gelmeyen personeller için Personel Tanımları/Özlük Menüsünde Nöbet Hesaplansın
+çeklimi kontrol ediniz.
+
+
+ Diğer dökümleri banka listesi ,icar listesi,tahakkuk gibi
+dökümleri raporlar menüsünden alabiliriz.
+
+
+ 
+
+
+ 
+
+
+   Nöbet Fark Bordrosu
+Hazırlama 
+
+
+ 
+
+
+ Nöbet bordrosunda yapılan hataları düzenlemek yeniden
+hesaplamak için kullanılır.
+
+
+   Performans Hesaplama 
+
+
+ 
+
+
+ Hastane bünyesinde ek ödemeden faydalanacak personellerin
+Performans Hesaplaması için gerekli (Girişimsel İşlem Puanları,Eksik
+Günleri,Rapor Günleri,Fazla Mesai Saatleri ,Özellikli Birim Çalışma Saati,Ek
+Puanları,Ödül Ceza Puanları) veriler buradan girilir. İkys Programından eksik
+gün bilgileri ve HBYS den girişimsel işlem puanlarını otomatik çeker (Otomatik
+puan ve izin bilgilerinin gelmesi için personel sicil numaralarının yönetimde
+,ikys de ve bordro programında eşit olmalıdır.)Personelin adı soyadı unvanı
+görev yeri derece kademe gibi bilgilerini personel tanımlarından
+çekilmektedir.Branş bilgileri görev yeri bilgilerinde personel tanımlarında
+yapılan değişiklikleri güncellemek için  Performans işlemleri /Branş güncelle
+diyerek yapabiliriz. 
+
+
+ 
+
+
+ Personellerin Riskli Birim saat  çalıştığı birim ,görev yeri
+gibi bilgilerini değiştirmek ve ekranda personelin Hakuks,Açgks,Standart Kadro
+Katsayısı ,eksik günü rapor günü gibi bilgileri değiştirebiliriz.
+
+
+ 
+
+
+ Döner Bordrosu Hesaplama 
+
+
+ 
+
+
+ 
+
+
+ Dönem seçildikten sonra getir denir.Kurum Performans Kat
+Sayısı Dağıtılabilecek üst limit ve Ek Ödemede Dağıtılacak Hastane geliri
+yazıldıktan sonra Hesapla denir.Personellerin ek ödeme bilgilerinde değişiklik
+yapmak için personel üzerinde sağ tıklanır.
+
+
+ 
+
+
+ Karşımıza gelen menüde en sık kullanacağımız kısım “Ek Ödeme
+Bilgileri” menüsüdür buradan personelin Derece kademsini ve unvanını
+değiştirerek hesaplama yapabiliriz.
+
+
+ 
+
+
+   D.S.S.Ö Hesaplama 
+
+
+ Tabib personellerin  sabit ödemelerinin
+hesabları buradan  yapılmaktadır. Kesnek Aktarımları için.Kesenek olustur
+menüsü ile istenilen konuma  txt formatında aktarılır. 
+
+
+ 
+
+
+   D.S.S.Ö Fark Hesaplama 
+
+
+ 
+
+
+ Dssö Hesaplamasında Yapılan yanlış hesaplamalardaki
+düzenlemeler için kullanılır.
+
+
+ 
+
+
+   Yardım 
+
+
+ Bordro güncellemeleri ve Versiyon notları gibi bilgileri
+buradan takip edebilirisiniz.
+
+
+ TANIMLAR 
+
+
+ 
+
+
+ Sabitler 
+
+
+ 
+
+
+ SABİT TANIMLAMALARI 
+
+
+ 
+
+ Unvanlar 
+
+
+ 
+
+ Unvan Tanımlamaları (Yeni Unvan Ekleme,Mevcut Unvan
+Düzenleme,Unvanı Silme)Silme ,ekleme,düzenleme 
+
+
+ Unvanın dereceye
+Göre Ek göstergesi ,özel hizmet puanı,Ek Tazminat 28/B ,Nöbet Puanı ,Yan Ödeme
+Puanı,Bürüt Ücretini,İşveren Prim Oranını,Tavan Ek Ödeme Katsayısı  tanımlarını
+yapabilirsiniz.
+
+
+ 
+
+
+ Görev Tanımları 
+
+
+ 
+
+Personellerin Görev Tanımlarını  buradan yapabilirsiniz.Standart kadro 
+katsayısı ayarlamaları buradan yapılır. 
+
+
+ 
+
+
+ Servisler 
+
+
+ 
+
+01.06.2011 den geçerli olmak üzere yayınlanan Birim Performans yönetmeliği İçin
+Birim tanımlarını Buradan yapılmaktadır.
+
+
+ 
+
+
+ Sınıflar 
+
+
+ 
+
+
+ Personellerin
+sınıf tanımlamaları buradan yapılır.
+
+
+ 
+
+
+ Branşlar 
+
+
+ 
+
+
+ Uzman Hekimlerin
+Branş türlerini buradan tanımlıyoruz.Branşa Göre Birim Performans Katsayısı
+alan hekimler için tanımlamaları buradan yapabilirsiniz. 
+
+
+
+
+ Sendikalar 
+
+
+ 
+
+Sendika tanımlamaları buradan yapabilirsiniz.
+
+
+
+
+   Performans 
+
+
+ Personellere tanımladığımız Ek puan,Tavan Ek Ödeme
+Katsayısı,Hakuks,Serbest Meslek Katsayısı,Ödül ceza Puan Tanımlamaları yapılan
+menüdür. 
+
+
+ 
+
+        Mesai İçi Tavan Ek
+Ödeme Katsayısı 
+
+
+ 
+
+
+ Ek Ödemeden
+Faydalan Personellerin Teks tanımlamaları  Buradan Yapılır.
+
+
+ 
+
+
+           Mesai Dışı Tavan Ek Ödeme Katsayısı 
+
+
+ 
+
+
+ Mesai Dışı
+Çalışması bulunan kurumlarda ek Ödemeden faydalanmak için teks tanımlamaları
+buradan yapabilirsiniz.
+
+
+ 
+
+
+         Hizmet Alanı Kadro Unvan
+Katsayıları (HAKUKS) 
+
+
+ 
+
+Ek Ödeme Alan personellerin HAKUKS  katsayılarının sabit olarak  tanımlanması
+buradan yapılır.     
+
+
+                 Eğitim ve
+Araştırma Hastaneleri Kadro Unvan Katsayıları 
+
+
+ Eğitim Araştırma
+Hastaneleri için HAKUKS tanımlamaları buradan yapabilirisiniz
+
+
+                 Serbest
+Meslek Katsayısı 
+
+
+ 
+
+ Personel Serbest Çalışma durumlarına göre seçilen katsayıyı buradan
+tanımlayabilirsiniz.            Ek Puan Türleri 
+
+
+ 
+
+Net Performans  puanın hesabında  bağlı bulunduğu komisyona göre Hastane
+ortalamasının %10,%20 oranında faydalanılmasını sağlayan oranlamaları buradan
+yapabilirsiniz.
+
+
+         Madde 5(p) Türleri 
+
+
+ Net Performans 
+puanın hesabında  aldığı ödüllendirme yada cezaya göre Hastane ortalamasının
+%10,%20 oranında faydalanılmasını veya cezalanmasını  sağlayan oranlamaları
+buradan yapabilirsiniz.
+
+
+
+
+ 
+
+
+ 
+
+
+ İzin-Ayrılma-İndirim Türleri 
+
+
+ 
+
+
+ Ssk 4/b
+personellerinin izin türleri buradan girebilirsiniz.Bu izin türleri ssk pirim
+listesini xml olarak e bildirgeye gönderirken faydalanabilirsiniz.
+
+
+ 
+
+
+ 
+
+
+ Yasal Parametreler 
+
+
+ Bakanlıkça
+bildirilen maaş hesaplamada kullanılan katsayıları (Maaş Katsayısı,Yan ödeme
+katsayısı,Taban aylık) ay ay tanımlayabiliriz.Vergi Dilimleri ,icap nöbet
+oranları gibi sabitleri girebilirsiniz. 
+
+
+ 
+
+ Gösterge 
+
+
+ 
+
+
+ Personellerin
+hak ediş deki derece kademelerine göre gösterge puan tablosunu oluşturabiliriz.
+
+
+
+
+ Çalışma  Parametreleri 
+
+
+ 
+
+
+ Saymanlıkların 
+görüş farklılıklarından kaynaklanan bazı esneklikler için program hesap
+ayarlarını buradan ayarlayabilirsiniz.
+
+
+ 
+
+
+ Dil Puanları 
+
+
+ 
+
+
+ Personellerin
+yabancı dil tazminatlarını için buradan tanımlamalar yapılır.A,B,C  düzeyinde
+dil puanları açıklanan katsayılara göre yazılır.
+
+
+ 
+
+
+ Ek Gösterge Ve Kesenek Oranları 
+
+
+ 
+
+
+ Emekli Keseneği
+Hesabı İçin Ek gösterge puanın kesenek oranı  tanımlanması buradan yapılır.
+
+
+ 
+
+
+ Sakatlık İndirim Oranları 
+
+
+ 
+
+
+ Sakatlık
+derecesine göre vergi indirim  tutarları ocakta ve temmuzda açıklanan
+katsayılarla beraberinde buradan değiştirilir.
+
+
+ 
+
+
+ Yön Tusları ile
+(<, >) ileri geri giderek diğer sabit tanımlamaları görebilirsiniz.
+
+
+ Banka Tanımlamaları 
+
+
+ 
+
+
+ Bankaların disket Format Ayarlamaları ve banka tanımla
+işlemleri buradan yapılır. 
+
+
+ 
+
+
+ 375 KHK -209  Katsayıları
+Tanımlama ve sözleşmeli ilçe Katsayıları Tanımlama 
+
+
+ 
+
+
+ Sözleşmeli Personellerin Unvan Katsayıları ve 375 ten
+faydalanan unvanların 375 Katsayılarının tanımlaması buradan yapılır. 
+
+
+ 
+
+
+ Okul Tanımları 
+
+
+ 
+
+
+ Stajer
+Öğrencilerin okudukları okul tanımları buradan yapılmaktadır.
+
+
+ 
+
+
+ Yemek Tanımlamaları 
+
+
+ 
+
+
+ 
+
+
+ Bakanlık Unvan Ve Branş
+Tanımlamaları 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+   Stajyer
+Öğrenci Tanımları 
+
+
+ 
+
+
+ Hastane bünyesinde stajyerlik yapmakta olan öğrenci
+personellerin kayıtlarını yapıldığı bölümdür.
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+      Kurum
+Bilgileri 
+
+
+ 
+
+
+     
+
+
+ Hastanenin sabit bilgileri olan adres banka adı hesap
+numarası kurum turu, kurum basak sayısı ,birim gurup tanımlamaları ,web bilgi gönderimi
+için adres kullanıcı adı şifre,Mutemet,Hastane Müdürü,Başhekim imza  isimleri 
+gibi bilgilerin giriş ekranıdır.
+
+
+   Klinik Tanımaları 
+
+
+ 3 . Basamak Eğitim araştırma Hastanelerindeki klinik
+bilgilerini tanımlandığı bölümdür.
+
+
+ 
+
+
+ İlaç ve katılım payı kesintisi yapılacak eczane ve hastane
+bilgileri buradan girilir.
+
+
+   Tahakkuk
+Ayarları 
+
+
+ Ödeme emirlerin Kağıt üzerindeki sıraları ve hesaplama
+formülleri buradan ayarlanmaktadır.
+
+
+ 
+
+
+   Kullanıcı
+Yetki Tanımlamaları 
+
+
+ 
+
+
+ Bordro programını kullanmada yetkisi olan personellerin
+nelerde düzenleme silme yapacağını belirleyen bölümdür.
+
+
+ MAAŞ 
+
+
+   Tek Kişilik Bordro Hesaplama 
+
+
+ Personellerin ,4924 ‘lü Personellerin ve 5510 sonrası
+personellerin tek kişilik bordrosunu hesaplamasını ve dökümünü almamızı
+sağlar.(Bankalara Kredi Başvuruları için Kullanılabilir.)
+
+
+   Bordro Hesaplama 
+
+
+ 657 li,4924 lü ve 5510 personellerin Toplu bordro hesabını
+yapıp dökümlerini alabileceğimiz ekrandır.Personel tanımlarındaki veriler göre
+maaş hesabı yapar.İlgi dönemi seçtikten sonra “Getir” butonuna basınız.Otomatik
+terfi ekranında terfileri gözden geçirdikten sonra  “Hesapla” butonu ile dönem
+hesaplanması bitirilir. Dökümleri almak İçin  “Listeler” menüsüne giriniz.
+
+
+ 
+
+
+   Maaş Fark
+Bordrosu Hesaplama 
+
+
+ Aynı dönemde personelde değişen bilgilerin arasındaki farkı
+vermeye yarayan modüldür.
+
+   4/C İşçi Bordrosu 
+
+ 4/ c li personellerin tek kişilik bordro
+yapmaya yarar. 
+
+
+   SSK
+Bordrosu Hesaplama 
+
+
+                 SSK Tek Kişilik Bordro Hesaplama 
+
+
+ SSK lı personellere tek kişilik bordro yapmaya yarar.Bankaya
+Kredi başvurularında kullanılabilir.
+
+
+                  SSK Toplu Bordro Hesaplama 
+
+
+ SSK lı personellerin toplu bordro hesaplama işlemlerinin
+yapıldığı bölümdür.Raporlar Menüsünden Agi ,Banka Listesi ,kefaret listesi gibi
+dökümleri alabiliriz.
+
+ 
+
+
+                  SSK Fark Bordrosu Hesaplama 
+
+
+ SSK lı personellerin  aynı dönemde yapılan yanlışlıkları
+düzeltmek maksadın da kullanılır.
+
+
+                  SSK Bordrosu 14 Günlük Fark
+Bordrosu Hesaplama 
+
+
+ SSK Personellerin Ocak ve Temmuz aylarında 14 günlük fark
+bordrosunu hesaplamaya yarar.”Uygula” butonunun solundaki boşluğa eksik gün sayısı
+yazılır.(16) “14 Günlük Fark Bordrosu Oluştur” denilir sonrasında hesapla
+diyerek 14 Günlük fark oluşturulur.
+
+
+     Nöbet
+Bordrosu 
+
+ 
+
+
+ Nöbet  ve icap nöbeti tutan personellerin nöbet saat
+bilgileri ve puantaj cetveli gibi giriş işlemlerini buradan yapılır.Listeye
+gelmeyen personeller için Personel Tanımları/Özlük Menüsünde Nöbet Hesaplansın
+çeklimi kontrol ediniz.
+
+
+ Diğer dökümleri banka
+listesi ,icar listesi,tahakkuk gibi dökümleri raporlar menüsünden alabiliriz.
+
+ 
+
+
+   Fark
+Bordrosu 
+
+
+ 
+
+
+ 657,5510 ve 4924 lü personellerin Ocak ve Temmuz ayındaki 14
+günlük fark bordrosu hesaplanmasında kullanılır.
+
+
+   Emekli
+Kesenekleri İcmal Bordrosu 
+
+
+ 
+
+
+ Hesaplama yapılan dönemlerde personellerin emekli
+kesenekleri tutarlarının ay ay listesini getiren bölümdür.
+
+
+   Stajyer
+Öğrenci Bordrosu 
+
+
+ 
+
+
+ Hastane bünyesinde çalışan stajyer öğrencilerin bordro
+hesaplamalarına yarayan bölümdür.
+
+
+   Terfi Bordrosu 
+
+
+ 
+
+
+ 657 personellerin geçmiş aylardaki ve yıllardan gelen
+terfilerinin hesaplamaya yarayan bölümdür.
+
+
+    Cezalı
+Personellere Bordro Hazırlama 
+
+
+ Cezalı personellerin mahkeme kararındaki ceza oranlamalarına
+göre bordro hesabının yapıldığı bölümdür.
+
+
+ 
+
+
+   DSSÖ
+Hesaplanması (Döner Sermaye Sabit Ödemesi) 
+
+
+ Tabib personellerin  sabit ödemelerinin
+hesabları buradan  yapılmaktadır. Kesnek Aktarımları için.Kesenek olustur
+menüsü ile istenilen konuma  txt formatında aktarılır. 
+
+
+ 
+
+
+  
+  D.S.S.Ö Fark Hesaplama 
+
+
+ 
+
+
+ DSSÖ Hesaplamasında Yapılan yanlış hesaplamalardaki
+düzenlemeler için kullanılır.
+
+
+   666 Sayılı
+KHK  Göre Ek Ödeme Hesaplama 
+
+
+ 
+
+
+  Personellerin  dönerlerinde alamsı gereken minimum tutardan
+az olduğunda.375 KHK katsayıların göre döner tutarları bulunur ve aradaki
+farkın dökümünü almaya yarayan menüdür.
+
+
+     Ek Ödeme
+Döner Bordrosuna fark hesaplama 
+
+
+ Ek
+Ödeme Bordrosundaki yaptığımız yanlışlıkları düzeltmek için kullanılır. Sadece
+farkı hesaplanacak personel için düzenlemeler yapılır. Düzeltilecek Performans
+Ek Ödeme Hesaplama menüsündeki gibi işlemler sırası  yapılır.Aynı dönemin
+normal bordosu ile veriler birebir aynı gelir. 
+
+
+ Ek Ödeme Bordrosu  Hesaplanması Menüsünde varsa kurumun
+dağıtılacağı tutarda farklılık onlar düzenlenir ve hesaplama yapılır.Bordro
+dökümlerini “Fark Bordrosu Yazdır” menüsünden banka listesini de “Fark Banka
+Listesi” butonlarından alınır.
+
+
+ 
+
+
+ ARAÇLAR 
+
+
+ 
+
+
+ Ek Ödeme Performans Takip sitemi Raporları 
+
+
+ 
+
+
+ Ek Ödeme Bilgilerini Excel den xml aktarılması için
+kullanılır.
+
+
+ Döner İstatistik Raporu 
+
+
+ 
+
+
+ Döner Bordrosunda seçilen döneme Ait İstatistiki verileri
+getirir Maksimum burüt ,minumum bürüt,minumum net maksimum net gibi bazı
+verileri almamızı sağlar unvan göre  sıralama mevcuttur.
+
+
+ Yeni Performans Takip Sistemi Raporları 
+
+
+ YMBP takip sitemine bilgilerin yüklene bilmesi için gerekli
+raporlar almanı sağlar Branş bilgi formu gibi raporlar buradan alınır.
+
+
+ İnternete Gönder 
+
+
+ PTS veri aktarımları için kullanılır.Aktarım yaparken
+Personel İşlemleri,Kurum İşlemleri,Personel İşlemleri Tümü olarak gönderim
+okuma silme işlemi yapılabilmektedir.
+
+
+ Dönem Karşılaştır 
+
+
+ İki dönem Arası maaş bilgilerini karşılaştırmak için
+kullanılmaktadır.
+
+
+ Ayrıntılı Maaş Raporu 
+
+
+ Personellerin Maaş bilgilerinin ayrıntılı dökümünü
+alabileceğimiz menüdür.
+
+
+ Terfi Listesi 
+
+
+ Terfisi gelen personellerin listesi alabileceğimiz bölümdür
+
+
+ Vergi Matrahları Listesi 
+
+
+ Personellerin güncel vergi matrahlarını göre bileceğimiz
+görünen vergi matrahlarını değiştirebileceğimiz bölümdür.
+
+
+ Vergi Matrahlarını Sıfırla 
+
+
+ Yılsonunda vergi matrahlarının sıfırlanması için
+kullandığımız menüdür.
+
+
+ SSK Prim Listesi ve E –Bildirge XML Dosyası
+Oluşturma 
+
+
+ 4b li personellerin Prim dökümlerini gruplara,birimlere ve
+maaş,döner nöbet bilgisine göre liste alabileceğimiz bölümdür.
+
+
+ Kesenek Bildirim Listesi 
+
+
+ 657 ,4924,5510 personellerin hesaplarına bordroya göre
+kesenek txt formatında aktarımı sağlanabilir.
+
+
+ Banka Disketi 
+
+
+ Bordro türüne göre banka disketi oluşturabileceğimiz
+menüdür.
+
+
+ Veri Tabanı Güncelleştirmelerini Kontrol et 
+
+
+ Veritabanına yeni eklenen alanları tabloya eklemek için
+kullandığımız bölümdür.

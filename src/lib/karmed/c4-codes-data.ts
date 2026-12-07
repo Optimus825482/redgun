@@ -1,0 +1,23 @@
+// C4 Server terminal hata kodları — kaynak: docs/karmed-docs/1000 (Kardelen yardım), docs/KARMED-ARASTIRMA-RAPORU.md
+export const C4_CODES: Array<{ code: string; meaning: string; action: string }> = [
+  { code: "-101", meaning: "ExternalException / harici hata", action: "C:\\C_4 klasörü var mı ve yazma izni var mı kontrol et; C4 istemcisini güncelle." },
+  { code: "-100", meaning: "C4 Server'a bağlanılamadı", action: "Ağ bağlantısını ve sunucuda C4 servisinin çalıştığını kontrol et." },
+  { code: "-99", meaning: "Modül kodu girilmemiş", action: "Modül programcısına haber ver." },
+  { code: "-98", meaning: "Hash doğrulanamadı", action: "Modül EXE dosyasını güncelle." },
+  { code: "-17", meaning: "Dosya boyutu geçersiz", action: "VerTakip.xml geçersiz olabilir; makine bilgilerini yeniden girip versiyon takipten güncelle." },
+  { code: "-16", meaning: "Mesajlaşmada checksum uyumsuzluğu", action: "Modülü ve C4 Server'ı güncelle." },
+  { code: "-15", meaning: "C4 Server sürümü uyumsuz", action: "C4 Server'ı güncelle." },
+  { code: "-14", meaning: "XML hash uyumsuz", action: "Kurum adındaki Türkçe karakterleri kaldır (gerekirse Oracle'da GRANT INSERT ON sistem.yil TO hbys)." },
+  { code: "-13", meaning: "Dosya indirme başarısız", action: "İnternet bağlantısını ve versiyon takip sistemini kontrol et." },
+  { code: "-12", meaning: "Dosya tarihi eski", action: "Versiyon takip sisteminden modülü güncelle." },
+  { code: "-11", meaning: "Dosya tarihi uymuyor", action: "Versiyon takip sisteminden modülü güncelle." },
+  { code: "-10", meaning: "XML bilgi uyuşmazlığı", action: "Versiyon güncellemesi yap." },
+  { code: "-9", meaning: "XML yüklenemedi", action: "İnternet bağlantısını ve C:\\C_4 yazma iznini kontrol et." },
+  { code: "-8", meaning: "XML geçersiz", action: "C4 Server'ı güncelle." },
+  { code: "-7", meaning: "Tanımlanmamış modül kodu", action: "Kurumun bu modül için lisansı olup olmadığını araştır." },
+  { code: "-6", meaning: "Bilinmeyen modül kodu", action: "Modül programcısına ilet." },
+  { code: "-5", meaning: "Sürüm üst limit dışında", action: "Versiyon takip sisteminden uygun sürüme geç." },
+  { code: "-4", meaning: "Sürüm alt limit dışında", action: "Versiyon takip sisteminden modülü güncelle." },
+  { code: "-3", meaning: "Sunucu ve terminal saati uyumsuz", action: "Terminal saatini sunucu saatiyle eşitle (NTP)." },
+  { code: "-2", meaning: "Sürüm numarası girilmemiş", action: "Modül programcısına ilet." },
+];

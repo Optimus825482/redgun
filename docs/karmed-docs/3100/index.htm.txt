@@ -1,0 +1,1371 @@
+LBYS MODÜLÜ YARDIM MENÜSÜ 
+ 
+ 
+ Etiken 
+ Normal 
+ emrah degirmenci 
+ 2 
+ 0 
+ 2017-04-05T13:13:00Z 
+ 2017-07-04T11:46:00Z 
+ 2017-07-04T11:46:00Z 
+ 22 
+ 2552 
+ 14548 
+ 121 
+ 34 
+ 17066 
+ 14.00 
+ 
+ 
+ 800x600 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ false 
+ 
+ 21 
+ 
+ 
+ false 
+ false 
+ false 
+ 
+ TR 
+ X-NONE 
+ X-NONE 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ MicrosoftInternetExplorer4 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+       
+
+
+ 
+
+
+ TMYS MODÜLÜ KULLANICI
+KLAVUZU 
+
+
+ 
+
+
+ İÇİNDEKİLER 
+
+
+   TOC \o &quot;1-3&quot; \h \z \u 1
+TÜKETİM   MALZEMESİ   İŞLEMLERİ 
+
+
+ 1.1 taşınır giriş
+işlemleri PAGEREF _Toc232878817 \h 3 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800310037000000 
+ 
+
+
+ 1.2 taşınır çıkış
+işlemleri PAGEREF _Toc232878818 \h 5 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800310038000000 
+ 
+
+
+ 1.3 taşınır işlem fişleri
+listesi PAGEREF _Toc232878819 \h 6 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800310039000000 
+ 
+
+
+ 1.4 stok listesi/maksimum
+minimum uyarı sistemi/miad değişim formu .. PAGEREF _Toc232878820 \h 7 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800320030000000 
+ 
+
+
+ 1.5 muayene raporu
+/muayene fişleri   PAGEREF
+_Toc232878821 \h 9 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800320031000000 
+ 
+
+
+ 1.6 servis istemleri PAGEREF _Toc232878822 \h 10 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800320032000000 
+ 
+
+
+ 1.7 mkys işlemleri PAGEREF _Toc232878823 \h 10 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800320033000000 
+ 
+
+
+ 1.8 taşınır tanımları PAGEREF _Toc232878824 \h 11 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800320034000000 
+ 
+
+
+ 1.9 raporlar . PAGEREF _Toc232878825 \h 12 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800320035000000 
+ 
+
+
+ 1.10 rapor dolabı PAGEREF _Toc232878825 \h 12 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800320035000000 
+ 
+
+
+ 1.11 yılsonu işlemleri PAGEREF _Toc232878826 \h 13 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800320036000000 
+ 
+
+
+ 2.    DEMİRBAŞ
+İŞLEMLERİ 
+
+
+ 2.1 Demirbaş girişi PAGEREF _Toc232878828 \h 14 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800320038000000 
+ 
+
+
+ 2.2 Demirbaş çıkışı PAGEREF _Toc232878829 \h 16 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800320039000000 
+ 
+
+
+ 2.3 Taşınır fiş listesi PAGEREF _Toc232878830 \h 17 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800330030000000 
+ 
+
+
+ 2.4 Demirbaş listesi PAGEREF _Toc232878831 \h 17 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800330031000000 
+ 
+
+
+ 2.4.1
+Demirbaş ayrıntı PAGEREF _Toc232878832 \h 18 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800330032000000 
+ 
+
+
+ 2.4.2
+Seçimi iptal et PAGEREF _Toc232878833 \h 18 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800330033000000 
+ 
+
+
+ 2.4.3
+Listeyi seç . PAGEREF _Toc232878834 \h 18 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800330034000000 
+ 
+
+
+ 2.4.4
+Zimmet yap . PAGEREF _Toc232878835 \h 19 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800330035000000 
+ 
+
+
+ 2.4.5
+Zimmetten düş . PAGEREF _Toc232878836 \h 19 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800330036000000 
+ 
+
+
+ 2.4.6
+Zimmet listesi PAGEREF _Toc232878837 \h 19 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800330037000000 
+ 
+
+
+ 2.4.7
+İhtiyaç fazlası PAGEREF _Toc232878838 \h 20 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800330038000000 
+ 
+
+
+ 2.4.8
+Değer artırımı PAGEREF _Toc232878839 \h 20 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800330039000000 
+ 
+
+
+ 2.5 Muayene raporu .. PAGEREF _Toc232878840 \h 20 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800340030000000 
+ 
+
+
+ 2.6 Muayene fişleri PAGEREF _Toc232878841 \h 20 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800340031000000 
+ 
+
+
+ 2.7 servis istemleri PAGEREF _Toc232878841 \h 20 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800340031000000 
+ 
+
+
+ 2.8 mkys işlemleri PAGEREF _Toc232878841 \h 20 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800340031000000 
+ 
+
+
+ 2.10 Taşınır tanımları PAGEREF _Toc232878843 \h 20 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800340033000000 
+ 
+
+
+ 2.11 Raporlar . PAGEREF _Toc232878844 \h 20 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800340034000000 
+ 
+
+
+ 2.12 Yılsonu devirleri PAGEREF _Toc232878845 \h 20 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800340035000000 
+ 
+
+
+ 3 PROGRAM SABİTLERİ PAGEREF _Toc232878846 \h 20 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800340036000000 
+ 
+
+
+ 3.1 Birim tanımları PAGEREF _Toc232878847 \h 20 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800340037000000 
+ 
+
+
+ 3.2 Depo tanımları PAGEREF _Toc232878848 \h 21 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800340038000000 
+ 
+
+
+ 3.3 Mkys sabitleri PAGEREF _Toc232878849 \h 21 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800340039000000 
+ 
+
+
+ 3.4 Personel tanımları PAGEREF _Toc232878850 \h 21 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800350030000000 
+ 
+
+
+ 3.5 Firma tanımları PAGEREF _Toc232878851 \h 21 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800350031000000 
+ 
+
+
+ 3.6 Kullanıcı yetkileri PAGEREF _Toc232878852 \h 21 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800350032000000 
+ 
+
+
+ 3.7 mkys şifre değişikliği PAGEREF _Toc232878852 \h 21 
+ 08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003200330032003800370038003800350032000000 
+ 
+
+
+ 
+
+
+    
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 1 T ÜKETİM MALZEMESİ İŞLEMLERİ 
+
+
+ 150 gurubu malzemelere
+ait işlemler bu alandan yapılır.
+
+
+ 1.1 TAŞINIR GİRİŞ İŞLEMİ 
+
+
+ Yeni kayıt (F1) ile fiş hazırlanır. Kaydet (F2) ile fiş kayıt edilir. İptal (F3) ile yapılan değişiklikler
+kayıt edilmeden çıkılır. Sil (F4)
+ile fiş içindeki kalemlerle birlikte iptal edilir. Önceki ve sonraki kayıt
+okları ile fişler arasında dolaşılabilir yada fiş no yazarak fişe gidilebilir.
+Giriş yapılacak malzemeler kalem ekle 
+(F5) ile eklenir. Kalem sil ile
+seçili malzeme fişten silinir. Muayene
+fişinden al hazırlanmış muayene raporundaki malzemeleri fişe aktarır. Devirden al ile mkys üzerinden yada
+başka bir ambardan benim ambarıma yapılmış malzeme çıkışlarını fişe
+aktarabilirim. Mkys’ye Gönder butonu
+ile fiş mkys’e gönderilir. Fiş No
+Değiştir kısmı ile fiş numarası değiştirilir.
+
+
+ 
+ 
+ 
+
+
+ Yeni kayıt butonu ile
+yeni bir fiş hazırlanır. Gerekli bilgiler girildikten sonra kaydet butonu ile
+fiş kayıt edilir.
+
+
+ Bütçe türü: Genel Bütçe
+ya da Döner Sermaye (Hangi bütçeden ediniliyorsa) seçilmelidir. 
+
+
+ Depo : Giriş hangi ambara yapılacaksa o seçilmelidir. 
+
+
+ Tedarik türü: Başka
+Birimlerden edinilen taşınırlar için (Bakanlıktan gelen malzeme gibi): Devir
+Alınan işaretlenir. Satın alma
+veya Bağış/Yardım gibi diğer edinme türlerinden birisi ise ilgili tür seçimi
+yapılır. 
+
+
+ Fiş no / tarih: Günün 
+tarih i otomatik gelir ancak
+biz bu tarihi değiştirebiliriz. Fiş Numarası ise otomatik artan sıralama ile
+program tarafından verilir ve bunun değiştirilmesine gerek yoktur. 
+
+
+ Muayene no / tarih: Muayene raporunun numarası ve tarihi girilir. 
+
+
+ Dayanak belge no / tarih: Eğer
+taşınırların tedarik türü Devir Alınan ise, gönderen kuruluş tarafından 
+gelen çıkışa ait taşınır işlem fişinin numarası ve tarihi yazılır. Şayet edinme
+türü Satınalma ise, faturadaki no/tarihi yazılır. Edinme türü Bağış/Yardım ise,
+buna dair teslim belgesinin gelen evrak defterindeki no/tarih yazılır. 
+
+
+ Geldiği yer: Firma yada kurum seçilir. 
+
+
+ Teslim alan / teslim eden: Malzemeyi
+teslim alan ve teslim eden
+kişinin ismi yazılır. Bu Muayene Kabul Komisyon Başkanı ya da görevli üyesi de
+olabilir. 
+
+
+ Açıklama: Boş bırakılabilir. 
+
+
+ Fiş
+kayıt edildikten sonra kalem ekle tuşu ile taşınırların girişi yapılır. Fiş
+kalem girişleri ekranında taşınır adı alanının yanındaki … tıklayarak (F11)
+taşınır listesi açılır. Açılan bu listeden  
+ malzeme bulunup enter tuşu ile seçilir. Eğer malzeme seçim ekranında
+aradığımız malzeme kayıtlı değil ise insert tuşuna basarak taşınır tanımları
+ekranı açılır. Malzemeyi seçtikten sonra ölçü birimi, miktar, birim fiyat varsa
+kdv ve diğer bilgiler yazılıp kaydet butonu tıklanarak işlem tamamlanır.
+
+
+ 
+ 
+ 
+ 
+ 
+
+
+ Malzeme girişleri
+tamamlandıktan sonra fişi yazdır diyerek taşınır işlem fişi alınır.   
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 1.2
+TAŞINIR ÇIKIŞ İŞLEMİ 
+
+
+ Yeni kayıt (F1) ile fiş
+hazırlanır. Ekranda gerekli alanlar doldurularak kayıt (F2) edilir. Çıkış
+yapılacak malzemeler kalem ekle (F5) ile eklenir. 
+
+
+ 
+ 
+ 
+
+
+ Taşınır giriş fişinde
+olduğu gibi yeni kayıt (F1) butonu
+ile yeni bir çıkış fişi hazırlanır. Çıkış bilgileri girildikten sonra fiş kayıt
+edilir. 
+
+
+ Kalem ekle ile çıkış yapılacak malzemeler fişe eklenir. Yada listeden seç ile stoğumuzda bulunan
+malzemeleri görülüp fişe eklenir. Giriş
+fişinden al ile daha önce hazırlanan fişteki malzemeleri çıkış fişine
+alınır. Servis istemden al ile
+servislerden yapılmış istek kalemlerini fişe eklenir. Fiş No Değiştir diyerek fiş numarası değiştirilir. Mkys’e Gönder butonu ile fiş mkys’e
+gönderilir.
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 1.3
+TAŞINIR FİŞ LİSTESİ 
+
+
+ Daha önceden hazırlanan tüm giriş
+çıkış tiflerini bu alandan kontrol edip mkys yollarız. İlgili fişi seçip mkysye
+gönder butonu ile kayıtların mkys gönderimi yapılır ve mkys durumu gönderildi
+olarak gözükür. Gönderilmiş bir tif üzerinde düzeltme yapılması gerek
+duyulduğunda mkysden sil butonu ile fişin gönderimi geri alınır.
+
+
+ 
+
+
+ Yine bu ekranda fiş incele butonu
+ile taşınır giriş ekranı açılır. Yazdır butonu ile harekete ait taşınır işlem
+fişi çıkartılır. Fişler filtrelenerek mkys’e gönderilip geri çekilebilir.
+
+
+ 
+
+
+ 
+ 
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 1.4 STOK LİSTESİ 
+
+
+ Ambara
+giriş yapılmış malzemelerin stok miktarlarını ve bunlara ait hareket
+kayıtlarının takip edildiği alandır. Hareketin fişine git butonu ile malzeme
+hareketinin fişine ulaşılabilir. Malzeme tanımlamadan belirlemiş isek minimum
+ve maksimum stok seviyesini takip ederiz ayrıca miktarlar için uyarı sistemi
+kullanılabilir. Biten stoklar gizlenerek stok kalabalığı engellenmiş olur.
+
+
+ 
+ 
+ 
+
+
+ 1.4 MAKSİMUM MİNİMUM UYARI STOK LİSTESİ
+
+
+   Depo ve
+Bütçe bazında minimum ve maksimum stok listesinin yazdırılmasını sağlamaktadır. 
+
+
+ 
+ 
+ 
+
+
+ 1.4 MİAD DEĞİŞİM FORMU 
+
+
+ Stok listesinde bulunan malzemelerin miadlarını değiştirme
+işlemlerin de kullanılan özelliktir.
+
+
+ 
+ 
+ 
+
+
+ 1.5 MUAYENE RAPORU /
+MUAYENE FİŞLERİ 
+
+
+ Program içinden girişi yapılacak
+malzemeler için muayene raporunun hazırlandığı alandır. Yeni kayıt butonu ile
+fiş hazırlanır. Raporda çıkacak bilgiler girilip kayıt edilir. Son olarak
+raporu hazırlanan malzemeler fişe eklenir. Yazdır butonu ile muayene raporu
+çıkartılır.
+
+
+ Ambara giriş yapılmayacak alımlar
+için doğrudan tüketim seçeneği işaretlenir. Yazdır butonu ile doğrudan tüketim
+raporu alınır.
+
+
+   
+ 
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 1.6
+SERVİS İSTEMLERİ 
+
+
+ Servislerden yapılan
+istekler buradan takip edilir. Yapılan istemler bu kısıma   düşmektedir.İstem durumuna göre onayla onayı
+iptal etme   istemi reddetme seçenekleri
+mevcuttur.Karşıla butonu ile istem karşılanır. İsteme gerekçe yazılabilir ve
+istemin önceki olay geçmişleri görülebilir. Yazdır buyonuna basılarak isteme
+rapor veya cıktı alma imkanı sağlanır.
+
+
+ 
+ 
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 1.7
+ALINAN DEVİRLER 
+
+
+ Başka bir ambardan yada
+Mkys üzerinden depomuza veya ambarımıza   yapılmış çıkışlar buradan takip edilir. Tarih
+aralığı verilerek o tarih aralığındaki fişler sorgulanabilir veya mkys üzerinde
+çekilme işlemi yapılabilir. Sorgulanan fişlere giriş fişi oluştur diyerek kdv
+oranları veya yüzdeler eklenerek alma işlemi ve giriş fişinin otomatik olarak
+oluşturulması sağlanabilir. Aktarılan bir fişin veya devirin yanlış olması
+durumunda aktarım geri alma imkanımız mevcuttur.
+
+
+ 
+ 
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 1.8
+TAŞINIR TANIMLARI 
+
+
+ Sistemde kayıtlı olan
+taşınır tanımlarının listesidir. Yeni bir malzeme tanımlamak için yeni kayıt   butonuna tıklanarak taşınır adı, taşınır
+kodu, ölçü birimi ve diğer bilgileri girerek kaydet butonu tıklanır. Taşınır adı boş bırakılırsa taşınır kod
+tanımı malzeme adı olarak gösterilir.   
+
+
+ 
+ 
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 1.9
+RAPORLAR 
+
+
+ Tüketim malzemeleri
+çıkış bildirimi: üçer aylık dönemlerde alınması gereken çıkış bildirim
+raporu
+
+
+ Tüketim malzemeleri
+birime göre çıkışlar: birimler bazında çıkış raporu
+
+
+ Giriş-çıkış
+rakamları: tarih, bütçe ve depo bazında giriş-çıkış ve kalan tutarlarını
+gösterir.
+
+
+ Malzeme bazında çıkış
+listesi : Malzeme seçimi yapılarak hangi depoya hangi birime hangi tarih
+aralığ ında malzeme çıktığını gösterir. 
+
+
+ 1.10
+YILSONU İŞLEMLERİ 
+
+
+ Yılsonu devir
+işlemlerinin yapıldığı alandır. İşlemler 
+sekmesinden yapılacak işlem türü seçilerek raporlamalar alınabilir.
+
+
+ 
+ 
+ 
+
+
+ 
+
+
+ Ve yine aynı sekmede
+bulunana   Mkys – Otomasyon yönetim hesabı cetveli karşılaştırma ekranı ile
+mkysden verilerek çekilerek elimizde olan rakamlar karşılaştırılır ve böylece
+yılsonunda devir aktarım işlemlerinde sıkıntı çıkması oranın düşüşü sağlanmış
+olur.
+
+
+ 
+ 
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+   
+
+
+ 2.    DEMİRBAŞ İŞLEMLERİ 
+
+
+ 2.1 Demirbaş girişi 
+
+
+ Yeni kayıt (F1) ile fiş hazırlanır. Kaydet (F2) ile fiş kayıt edilir. İptal (F3) ile yapılan değişiklikler kayıt edilmeden çıkılır. Sil (F4) ile fiş içindeki kalemlerle
+birlikte iptal edilir. Önceki ve sonraki kayıt okları ile fişler arasında
+dolaşılabilir yada fiş no yazarak fişe gidilebilir. Giriş yapılacak malzemeler kalem ekle (F5) ile eklenir. Kalem sil ile seçili malzeme fişten
+silinir. Muayene fişinden al 
+hazırlanmış muayene raporundaki malzemeleri fişe aktarır. Devirden al ile mkys üzerinden yada başka bir ambardan benim
+ambarıma yapılmış malzeme çıkışlarını fişe aktarabilirim. Mkys Gönder butonu ile Fiş mkys ‘e gönderilir.Fiş numarası değiştir
+diyerek arada kalan boş fiş numaraları verilebilir. 
+
+
+ 
+ 
+ 
+
+
+ Kalem ekle diyerek fişe
+kalem eklenir.Taşınır adı kısmından üç noktaya basılarak kalem ekleme alanı
+açılır. Olmayan malzeme için açılan ekranda insert tuşu ile yeni kalem tanımı
+yapılabilir. 
+
+
+ 
+ 
+ 
+
+
+ Demirbaş giriş işlemi
+sırasında malzeme eklerken demirbaş bilgilerinin girildiği bir ekran açılır.
+İstenirse buradaki bilgiler doldurulup kayıt edilir. 
+
+
+ 
+ 
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 2.2
+Demirbaş çıkışı 
+
+
+ Yeni kayıt (F1) ile fiş
+hazırlanır. Kaydet (F2) ile fiş kayıt edilir. İptal (F3) ile yapılan
+değişiklikler Ekranda gerekli alanlar doldurularak kayıt (F2) edilir. Sil (F4)
+ile fiş içindeki kalemlerle birlikte iptal edilir. Önceki ve sonraki kayıt
+okları ile fişler arasında dolaşılabilir yada fiş no yazarak fişe gidilebilir.
+Giriş yapılacak malzemeler kalem ekle (F5) ile eklenir. Kalem sil ile seçili
+malzeme fişten silinir. Muayene fişinden al hazırlanmış muayene raporundaki
+malzemeleri fişe aktarır. Devirden al ile mkys üzerinden yada başka bir
+ambardan benim ambarıma yapılmış malzeme çıkışlarını fişe aktarabilirim. 
+
+
+ 
+ 
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 2.3
+Taşınır fiş listesi 
+
+
+ Daha
+önceden hazırlanan tifleri bu alandan kontrol edip mkys yollarız. İlgili fişi
+seçip mkysye gönder butonu ile kayıtların mkys gönderimi yapılır ve mkys durumu
+gönderildi olarak gözükür. Gönderilmiş bir Tif üzerinde düzeltme yapılması
+gerek duyulduğunda mkysden sil butonu ile fişin gönderimi geri alınır. 
+
+
+ Yine
+bu ekranda fiş incele butonu ile taşınır giriş ekranı açılır. Yazdır butonu ile
+harekete ait taşınır işlem fişi çıkartılır. 
+
+
+ 
+ 
+ 
+
+
+ 2.4
+Demirbaş listesi 
+
+
+ Girişi yapılmış
+demirbaşların listelendiği alandır. Demirbaş zimmet, zimmet iade, ihtiyaç
+fazlası, değer artırımı işlemleri buradan yapılır. Malzemelere arıza bakım
+notları yazılabilir.Zimmetten düşme ve zimmet yapma işlemleri mevcuttur. Zimmet
+listesi ekranından zimmet yapılan kişiler veya birimler görülebilir.
+
+
+ 
+ 
+ 
+
+
+ Yazdır kısmından Listeyi
+dosyaya aktarabilir, barkod yazdırılabilir, Seçilen barkodların çıktıları
+alınabilir,oda kartı dayanıklı taşınır listesi,zimmet ve istek dökümü ,maliyet
+masraf oranları ,maliyet karşılaştırılmaları yapılabilir.
+
+
+ 
+ 
+ 
+
+
+ 
+
+
+ 
+
+
+ 2.4.1 Demirbaş ayrıntı 
+
+
+ Demirbaşla ilgili
+ayrıntılı bilgiler görüntülenip düzenlenebilir. 
+
+
+ 
+ 
+ 
+
+
+ 2.4.2 Seçimi iptal et 
+
+
+ Yapılmış seçimleri kaldırır.
+
+
+ 2.4.3 Listeyi seç 
+
+
+ Ekrandaki tüm demirbaşların seçilmesini sağlar.
+
+
+ 
+
+
+ 
+
+
+ 2.4.4 Zimmet yap 
+
+
+ Listeden zimmetlenecek demirbaşın
+ seç kutucuğu aktif yapılıp   zimmet
+yap butonuna tıklanır. Açılan ekranda tarih, kişi ve yer alanları
+doldurulup zimmetle denerek zimmet
+işlemi gerçekleşir. 
+
+
+ 
+ 
+   
+
+
+ 2.4.5 Zimmetten düş 
+
+
+ Zimmetlenmiş bir demirbaş
+seç kutucuğu işaretlenir, zimmetten düş 
+butonu ile zimmetten düşme işlemi gerçekleşir. 
+
+
+ 2.4.6 Zimmet listesi 
+
+
+ Yapılan zimmet hareketlerinin mkys ye gönderilmesi içindir.
+Gelen ekrandaki menüden mkys ye
+gönderilmeyenleri gönder butonu ile mkysde zimmet hareketleri oluşturulur. 
+
+
+ Aynı ekranda yazdır butonu ile zimmet fişi alınır. 
+
+
+ 
+ 
+ 
+
+
+ 
+
+
+ 
+
+
+ 2.4.7 İhtiyaç fazlası 
+
+
+ İhtiyaç fazlası olarak
+tespit edilen demirbaş seçilerek mkys ye gönderlir. 
+
+
+ 2.4.8 Değer artırımı 
+
+
+ Demirbaşlarda oluşan
+değer artırımı işlemlerinin yapıldığı alan.. 
+
+
+ 2.5 Muayene raporu 
+
+
+ Program içinden girişi
+yapılacak malzemeler için muayene raporunun hazırlandığı alandır 
+
+
+ 2.6 Muayene fişleri 
+
+
+ Hazırlanmış muayene
+raporlarının listelendiği alandır. 
+
+
+ 2.7 Alınan devirler 
+
+
+ Gönderilen devirleri al
+seçeneği ile başka bir ambardan yada Mkys üzerinden ambarıma yapılmış çıkışlar
+ekrana gelir. 
+
+
+ 2.8 Taşınır tanımları 
+
+
+ 253, 254,255 gurubu
+demirbaşların stok kartları buradan tanımlanır. 
+
+
+ 2.9 Raporlar 
+
+
+ Oda kartı : oda
+zimmet raporu alınır.
+
+
+ Amortisman raporu : 
+amortisman raporu alınır.
+
+
+ Giriş çıkış rakamları
+: tarih, bütçe ve depo bazında giriş-çıkış ve kalan tutarlarını gösterir.
+
+
+ Dayanıklı   taşınırlar listesi : Taşınırların
+listeleri alınabilir.
+
+
+ Dayanıklı taşınır
+defteri : Mkys’deki taşınır defterinin çıktısı birebir olarak buradan
+alınabilir. 
+
+
+ 2.10 Yılsonu devirleri 
+
+
+ Yılsonu devir
+işlemlerinin yapılacağı alandır. 
+
+
+ 3 PROGRAM SABİTLERİ 
+
+
+ 3.1 Birim tanımları 
+
+
+ Hastanemiz içinde malzeme
+çıkışı yapılan depo ve birimleri bu ekrandan takip ederiz. Mkys deki daha
+önceden tanımlanmış olan depolar bu alanda görülmektedir. Yeni bir depo
+oluşturmak için yeni kayıt butonu tıklanıp depo/birim adı yazılır. Birimleri
+güncelle butonu ile yapılan değişiklikler mkys ye yollanır.
+
+
+ 3.2 Depo tanımları 
+
+
+ Hastanemiz için
+tanımlanmış ambarları buradan takip edebiliriz. Burada raporlara yansıması için
+ambar ile ilgili sabit bilgiler girilir. Özellikle depo türünün ambarımıza
+uygun olarak seçilmesi gereklidir. Depoları güncelle butonu ile yapılan
+değişiklikler mkys ye yollanır.
+
+
+ 3.3 Mkys sabitleri 
+
+
+ Mkys entegrasyonu için
+gerekli kod ve bilgilerin sisteme çekildiği alandır. Değişen taşınır kodları ve
+birimler buradan güncellenir.
+
+
+ 
+ 
+ 
+
+
+ 3.4 Personel tanımları 
+
+
+ Hastanemizde görevli
+personel tanımlarının yapıldığı alandır. Personel tanımlamadan önce kişinin
+ikys üzerinden sisteme tanıtılmış olması gerekmektedir. Yeni kayıt butonu ile
+personel adı ve tc kimlik numarası girilerek kayıt oluşturulur. Mksy’ye gönder
+butonu ile mkys de kayıtlı olmayan personeller güncellenir. 
+
+
+ 3.5 Firma tanımları 
+
+
+ Alım yapılan firma
+bilgilerini bu alandan tanımlanır. Yeni kayıt butonu ile firma bilgileri
+girilir.
+
+
+ 3.6 Kullanıcı yetkileri 
+
+
+ Kullanıcı işlem ve depo
+yetkilerinin verildiği alandır. Yeni kayıt (F1) ile açılan listeden personeli
+seçeriz. İşlem tipi alanında yapabileceği işlemler, depolar alanında işlem
+yapacağı depolar seçilir. Yetki verilecek personellerin yönetim modülünden
+ambar ve ayniyat yetkilerinin verilmiş olması gerkmektedir.
+
+
+ 3.7 Mkys şifre değişikliği
+
+
+ Mkys’deki şifre değişim işlemleri buradan yapılabilir.

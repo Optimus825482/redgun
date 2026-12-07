@@ -1,0 +1,456 @@
+LBYS MODÜLÜ YARDIM MENÜSÜ 
+ 
+
+ 
+
+ 
+
+ 
+
+ Düzenleme Tarihi :
+01.07.2012 
+
+
+       
+
+
+ 
+
+
+ AMELİYATHANE MODÜLÜ KULLANICI KLAVUZU 
+
+
+ 
+
+
+ İÇİNDEKİLER : 
+
+
+ 
+
+
+ 1.YENİ DOSYA AÇ
+
+
+ 1.1.Ara(F1)
+
+
+ 1.2.Hasta ara(F2)
+
+
+ 1.3.Ameliyat aç(F3)
+
+
+ 1.4.Fotoğraf çek(F4)
+
+
+ 2.DOSYA AÇ
+
+
+ 3.ARAMA(CTRL+F)
+
+
+ 4.AMELİYAT BİLGİSİ
+
+
+ 5.RANDEVU İŞLEMLERİ
+
+
+ 5.1.Randevuları yönet
+
+
+ 5.2.Birimleri yönet
+
+
+ 5.3.Rapor hazırla
+
+
+ 6.STERİL PAKET
+
+
+ 7.İLAÇ SARF İŞLEMLERİ
+
+
+ 7.1.İlaç sarf istem yapma
+
+
+ 7.2.Hasta dosyasına ilaç sarf ekle
+
+
+ 7.3.Servis stok ayarlamaları
+
+
+  8.KAN İSTEM
+
+
+ 9.DOSYA İŞLEMLERİ
+
+
+ 9.1.Sonucu Çıkan Hasta Listesi
+
+
+ 9.2.Doğan çocuk
+
+
+ 9.3.Gebe takip formu
+
+
+ 9.4.Hizmet ekleme(F2)
+
+
+ 9.5.Hızlı Tetkik istem formu(F11)
+
+
+ 9.6.Hizmetleri Pakete Çevir
+
+
+ 9.7. Hizmetlerin Paketini İptal et
+
+
+ 9.8.Aktif Ameliyatın gruplarını düzelt
+
+
+ 9.9. Aktif Ameliyatın gruplarını iptal et
+
+
+ 9.10.Dış monitör Aktif:
+
+
+ 9.11.Paket ameliyat eşleştirmeleri
+
+
+ 9.12.Ameliyat birimlerini Yönet
+
+
+ 10.RAPORLAR
+
+
+ 11.RAPOR DOLABI
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 1.YENİ DOSYA AÇ:Ameliyata alınan hastaların arama yapıldıgı
+ve poliklinikteki bir hastaya konumlanıp o dosyaya ameliyat dosyasının açıldığı
+kısımdır.
+
+
+ 
+
+
+ 1.1.ARA(F1):hastanın protokol numarası girilip ara butonuna
+tıklandıgında hastaya konumlanır.
+
+
+ 
+
+
+ 
+
+
+ 1.2.HASTA ARA(F2):Hastanın adına soyadına yatıs tarıhıne
+göre  arandığı kısımdır.
+
+
+ 
+
+
+ 1.3.AMELİYAT AÇ(F3):Konumlanan hastaya ameliyat dosyası
+açılır bu kısımda
+
+
+ 1.4.FOTOĞRAF ÇEK(F4):hastanın fotoğrafının çekildiği
+kısımdır.
+
+
+ 2.DOSYA AÇ:Hasta ismi üzerine fareyle tıkladıktan sonra
+dosya aç tıklanırsa o dosya ıcındekı yapılan amelıyat hizmetler kullanılan
+ilaçlar amelıyatı yapan doktor,hemşire isimleri ameliyat notu gib…bilgilere
+ulaşılabilir.
+
+
+ 
+
+
+ 
+
+
+ 3.ARAMA(CTRL+F):Yeni hasta içindeki ara kısmındaki
+işlevişinin  aynısıdır hastaların çeşitli kritere göre aranması kısmıdır.
+
+
+ 
+
+
+ 4.AMELİYAT BİLGİSİ:Ameliyatı yapılan hastaya dosya ıcındekı
+ameliyat isminin üzerine gelip üst kısımdaki ameliyat bilgisi tıklanınca o
+ameliyata ait bilginin oldugu pencere cıkar ve bılgıler buradan kontrol
+edılebılır.ayrıca yeni ameliyat acılan hastaya ameliyat  aç dendiğinde yine bu
+pencere gelır ve bilgiler doldurulur.
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 5.RANDEVU İŞLEMLERİ:Bu kısımda ameliyat olacak hastaların
+randevu işlemleri yapılır.
+
+
+ 
+
+
+ 5.1.Randevuları yönet:bu kısımda gelen hastaya ameliyat
+randevusu verılır veyaoda rezervesi yapılır.
+
+
+ 
+
+
+ 
+
+
+ 5.2.BİRİMLERİ YÖNET:Ameliyat randevuları için birimlerin
+tanımlanmasının yapıldığı kısımdır.
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 5.3.Rapor hazırla:Randevu,rezervasyon,ameliyatı gerçekleşen
+ve iptal edilenlerin tarih bazlı raporların aldındıgı bolumdur.
+
+
+ 
+
+
+ 
+
+
+ 6.STERİL PAKET:Ameliyattaki hasta için steril işlemlerin
+yapıldıgı kısımdır steril paket kullanılacaksa sterıl paket kullan yapılacak
+steril paket boz dendiğinde steril paket ıcerısındekı sadece bir takım steril
+malzeme kullanılır ve ayrıca steril paket listesi alınabilir.
+
+
+ 
+
+
+ 
+
+
+ 7.İLAÇ SARF İŞLEMLERİ
+
+
+ 
+
+
+ 
+
+
+ 7.1.İlaç sarf istem yapma:bu kısımda ameliyathane için ilaç
+sarf istemi yapılır.yapılan istem eczane modülüne düşer eczane yapılan istemi
+kabul eder ve karşılar.
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 7.2.Hasta dosyasına ilaç sarf ekle:bu kısımda hastaya direk
+ilaç ekleme yapılabilir.
+
+
+ 7.3.Servis stok ayarlamaları:Stoklarla ilgili ayarlamayı
+buradan yapabilirler.
+
+
+ 8.KAN İSTEM:Bu kısımda hastaya kan istemi yapılabilir yeni
+istem yap dıyerek kan çeşidini seçerek istem açıklaması kan gurubu gıbı
+bılgıler gırıldıkten sonra istem onayla yapılır.
+
+
+ 
+
+
+ 
+
+
+ 9.DOSYA İŞLEMLERİ:
+
+
+ 9.1.Sonucu Çıkan Hasta Listesi:Bu kısımda hastanın laboratuar
+veya röntgen sonucları varsa o hastaya ait sonuçlar izlenebilir çıktısı
+alınabilir.
+
+
+ 
+
+
+ 
+
+
+ 9.2.Doğan çocuk:eğer ameliyat olan hasta yeni doğan hastası
+ise bu kısımda doğan çocuk ayrıntılarını kullanıcı görebilir.
+
+
+ 
+
+
+ 
+
+
+ 9.3.Gebe takip formu:ameliyatlı hasta eger gebe yani dogum
+yapan hasta ise gebe takip forumdan bilgileri takip edilebilir.
+
+
+ 
+
+
+ 
+
+
+ 9.4.Hizmet ekleme(F2):Hasta dosyasına direk hizmet eklemek
+için kullanılır.
+
+
+ 9.5.Hızlı Tetkik istem formu(F11):paket oluşturulmuş tetkık
+listesi çıkar ve buradan bırden  cok hızmet secılerek seri ve hızlı işlem
+yapılabilir.
+
+
+ 9.6.Hizmetleri Pakete Çevir:dosya içindeki hizmetleri pakete
+çevirir.
+
+
+ 9.7. Hizmetlerin Paketini İptal et:Dosya içindeki
+hizmetlerde paket hızmet varsa paketleri iptal eder.
+
+
+ 9.8.Aktif Ameliyatın gruplarını düzelt:Dosyadaki Ameliyat
+hizmetlerinin grubunu değiştirme işlemeni yapar bu gruplar(A.B.C.D.E grubu
+ameliyatlar)
+
+
+ 9.9. Aktif Ameliyatın gruplarını iptal et: Dosyadaki
+Ameliyat hizmetlerinin grubunu iptal etme işlemeni yapar bu gruplar(A.B.C.D.E
+grubu ameliyatlar)
+
+
+ 9.10.Dış monitör Aktif:Ameliyathaneye ait dış monitördekı
+hasta lıstesının görunmesı ıcın dış monitörün aktif edildiği  kısımdır.
+
+
+ 9.11.Paket ameliyat eşleştirmeleri:Her paket hizmetin paket
+karşılıgı vardır.bu paket hizmetlerin eşleştirildiği kısımdır.
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 9.12.Ameliyat birimlerini Yönet:oluşturulan ameliyat
+birimlerinin kontrol edıldıgı ve tanımlandıgı kısımdır.
+
+
+ 
+
+
+ 
+
+
+ 10.RAPORLAR:Ameliyat modülü ile ilgili tüm raporların
+alındıgı kısımdır.bu raporlar doğum raporu,ameliyat notu görüntüleme
+sonuçları,ameliyat defteri gibi…
+
+
+ 11.RAPOR DOLABI:ameliyat modulu ıle ılgılı bır rapor
+hazırlanmışsa bu raporun istatistik modulu yardımıyla rapor dolabına aktarılması
+ve bu raporun burada görünmesi sağlanır.
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ Bu kısımda yeni ameliyat,ameliyat anestezisi,anestezi
+işlemleri yapılabildiği gibi,ameliyat tanımı,ameliyat ekibi,hastaya verilen
+hizmetler,hastaya verilen ilaçlar izlenebilir.

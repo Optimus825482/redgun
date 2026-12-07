@@ -1,0 +1,932 @@
+İKYS ve PDKS 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+
+ 
+
+
+ İçindekiler
+
+
+ 1.Personel 6 
+
+
+ 1.1.        Yeni Personel 6 
+
+
+ 1.2.        Personel Kartı 7 
+
+
+ 1.2.1 Özlük . 7 
+
+
+ 1.2.2. Kimlik . 8 
+
+
+ 1.2.3.Kurum .. 8 
+
+
+ 1.2.4. Servisi 9 
+
+
+ 1.2.5. İzinler . 9 
+
+
+ 1.2.6. Geçici Görev . 10 
+
+
+ 1.2.7. Terfi 10 
+
+
+ 1.2.8. Mezuniyet Bilgisi 11 
+
+
+ 1.2.9.Kariyer Bilgisi 11 
+
+
+ 1.2.10.Giriş Çıkış . 12 
+
+
+ 1.2.11.Yemek Girişleri 12 
+
+
+ 1.2.12. Personel Mesajları 13 
+
+
+ 1.2.13. Aile Bilgileri 13 
+
+
+ 1.2.14. Vardiya İşlemleri 14 
+
+
+ 1.2.15. Kişisel Raporlar . 14 
+
+
+ 1.3.        Personel Listesi 14 
+
+
+ 1.4.        Arşiv Listesi 15 
+
+
+ 1.5.        Personel Kartı 15 
+
+
+ 1.6.        Personel İzinleri 16 
+
+
+ 1.7.        Personel Terfi İşlemleri 16 
+
+
+ 1.8.        Toplu Vardiya Tanımları 17 
+
+
+ 1.9.        Aylık Vardiya Tanımları 17 
+
+
+ 1.10.           Yemek Giriş Tanımları 17 
+
+
+ 1.11.           Açılış Mesajı 17 
+
+
+ 1.12.           PDKS Mesajı 18 
+
+
+ 1.13.           Kapı Tanımları 18 
+
+
+ 1.14.           Toplu Onay . 18 
+
+
+ 1.15.           Toplu Hizmet İçi Eğitim 18 
+
+
+ 2.       Raporlar . 18 
+
+
+ 2.1.        Personel Raporları 18 
+
+
+ 2.2.        Personel İzin Raporları 18 
+
+
+ 2.3.        Giriş Çıkış Raporları 18 
+
+
+ 3.       Toplu Terfi 18 
+
+
+ 4.Araçlar . 18 
+
+
+ 4.1 Günlük bilgi Formu 18 
+
+
+ 4.2 Sabit Tanımları 19 
+
+
+ 4.3 Kurum Tanımları 19 
+
+
+ 4.4 Vardiya Tanımları 19 
+
+
+ 4.5 Kapı Tanımları 20 
+
+
+ 4.6 Tatil Tanımları 20 
+
+
+ 4,7 Lojman Tanımları 21 
+
+
+ 4.8 Nöbet Yeri Yetkileri 21 
+
+
+ 4.9 Parametreler . 22 
+
+
+ 4.10 Kullanıcı Yetkileri 22 
+
+
+ 4.11 Toplu Kimlik Güncelleme . 22 
+
+
+ 4.12 Personel Kara Liste . 22 
+
+
+ 4.13 Bakım Araçları 22 
+
+
+ 4.13.1 Personel Yıllık İzinlerini
+Yeni Yıla Aktar . 22 
+
+
+ 413.2 Sistem Bakım Formu . 22 
+
+
+ 4.13.3 Giriş ve Çıkış Bilgilerini
+Yeniden Hesapla . 22 
+
+
+ 4.13.4 Bordro Personeli Eşleştirme . 23 
+
+
+ 4.13.5 *Benzersiz Kural
+Hatası:*Hatalarını Düzelt . 23 
+
+
+ 4.13.6Veri Tabanı Alanlarını
+Biçimlendir** . 23 
+
+
+ 4.13.7Personel Fotoğraflarını JPG
+Dönüştür . 23 
+
+
+ 4.13.8Tüm Personellerin
+Kurumlarındaki Bilgileri Güncelle . 23 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 1.Personel 
+
+
+ 
+
+
+ Personel Ekleme,Personel Kartı üzerinde düzenleme yapmak
+için,personeli arşive almak için,personelin izin bilgilerini ,vardiya
+bilgilerini,Eğitim ve Kariyer  bilgileri ,dil bilgileri vb personel bazlı bilgi
+giriş işlemlerinin yapılmasını sağlar.
+
+
+ 1.1. Yeni Personel 
+
+
+ 
+
+
+ Kurumunuza gelen
+yeni personel kayıtlarını buradan yapılır.Zorunlu alanlar Adı Soyadı,Tckimlik
+No, Kurum Sicil, Unvanı ,Branşı, Görevi, Kurum Başlama Tarihi, Emekli Sicil
+No,Kurumu,Durumu v.b. alanlar zorunludur.
+
+
+ Zorunlu alanları
+doldurmadan personeli kayıt edemezsiniz
+
+
+ 
+
+
+ 
+
+
+ 1.2. Personel Kartı 
+
+
+ 
+
+
+ Personelimize ait
+bilgileri, düzenleme yapabilir ,personeli arşive alabiliriz,İzin
+düzenlemelerini ,Geçici Görev bilgilerini,Eğitim Kariyer Bilgilerini,Dil
+bilgilerini,Kişiye Ait Görev Belgesi ,Ayrılma Belgesi ,Giriş Çıkış
+takiplerini,Yemek Girişlerini,Vardiya Tanımlamalarını,Terfi İşlemlerini 
+yapmamızı sağlayan bölümdür.
+
+
+ 
+
+
+ 1.2.1 Özlük 
+
+
+ 
+
+
+ Derece - kademe, sicil no, emekli sicil no,nöbet yeri
+bilgileri, vardiya bilgileri,sendika bilgileri,özürlülük bilgileri, işe
+başlama,kuruma başlama,ile başlama vb. bilgi girişleri buradan yapılır.
+
+
+ 
+
+
+ 1.2.2. Kimlik 
+
+
+ 
+
+
+ T.C.kimlik kayıtları,buradan girip düzeltip silebilirsiniz. Personelin
+ev adresi,komşu adresi, muayene adresi ve cari bilgileri gibi ulaşım bilgileri
+buradan girilir.
+
+
+ 1.2.3.Kurum 
+
+
+ 
+
+
+ Personelin atanma gerekçesi ,personelin Maaş bütçe türü,SSK
+Türü,Bağ-Kur günü bilgisi eski sigorta gün sayıları da buradan
+girilir.Personelin Üyesi olduğu komisyon kayıtlarını da sağ alttaki Ekle
+Butonundan ekleye bilirsiniz. 
+
+
+ 1.2.4. Servisi 
+
+
+ 
+
+
+ Personelin Çalıştığı servis kayıtlarını buradan girilir.
+
+
+ 1.2.5. İzinler 
+
+
+ 
+
+
+ Personelin yıllık izin ,mazeret izinleri,hastalık izinleri,saatlik
+izinleri ,yıllık izin bilgileri görebileceğiniz ekrandır.Personelin kullandığı
+tüm izinlerini görebileceğiniz ekrandır.
+
+
+ 1.2.6. Geçici Görev 
+
+
+ 
+
+
+ Geçici görevle gelen , geçici görevle giden personelin ne
+zaman geldiği ne zaman gittiği nereden nereye gittiğinin kayıtlarını tutmaya
+yarayan bölümdür.
+
+
+ 1.2.7. Terfi 
+
+
+ 
+
+
+ Personele bakanlıktan gelen terfi kayıtlarının yapılmasına
+yarayan bölümdür.
+
+
+ 1.2.8. Mezuniyet Bilgisi 
+
+
+ 
+
+
+ Personelin öğrenim durumunun ve eğitim gördüğü kurumların
+alanlarının tutulduğu bölümdür
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 1.2.9. Kariyer Bilgisi 
+
+
+ 
+
+
+ Personelin aldığı kurum içi eğitim ve sertifika bilgilerini
+,Aldığı tüm belgeleri, is deneyimlerini ,Yayınladığı makaleleri ,yaptığı tezleri
+kayıtları buradan girilir.
+
+
+ 1.2.10.Giriş Çıkış 
+
+
+ 
+
+
+ Personel Devam Kayıt Sistemindeki günlük giriş çıkış
+saatlerini göremeye yarayan bölümdür.İki Tarih arasındaki giriş çıkış listesini
+alabilirsiniz.
+
+
+ 1.2.11. Yemek
+Girişleri 
+
+
+ 
+
+
+ Personelin yemek giriş sayılarını görmenizi sağlayan
+bölümdür.
+
+
+ 1.2.12.Personel
+Mesajı 
+
+
+ 
+
+
+ Personelle ilgili hatırlatma ve uyarılar için mesaj yazmaya
+yarayan bölümdür.
+
+
+ 1.2.13. Aile
+Bilgileri 
+
+
+ 
+
+
+ Personelin aile bilgilerini kayıt altına alaya yarayan
+bölümdür.
+
+
+ 1.2.14. Vardiya
+İşlemler i 
+
+
+ 
+
+
+ Personellerle ilgili Vardiya tanımlarını buradan
+yapabilirsiniz. Kilitlenmiş vardiya tanımlarını buradan açabilir ve
+kilitleyebilirsiniz.
+
+
+ 1.2.15. Kişisel
+Raporlar 
+
+
+ 
+
+
+ Personele Ait İlişki Kesme ,Görev Belgesi Adres Fişi ,Nüfus
+Cüzdanı Örneği v.b. kişisel listelerin alınmasını sağlayan bölümdür.
+
+
+ 1.3. Personel Listesi 
+
+
+ Listede Yapılan
+değişiklikleri en son halini görmenizi sağlar yetkileriniz  doğrultusunda
+personel listenizi görmenize yarar.
+
+
+ 
+
+
+ 1.4. Arşiv Listesi 
+
+
+ Arşive alınmış
+personel listesini görmenizi sağlayan bölümdür buradan personeli tamamen
+silebilir ya da arşivden geri personel listesine alabilirsiniz.
+
+
+ 1.5. Personel Kartı 
+
+
+ Personele ait
+bilgileri Personel Kartı butonundan açabilirsiniz
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 1.6. Personel İzinleri 
+
+
+ Secili
+Personelin  izin bilgilerini görmenizi sağlar buradan personele yeni izin
+tanımları yapabilirsiniz.(Yıllık İzin,Mazeret İzni,Rapor gibi)
+
+
+ 
+
+
+ Yeni İzin
+butonundan personele yıllık izin ,rapor gibi yeni bir izin tanımlaması
+yapabilirsiniz.Saatlik izinlerini Buradan girebilirsiniz saatlik izinler çalışma
+parametrelerine göre ayda 8 geçince yıllık izinde bir gün düşülecek şekilde
+ayarlanmış.Eğer Saatlik izinler 8 saati geçtiğin de yıllık izinden düşmüyorsa
+.Araçlar/parametreler/Saatlik izinlerde 8 Saati Geçince Yıllık izinlerde düş
+çekini kontrol ediniz.Yıllık İzin Tanımla Kısmından Personelin o yıl için ne
+kadar izin kullanabileceği ,nekadar kullandığını yazıp izin hak edişini
+kaydetmeye yarayan bölümdür.
+
+
+ 
+
+
+ 1.7. Personel Terfi İşlemleri 
+
+
+ Secili
+personelin terfi bilgilerini görmenizi sağlar.Terfi düzenleme işlemlerini de
+buradan yapabilirsiniz.
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 1.8. Toplu Vardiya Tanımlama 
+
+
+ Seçili
+personelin iki tarih arasındaki vardiya tanımını görebilirisiniz,Çalışma
+Vardiyaları ile ilgili bilgileri buradan
+girebilir,düzenleyebilir,yazdırabilirsiniz.
+
+
+ 
+
+
+ 
+
+
+ 1.9. Aylık Vardiya Tanımları 
+
+
+ Seçili
+personelin iki tarih arasındaki vardiya tanımını görebilirisiniz,Çalışma
+Vardiyaları ile ilgili bilgileri buradan girebilir,düzenleyebilir,yazdırabilirsiniz.
+
+
+ 1.10. 
+ Yemek
+Giriş Tanımları 
+
+
+ Seçili
+personelin yemek giriş saatlerini ayarlamamızı sağlıyor.Seçilen çalımsa
+parametrelerine göre personele tanımlana saatler dışında yemek yemesi
+engellenebiliyor.
+
+
+ 
+
+
+ 1.11. 
+ Açılış
+Mesajı 
+
+
+ Program
+açılışında yapılmasını istediğiniz hatırlatmaları buradan girebilirsiniz.
+
+
+ 
+
+
+ 1.12. 
+ PDKS
+Mesajı 
+
+
+ Personellerin Personel Devam Kayıt Sistemin de(PDKS) hastane
+girişinde alacağı mesajı girmenizi sağlar.Bu sayede personele girişinde
+uyarılar  yönlendirmeler yapılabilmektedir.
+
+
+ 
+
+
+ 1.13. 
+ Kapı
+Tanımları 
+
+
+ Personelleri  pdks
+cihazlarının bağlı olduğu kapılara eklemek için kullanılır 
+
+
+ 
+
+
+ 1.14. 
+ Toplu Onay 
+
+
+ Personellere
+toplu olarak hizmet içi eğitim eklemek amacıyla kullanılır
+
+
+ 1.15. 
+ Toplu
+Hizmet İçi Eğitim 
+
+
+ Personellerin
+iki tarih aralığında kullandıkları izinleri onaylamak için kullanılır
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 2.Raporlar 
+
+
+ 
+
+
+ 1.16. 
+ Personel
+Raporları 
+
+
+ Personel durum
+çizelgeleri,çalışma durumlarına göre personel listesini almanızı sağlar.Bu
+raporları unvana ,branşa ve göreve göre alabilirsiniz.Komisyon üye listesi,Geçi
+görevle gelen giden listelerini,İki Tarih arasında çalışan personel listesini
+almaya yarayan bölümdür.
+
+
+ 1.17. 
+ Personel
+İzin Raporları 
+
+
+ Personel izin
+türlerine göre liste almanızı sağlar,Aylara göre türler göre de ayrı ayrı
+alabilirsiniz.Tek Hekim raporları,Saatlik izin listesi,altı aylık izin raporu
+gibi izin işlemleri raporları buradan alabilirsiniz.
+
+
+ 1.18. 
+ Giriş
+Çıkış Raporları 
+
+
+ Giriş ve çıkışların
+iki tarih arasında listesi ,Nöbet listelerini , Günlük yemek Listesini de
+buradan alabilirsiniz.
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 3.Toplu Terfi
+
+
+ Her Yıl
+Artırılması Gereken kıdem terfisinden gelen yan terfilerin toplu olarak
+yapılmasını sağlayan bölümdür.
+
+
+ 
+
+
+ 4.Araçlar 
+
+
+ 
+
+
+ 
+
+
+ 4.1 Günlük
+bilgi Formu 
+
+
+ Günlük bilgi Formu bölümde bugün izini bitenler ,bugün
+izinde olanlar,bugün doğum günü gelen personel listesi,65 Yaşını Doldurmuş
+personel listesi,memuriyetin10.Yılını doldurmuş personel Listesi v.b. listeleri
+görmenizi Sağlar.
+
+
+ 
+
+
+ 
+
+
+ 4.2 Sabit Tanımları 
+
+
+ Personellere Seçilen Unvan,Görev,Kurum,Ünite,Komisyon,Nöbet
+yerleri,Sendika Tanımları,Branş Tanımları v.b. Sabit tanımları buradan
+yapabilirsiniz.
+
+
+ 
+
+
+ 
+
+
+ 4.3 Kurum
+Tanımları 
+
+
+ Personele Seçilen kurum türleri buradan tanımlanmaktadır.
+
+
+ 
+
+
+ 
+
+
+ 4.4  Vardiya Tanımları 
+
+
+ Personele Seçilen vardiya Türlerini , Vardiya Tanımlarını
+buradan tanımlanmaktadır.
+
+
+ 
+
+
+ 4.5  Kapı Tanımları 
+
+
+ Hastane giriş kapılarını tanımlarını buradan
+yapılmaktadır.Kapılara Göre Personel Yetkisini de buradan ayarlanmaktadır.
+
+
+ 
+
+
+ 4.6  Tatil Tanımları 
+
+
+ Resmi Tatil Tanımları buradan yapılmaktadır resmi tatillerde
+personelin çalımsa ve izin durumu değiştiği için tanımlanması gerekmektedir.
+
+
+ 
+
+
+ 4.7 Lojman
+Tanımları 
+
+
+ Personelin lojman bilgilerinin kayıt edildiği bölümdür
+
+
+ 
+
+
+ 
+
+
+ 4.8 Nöbet Yeri
+Yetkileri 
+
+
+ Personellerin yetkili olduğu nöbet yerleri listesinin kayıt
+altına alındığı bölümdür
+
+
+ 
+
+
+ 
+
+
+ 4.9 Parametreler 
+
+
+ Programa esneklik katmak amaçlık program ayarları bölümüdür.
+
+
+ 
+
+
+ 4.10 Kullanıcı Yetkileri 
+
+
+ Kullanıcı Personel için biri m bazında program menü bazında
+yetki vermeye yarayan bölümdür.
+
+
+ 
+
+
+ 
+
+
+ 4.11 Toplu Kimlik Güncelleme 
+
+
+ Programa kayıtlı personellerin T.C. Kimliğe bağlı kimlik ve 
+Adres Bilgilerini güncellemeye yarayan bölümdür.
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 4.12Personel
+Kara Liste 
+
+
+ Programa kayıtlı personellerin TC. Kimliğe bağlı kimlik ve 
+Adres Bilgilerini güncellemeye yarayan bölümdür.
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 4.13Bakım Araçları 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 4.13.1Personel Yıllık İzinlerini Yeni Yıla
+Aktar 
+
+
+ Her Yıl Artan Personel İzinlerini Yeni Yıla otomatik
+aktarmaya yarayan bölümdür
+
+
+ 4.13.2 Sistem Bakım Formu 
+
+
+ Personellerin bilgilerini güncellemek için kullanılan
+alandır
+
+
+ 4.13.3 Giriş Çıkış Bilgilerini Yeniden Hesapla 
+
+
+ İki tarih aralığında personellerin giriş-çıkış bilgilerini
+hesaplanmak için kullanılır
+
+
+ 4.13.4 Bordro Personeli Eşleştirme 
+
+
+ Bordroda kaydı bulunan personelleri İKYS sistemine aktarmak
+için kullanılır
+
+
+ 4.13.5 *Benzersiz
+Kural Hatası:*Hatalarını Düzelt 
+
+
+ Benzersiz Kural Hatalarının Giderilmesini Sağlar.
+
+
+ 4.13.6Veri Tabanı Alanlarını Biçimlendir ** 
+
+
+ Veri tabanı alanlarının biçimlendirmek için kullanılır
+
+
+ 4.13.7Personel Fotoğraflarını JPG Dönüştür 
+
+
+ Personele ait farklı formattaki resimleri JPG formatına
+çevirmek için kullanılır
+
+
+ 4.13.8  Tüm Personellerin Kurumlarındaki
+Bilgileri Güncelle 
+
+
+ Tüm personelin bilgilerini güncellemek için kullanılır

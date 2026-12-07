@@ -1,0 +1,728 @@
+C4 Server 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ · YENİ YIL DEVİR İŞLEMLERİ
+İÇİNYAPILMASI GEREKENLER 
+
+
+ 
+
+
+ ÖNEMLİ NOT:Hastane Bilgi işlemci
+arkadaşların telefonları yılbaşı gecesı açık bulunması.Sorun yaşanması durumunda
+listedeki sorumlu olarak görünen destekteki arkadaşlarımızlardan destek almaları
+ve  C4 exenin bulunduğu makınaya bağlantı bilgilerini mutlaka sorumlu
+destekteki arkadaşlarına 31 aralık mesai bitimine kadar iletmeleri.(aksi bir
+durum olduğunda müdehale edilebilmesi için) gerekmektedir. 
+
+
+ 
+
+
+ Yılbaşı
+İşlemleri 
+
+
+ Her yıl başında sıfırdan
+başlaması gereken Protokol numaraları,defter numaraları vb. numaraları
+sıfırlayıp ilgili ayarları yapan bölümdür. Yılbaşı işlemleri 31 Aralık günü
+saat 23:50 de yapılmalıdır. İşlemler başlamadan önce çalışmakta olan programlar
+kapatılmalı ve C4 Server duraklatılmalıdır . Saat 00:00 olduğunda
+sistem tekrar başlatılmalıdır. Aşağıda sunucu türüne göre işlemlerin nasıl
+yapılacağı tarif edilmiştir. tüm işlemlere başlamadan önce veri
+tabanını harici bir ortama yedek almanız önemle tavsiye
+edilir. Yılbaşı işlemleri bittikten sonra protokol numaraları,defter
+numaraları,icmal numaraları,vezne özel numaraları,vs... numaraların 1 den
+başlayıp başlamadığını kontrol ediniz.Yıl başı işlemleri sonucu oluşan log
+dosyasını bilaluysal@kardelenyazilim.com adresine
+gönderiniz. 
+her hangi bir sorun durumunda iletişim kurulacakların listesi 2014 Yılı görevlendirme listesi dökümanında gösterilmiştir.
+
+
+ Oracle Veri Tabanı Sunucusu 
+
+
+ Eğer sisteminizde oracle
+kullanılıyorsa yapılması gereken işlemler aşağıdadır.Yıl ekleme sırasında hata
+oluşursa eğer aşağıdaki komutu system kullanıcısı ile
+çalıştırarak hbys kullanıcısına yetki veriniz.
+
+ grant insert on sistem.yil to hbys; 
+
+
+ 1. C4 Server
+duraklatın 
+
+
+ 2. 
+
+
+ 3. C4 Server
+ayarlar ekranındaki Yılbaşı
+işlemleri butonunu tıklayın. 
+
+
+ 4. C4 Server
+Başlatın 
+
+
+ 5. 
+
+
+ Firebird Veri Tabanı Sunucusu 
+
+
+ Windows 
+
+
+ 1. C4
+Server'i duraklat
+
+ 
+
+
+ 2. Denetim
+masındaki firebird kontrol aracını kullanarak Firebird Server durdurun 
+
+
+ 3. HBYS2009.GDB
+dosyasının adını HBYS2010.GDB yapın 
+
+
+ 4. Firebird
+serveri başlatın. 
+
+
+ 5. C4 Server
+Başlatın 
+
+
+ 6. Ayarlar
+Ekranındaki yıl başı işlemleri butonuna
+tıklayarak işlemleri başlatın 
+
+
+ Linux 
+
+
+ 1. C4
+Server'i duralat
+
+ 
+
+
+ 2. service
+firebird stop kullanarak Firebird Server durdurun 
+
+
+ 3. HBYS2009.GDB
+dosyasının adını HBYS2010.GDB yapın(mv HBYS2009.GDB HBYS2010.GDB) 
+
+
+ 4. service
+firebird start komutunu kullanarak Firebird serveri başlatın. 
+
+
+ 5. C4 Server
+başlat 
+
+
+ 6. Ayarlar
+Ekranındaki yıl başı işlemleri
+butonuna tıklayarak işlemleri başlatın 
+
+
+ 
+
+ C4 Server Terminal Hata Kodları
+
+ 
+ 
+ 
+ | 
+ | 
+ | 
+ | 
+
+ 
+ Kod | 
+ Tür | 
+ Açıklama | 
+ Yapılabilecek İşlemler | 
+
+ 
+ -101 | 
+ Terminal | 
+ ExternalException veya HariciHata | 
+ c:c_4 klasorünü varligindan emin olun. Bu klasorde yazma hakkini kontrol edin. C4 server güncelleyin | 
+
+ 
+ -100 | 
+ Terminal | 
+ C4 Servera baglanilamadi | 
+ Ag baglantilarini kontrol edin. C4Server'in çalistigindan emin olun | 
+
+ 
+ -99 | 
+ Terminal | 
+ Modul kodu girilmemis | 
+ Modül ile ilgilenen programciya haber verin | 
+
+ 
+ -98 | 
+ Terminal | 
+ Hash bilgisi dogrulanamadi | 
+ Exe güncelleyin | 
+
+ 
+ -17 | 
+ Terminal | 
+ Dosya boyutu gecersiz | 
+ VerTakip.xml dosyasi geçersiz. Makine bilgilerini girip versiyon gunllemesi yapmayi deneyin. | 
+
+ 
+ -16 | 
+ Terminal | 
+ Mesajlasmada checksum uyumsuzlugu | 
+ Ilgili modülü güncelleyin. C4_Server güncelleyin | 
+
+ 
+ -15 | 
+ Terminal | 
+ C4 Server versiyon numarasi uyumsuz | 
+ C4_Server güncelleyin | 
+
+ 
+ -14 | 
+ Terminal | 
+ XML dosya hash bilgisi uyumsuz | 
+ Versiyon takip sisteminde kurum adında türkçe karakter varsa kaldırın ve listeyi güncelleyin. XML dosya içeriğinde değişiklik yapılmışsa değişiklikleri geri alın. Versiyon listesini güncelleyin. C4Server Güncelleyin | 
+
+ 
+ -13 | 
+ Terminal | 
+ Dosya indirme basarisiz oldu | 
+ Internet baglantisini kontrol edin. Versyion takip sisteminden hata mesajlairni kontrol edin. C4Server güncelleyin | 
+
+ 
+ -12 | 
+ Terminal | 
+ Dosya tarihi eski | 
+ Versiyon güncelleme yapın, C4Server güncelleyin | 
+
+ 
+ -11 | 
+ Terminal | 
+ Dosya tarihi uymuyor | 
+ Versiyon güncelleme yapın, C4Server güncelleyin | 
+
+ 
+ -10 | 
+ Terminal | 
+ XML Dosya bilgi uyusmazligi | 
+ Versiyon güncelleme yapin, C4Server güncelleyin | 
+
+ 
+ -9 | 
+ Terminal | 
+ XML Dosyasi yuklenemedi | 
+ Internet baglantisini kontrol edin.Versiyon takip sisteminden hatalari kontrol edin,C:C_4 dizinin yazma izinlerini kontrol edin,C4 Server'i güncelleyin. | 
+
+ 
+ -8 | 
+ Terminal | 
+ XML dosyasi gecersiz | 
+ C4 Server'i güncelleyin | 
+
+ 
+ -7 | 
+ Terminal | 
+ Tanimlanmamis modul kodu | 
+ Ilgili kurumun modülü kullanma iznini arastirin. Eger izinlerle ilgili sorun yoksa Modül ile ilgilenen programciya haber verin | 
+
+ 
+ -6 | 
+ Terminal | 
+ Bilinmeyen modul kodu | 
+ Modül ile ilgilenen programciya haber verin | 
+
+ 
+ -5 | 
+ Terminal | 
+ Versiyon numarasi izin verilenden daha buyuk | 
+ Versiyon takip sisteminde üst versiyon numarasinin dogru girilip girilmedigini kontrol edin | 
+
+ 
+ -4 | 
+ Terminal | 
+ Versiyon numarasi izin verilenden daha kucuk | 
+ Modülün güncellenmesini saglayin veya versiyon takip sisteminde alt versiyon numarasinin dogru girilip girilmedigini kontrol edin | 
+
+ 
+ -3 | 
+ Terminal | 
+ C4Serverin tarihi ile terminalin tarihi uyusmuyor | 
+ Terminallerin saati ile c4server'in saatini esitleyin. | 
+
+ 
+ -2 | 
+ Terminal | 
+ Versiyon numarasi girilmemis | 
+ Modül ile ilgilenen programciya haber verin | 
+
+ 
+ -1 | 
+ Terminal | 
+ Modul Kodu girilmemis | 
+ Modül ile ilgilenen programciya haber verin | 
+
+ 
+ 0 | 
+ Server | 
+ Islem Basarili | 
+ Islem Basari Ile Gerçeklesmistir | 
+
+ 
+ 1 | 
+ Server | 
+ Giris Bilgisi Bos | 
+ C4Serverdan bilgi gelmedi.C4Server güncelleyiniz. | 
+
+ 
+ 2 | 
+ Server | 
+ XML Versiyonu Atanmamis | 
+ C4Server xml versiyonu gelmemis.C4Server güncelleyiniz. | 
+
+ 
+ 3 | 
+ Server | 
+ Kurum Kodu Atanmamis | 
+ Kurum kodu gelmemis.C4Server güncelleyiniz. | 
+
+ 
+ 4 | 
+ Server | 
+ Makine No Atanmamis | 
+ C4Server makine no gelmemis.C4Server güncelleyiniz. | 
+
+ 
+ 5 | 
+ Server | 
+ Disk Boyutu Atanmamis | 
+ C4Server Disk boyutu gelmemis.C4Server güncelleyiniz. | 
+
+ 
+ 6 | 
+ Server | 
+ Islemci Bilgisi Atanmamis | 
+ C4Server islemci bilgisi gelmemis.C4Server güncelleyiniz. | 
+
+ 
+ 7 | 
+ Server | 
+ Local Ip Atanmamis | 
+ C4Server Local Ip gelmemis.C4Server güncelleyiniz. | 
+
+ 
+ 8 | 
+ Server | 
+ LocalHostName Atanmamis | 
+ LocalHostName gelmemis.C4Server güncelleyiniz. | 
+
+ 
+ 9 | 
+ Server | 
+ C4M Atanmamis | 
+ C4M gelmemis.C4Server güncelleyiniz. | 
+
+ 
+ 10 | 
+ Server | 
+ HDD Serino Atanmamis | 
+ HDD seri no gelmemis.C4Server güncelleyiniz. | 
+
+ 
+ 11 | 
+ Server | 
+ C4 Versiyon Atanmamis | 
+ C4Server versiyonu gelmemis.C4Server güncelleyiniz. | 
+
+ 
+ 12 | 
+ Server | 
+ C4 Exe Adi Atanmamis | 
+ C4Server exe adi gelmemis.C4Server güncelleyiniz. | 
+
+ 
+ 13 | 
+ Server | 
+ Lokal Zaman Atanmamis | 
+ C4Server sistem zamani gelmemis.C4Server güncelleyiniz. | 
+
+ 
+ 14 | 
+ Server | 
+ Calisan Modul Listesi Atanmamis | 
+ Çalisan modul listesi gelmemis.C4Server güncelleyiniz. | 
+
+ 
+ 15 | 
+ Server | 
+ Database Versiyon Atanmamis | 
+ Database versiyonu gelmemis.C4Server güncelleyiniz. | 
+
+ 
+ 16 | 
+ Server | 
+ XMLUtil Versiyon Atanmamis | 
+ C4Server xml versiyon gelmemis.C4Server güncelleyiniz. | 
+
+ 
+ 17 | 
+ Server | 
+ Guvenlik Kodu Atanmamis | 
+ Güvenlik kodu gelmemis.C4Server güncelleyiniz. | 
+
+ 
+ 18 | 
+ Server | 
+ OSV Atanmamis | 
+ OSV gelmemis.C4Server güncelleyiniz. | 
+
+ 
+ 19 | 
+ Server | 
+ Sistem Calisma Suresi Atanmamis | 
+ Sistemin çalisma süresi gelmemis.C4Server güncelleyiniz. | 
+
+ 
+ 20 | 
+ Server | 
+ WinUserName Atanmamis | 
+ Windows kullanici adi gelmemis.C4Server güncelleyiniz. | 
+
+ 
+ 21 | 
+ Server | 
+ BIOS Bilgileri Atanmamis | 
+ Bios bilgileri gelmemis.C4Server güncelleyiniz. | 
+
+ 
+ 22 | 
+ Server | 
+ Random Kod Atanmamis | 
+ Random kod gelmemis.C4Server güncelleyiniz. | 
+
+ 
+ 23 | 
+ Server | 
+ Kurum Kodu Bos Olamaz | 
+ Kurum kodu hatalı.C4Serverdan kurum kodunu kontrol ediniz. | 
+
+ 
+ 24 | 
+ Server | 
+ Kurum Kodu Cok Uzun | 
+ Kurum kodu hatali.C4Serverdan kurum kodunu kontrol ediniz. | 
+
+ 
+ 25 | 
+ Server | 
+ Kurum Kodu Cok Kisa | 
+ Kurum kodu hatali.C4Serverdan kurum kodunu kontrol ediniz. | 
+
+ 
+ 26 | 
+ Server | 
+ Makina No Bos Olamaz | 
+ C4Server çalışan makinenin Makine no boş.Kontrol ediniz. | 
+
+ 
+ 27 | 
+ Server | 
+ Makina No Gecersiz | 
+ C4Server çalisan makinenin makine no hatali.Kontrol ediniz. | 
+
+ 
+ 28 | 
+ Server | 
+ Disk Size Cok Kisa | 
+ C4Server çalisan makinenin disk boyutu hatali.Kontrol ediniz. | 
+
+ 
+ 29 | 
+ Server | 
+ Local Zaman Gecersiz | 
+ C4Server çalisan makinenin local zamani hatali.Kontrol ediniz. | 
+
+ 
+ 30 | 
+ Server | 
+ Local IP Cok Kisa | 
+ C4Server çalisan makinenin local Ip si hatali.Kontrol ediniz. | 
+
+ 
+ 31 | 
+ Server | 
+ Local IP Cok Uzun | 
+ C4Server çalisan makinenin local Ip si hatali.Kontrol ediniz. | 
+
+ 
+ 32 | 
+ Server | 
+ Guvenlik Kodu Tutmuyor | 
+ Gelen bilgiler ile güvenlik kodu uyusmuyor.Yazilimci ile gorüsünüz. | 
+
+ 
+ 33 | 
+ Server | 
+ Lokal Zaman Uyumsuz | 
+ C4Server saati ile sistem saati arasında uyuşmazlık vardır.C4Server çalışan makinenin sistem saatini kontrol ediniz. | 
+
+ 
+ 34 | 
+ Server | 
+ Random Kod Gecersiz | 
+ C4Serverdan gelen random kod hatali.C4Server güncelleyiniz. | 
+
+ 
+ 35 | 
+ Server | 
+ XMLUtl Versiyon Hatali | 
+ C4Server xml versiyonu hatali.C4Server Exesini güncelleyiniz. | 
+
+ 
+ 36 | 
+ Server | 
+ Bilinmeyen Server | 
+ Gelen Makine No(Mac) sistemde bulunamadı.Makine numarası değişti ise makine numarasını kurum server kaydına ekleyiniz. | 
+
+ 
+ 37 | 
+ Server | 
+ Bilinmeyen Kurum Kodu | 
+ Kurum kodu sistemde bulunamadı.Gelen kurum kodunu kontrol ediniz.Kurum yeni bir kurum ise kurum bilgilerinden tanımlama yapınız.Kurum kodu hatalı girilmiş ise C4Server dan kurum kodunu düzeltiniz. | 
+
+ 
+ 38 | 
+ Server | 
+ Sozlesme Tarihi Gecti | 
+ Kurumun sözlesme tarihi bitmistir.Kurum bilgilerinden kontrol ediniz.Sözlesmesi bitmis ise kuruma haber veriniz. | 
+
+ 
+ 39 | 
+ Server | 
+ Modul Yetkiniz Yok | 
+ Kurumun modul yetkisi yok.Kuruma enaz bir tane modul yetkisi veriniz. | 
+
+ 
+ 40 | 
+ Server | 
+ Sorgu Bilgisi Bulunamadi | 
+ Sistemde hastane için bir sorgu bulunamadi. | 
+
+ 
+ 41 | 
+ Server | 
+ Sorgu Sonucu Atanmamis | 
+ Sorgu sonucu gelmemis.C4Server güncelleyiniz. | 
+
+ 
+ 42 | 
+ Server | 
+ Sorgu Sonucu Hata Mesaji Atanmamis | 
+ Sorgu sonucu hata gelmemis.C4Server güncelleyiniz. | 
+
+ 
+ 43 | 
+ Server | 
+ Sorgu Kodu Atanmamis | 
+ Sorgu kodu gelmemis.C4Server güncelleyiniz. | 
+
+ 
+ 44 | 
+ Server | 
+ Sorgu Kodu Hatali | 
+ Sorgu kodu sistemde bulunamadi.Sorgu kodu hatali veya aktif degil. | 
+
+ 
+ 45 | 
+ Server | 
+ Modul Kaydetme Hatasi | 
+ Modül bilgileri veritanina kaydedilirken hata olustu.Yazilimci ile görüsünüz. | 
+
+ 
+ 46 | 
+ Server | 
+ Kurum Olay Kaydetme Hatasi | 
+ Versiyon verme sirasinda hata olustu.Versiyon takip sonucu veritabanina yazilamadi.Yazilimci ile görüsünüz. | 
+
+ 
+ 47 | 
+ Server | 
+ Tc Kimlik No Bos | 
+ Tc Kimlik No Alani Bos Gönderilmis. | 
+
+ 
+ 48 | 
+ Server | 
+ Tc Kimlik No Hatali | 
+ Tc Kimlik No Hatali Gönderilmis. | 
+
+ 
+ 49 | 
+ Server | 
+ Kurum Adi Bos | 
+ Kurum Adi Bilgisi Bos Gönderilmis. | 
+
+ 
+ 50 | 
+ Server | 
+ Kurum Adi Hatali | 
+ Kurum Adi Bilgisi Hatali yada Bos. | 
+
+ 
+ 51 | 
+ Server | 
+ Kurum Il Bilgisi Bos | 
+ Kurum Il Bilgisi Bos Gönderilmis. | 
+
+ 
+ 52 | 
+ Server | 
+ Kurum Il Bilgisi Hatali | 
+ Kurum Il Bilgisi Bos veya Hatali Gönderilmis. | 
+
+ 
+ 53 | 
+ Server | 
+ Kurum Ilce Bilgisi Bos | 
+ Kurum Ilçe Bilgisi Bos Gönderilmis. | 
+
+ 
+ 54 | 
+ Server | 
+ Kurum Ilce Bilgisi Hatali | 
+ Kurum Ilçe Bilgisi Bos veya Hatali Gönderilmis. | 
+
+ 
+ 55 | 
+ Server | 
+ Kurum Turu Hatali | 
+ Kurum Türü Bilgisi Hatali Gönderilmis. | 
+
+ 
+ 56 | 
+ Server | 
+ E-Mail Bilgisi Bos | 
+ E-Mail bilgisi Bos Gönderilmis. | 
+
+ 
+ 57 | 
+ Server | 
+ E-Mail Bilgisi Hatali | 
+ E-Mail Bilgisi Hatali yada Bos. | 
+
+ 
+ 58 | 
+ Server | 
+ Makine Bilgileri Bos | 
+ Makine Bilgileri Bos Gönderilemez. | 
+
+ 
+ 59 | 
+ Server | 
+ Mac Adresi Kullanimda | 
+ Mac Adresi Farkli Bir Kurum Için Kullaniliyor. | 
+
+ 
+ 60 | 
+ Server | 
+ CPU Bilgisi Kullanimda | 
+ CPU Bilgisi Farkli Bir Kurumda Kullanimda | 
+
+ 
+ 61 | 
+ Server | 
+ Kurum Bilgisi Kullanimda | 
+ Kurum Daha Önce Tanimlamis. | 
+
+ 
+ 62 | 
+ Server | 
+ Kurum Kaydi Yaparken Hata Olustu | 
+ Kurumlar tablosuna kayit eklerken hata olustu. | 
+
+ 
+ 63 | 
+ Server | 
+ Kurum Server Kaydi Eklerken Hata Olustu | 
+ Kurum Server tablosuna kayit eklerken hata olustu. | 
+
+ 
+ 64 | 
+ Server | 
+ Kurum Cpu Kaydederken Hata Olustu | 
+ Kurum Cpu Bilgisi Kaydederken Hata Olustu. | 
+
+ 
+ 65 | 
+ Server | 
+ Kurum Mac Kaydederken Hata Olustu | 
+ Kurum Mac Bilgisi Kaydederken Hata Olustu. | 
+
+ 
+ 66 | 
+ Server | 
+ Mail Gonderme Basarisiz Oldu | 
+ Mail Gonderirken Hata Olustu. | 
+
+ 
+ 67 | 
+ Server | 
+ Mail Adresi Farkli Kurumda Kullaniliyor | 
+ Mail adresinizi Degistiriniz. | 
+
+ 
+ 9997 | 
+ Terminal | 
+ Server Baglanti Hatasi | 
+ Veritanina baglanilamadi.Yazilimci ile görüsünüz. | 
+
+ 
+ 9998 | 
+ Server | 
+ Veritabani Hatasi | 
+ Veritabani islemlerinde bilinmeyen bir hata olustu.Yazilimci ile görüsünüz. | 
+
+ 
+ 9999 | 
+ Server | 
+ Bilinmeyen Hata | 
+ Hatanın sebebi bilinmiyor.Yazılımcı ile görüşünüz. | 
+
+ 
+ 68 | 
+ Server | 
+ Hash Bilgisi Hatali | 
+ Exe Versiyonunu Güncelleyiniz. | 
+
+ 
+ &nbsp | 
+ &nbsp | 
+ &nbsp | 
+ &nbsp | 
+
+
+
+
+ Copyright © Kardelen Yazılım
